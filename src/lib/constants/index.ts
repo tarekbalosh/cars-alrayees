@@ -1,5 +1,5 @@
-export const SITE_NAME = 'Al Rayees Car Rental';
-export const SITE_NAME_AR = 'تأجير سيارات الرئيس';
+export const SITE_NAME = 'Car Rental Platform';
+export const SITE_NAME_AR = 'منصة تاجير سيارات';
 export const DEFAULT_CURRENCY = 'MYR';
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 

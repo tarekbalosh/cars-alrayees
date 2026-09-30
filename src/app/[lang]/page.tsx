@@ -5,6 +5,7 @@ import { CarCard } from '@/components/shared/CarCard';
 import { CarService } from '@/core/services';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -12,6 +13,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   
   // Fetch featured cars
   const featuredCars = await CarService.getFeaturedCars();
+  const isRtl = lang === 'ar';
+  const Icon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -25,9 +28,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               <h2 className="text-3xl font-bold tracking-tight mb-3">{dict.cars.featured}</h2>
               <p className="text-muted-foreground">{dict.cars.subtitle}</p>
             </div>
-            <Button variant="ghost" asChild className="hidden sm:flex font-medium">
-              <Link href={`/${lang}/cars`}>
+            <Button variant="outline" asChild className="hidden sm:flex rounded-full px-6 font-semibold border-primary/20 hover:bg-primary/5 hover:border-primary/50 transition-all group">
+              <Link href={`/${lang}/cars`} className="flex items-center">
                 {dict.cars.viewAll}
+                <Icon className="w-4 h-4 ml-2 rtl:mr-2 rtl:ml-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </Link>
             </Button>
           </div>
@@ -38,10 +42,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             ))}
           </div>
           
-          <div className="mt-10 flex justify-center sm:hidden">
-            <Button variant="outline" asChild className="w-full">
-              <Link href={`/${lang}/cars`}>
+          <div className="mt-12 flex justify-center sm:hidden">
+            <Button variant="outline" size="lg" asChild className="w-full rounded-xl font-bold border-primary/20 hover:bg-primary/5 transition-all group">
+              <Link href={`/${lang}/cars`} className="flex items-center justify-center">
                 {dict.cars.viewAll}
+                <Icon className="w-4 h-4 ml-2 rtl:mr-2 rtl:ml-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
               </Link>
             </Button>
           </div>

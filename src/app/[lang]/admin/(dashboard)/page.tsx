@@ -16,61 +16,81 @@ export default async function AdminDashboardPage() {
   ]);
 
   const stats = [
-    { title: 'Total Cars', value: carsCount, icon: Car },
-    { title: 'Categories', value: categoriesCount, icon: Tags },
-    { title: 'Total Bookings', value: bookingsCount, icon: Calendar },
+    { title: 'Total Cars', value: carsCount, icon: Car, color: 'text-blue-600', bg: 'bg-blue-600/10' },
+    { title: 'Categories', value: categoriesCount, icon: Tags, color: 'text-purple-600', bg: 'bg-purple-600/10' },
+    { title: 'Total Bookings', value: bookingsCount, icon: Calendar, color: 'text-emerald-600', bg: 'bg-emerald-600/10' },
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard Overview</h1>
-        <p className="text-muted-foreground mt-2">Welcome to the Al Rayees Car Rental admin panel.</p>
+        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">Dashboard Overview</h1>
+        <p className="text-muted-foreground mt-2 text-base">Welcome back to your administration center.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
         {stats.map((stat, index) => (
-          <Card key={index}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-              <stat.icon className="h-4 w-4 text-muted-foreground" />
+          <Card key={index} className="border-border/50 shadow-sm hover:shadow-md transition-all duration-200">
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{stat.title}</CardTitle>
+              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${stat.bg} ${stat.color}`}>
+                <stat.icon className="h-6 w-6" />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{stat.value}</div>
+              <div className="text-4xl font-black text-foreground">{stat.value}</div>
             </CardContent>
           </Card>
         ))}
       </div>
 
-      <div className="mt-8">
-        <h2 className="text-xl font-bold mb-4 flex items-center">
-          <CalendarCheck className="mr-2 h-5 w-5" />
-          Recent Bookings
-        </h2>
-        <div className="bg-card border rounded-lg overflow-hidden">
+      <div className="mt-10">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold flex items-center text-foreground">
+            <CalendarCheck className="mr-3 h-6 w-6 text-primary" />
+            Recent Bookings
+          </h2>
+        </div>
+        <Card className="border-border/50 shadow-sm overflow-hidden">
           {recentBookings.length === 0 ? (
-            <div className="p-8 text-center text-muted-foreground">No bookings found.</div>
+            <div className="p-12 text-center text-muted-foreground flex flex-col items-center">
+              <Calendar className="w-12 h-12 mb-4 text-muted-foreground/30" />
+              <p className="text-lg font-medium">No bookings found yet.</p>
+            </div>
           ) : (
-            <div className="divide-y">
+            <div className="divide-y divide-border/50">
               {recentBookings.map((booking: Booking & { car: CarModel, customer: any }) => (
-                <div key={booking.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="font-medium">{booking.customer.fullName}</p>
-                    <p className="text-sm text-muted-foreground">{booking.car.brand} {booking.car.model}</p>
-                  </div>
-                  <div className="text-right">
-                    <div className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-primary/10 text-primary">
-                      {booking.status}
+                <div key={booking.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-muted/30 transition-colors">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">
+                      {booking.customer.fullName.charAt(0).toUpperCase()}
                     </div>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      {new Date(booking.pickupDate).toLocaleDateString()}
+                    <div>
+                      <p className="font-semibold text-foreground text-base">{booking.customer.fullName}</p>
+                      <p className="text-sm text-muted-foreground flex items-center gap-1.5 mt-0.5">
+                        <Car className="w-3.5 h-3.5" />
+                        {booking.car.brand} {booking.car.model}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-end gap-2 text-right">
+                    <div className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${
+                      booking.status === 'CONFIRMED' ? 'bg-emerald-500/15 text-emerald-700' :
+                      booking.status === 'PENDING_PAYMENT' ? 'bg-amber-500/15 text-amber-700' :
+                      booking.status === 'CANCELLED' ? 'bg-red-500/15 text-red-700' :
+                      'bg-primary/10 text-primary'
+                    }`}>
+                      {booking.status.replace('_', ' ')}
+                    </div>
+                    <p className="text-sm text-muted-foreground font-medium">
+                      {new Date(booking.pickupDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
           )}
-        </div>
+        </Card>
       </div>
     </div>
   );

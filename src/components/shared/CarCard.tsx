@@ -23,7 +23,7 @@ export function CarCard({ car, dict, lang }: CarCardProps) {
   const isRtl = lang === 'ar';
 
   return (
-    <Card className="overflow-hidden group flex flex-col h-full rounded-2xl border border-border/40 bg-card shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300">
+    <Card className="p-0 overflow-hidden group flex flex-col h-full rounded-2xl border border-border/40 bg-card shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <Image
           src={imageUrl}
@@ -89,19 +89,21 @@ export function CarCard({ car, dict, lang }: CarCardProps) {
         </div>
       </CardContent>
 
-      <CardFooter className="p-6 pt-0 bg-card">
+      <CardFooter className="p-5 pt-2 border-t-0 bg-transparent mt-auto">
         <Button 
           asChild 
-          className="w-full h-12 rounded-xl font-bold text-base shadow-sm hover:shadow-md transition-all group-hover:bg-primary group-hover:text-primary-foreground group-hover:ring-4 group-hover:ring-primary/20" 
+          className="w-full h-12 rounded-xl font-bold text-base shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-1 bg-gradient-to-r from-primary to-primary/80 hover:from-primary hover:to-primary text-primary-foreground border-0" 
           variant={car.isAvailable ? "default" : "secondary"}
         >
-          <Link href={`/${lang}/cars/${car.slug}`} className="flex items-center justify-center gap-2">
-            {dict.cars.viewDetails}
-            {isRtl ? (
-              <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            ) : (
-              <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            )}
+          <Link href={`/${lang}/cars/${car.slug}`} className="flex items-center justify-center gap-2 w-full">
+            <span>{dict.cars.viewDetails}</span>
+            <div className="bg-background/20 rounded-full p-1 transition-transform duration-300 group-hover:scale-110">
+              {isRtl ? (
+                <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+              ) : (
+                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              )}
+            </div>
           </Link>
         </Button>
       </CardFooter>

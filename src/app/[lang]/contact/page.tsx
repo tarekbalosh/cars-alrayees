@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                 <Phone className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
                 <div>
                   <h4 className="font-semibold mb-1">{dict.contact.phone}</h4>
-                  <p className="text-muted-foreground">+60 12-345 6789<br />+60 3-1234 5678</p>
+                  <p className="text-muted-foreground">+601169397149</p>
                 </div>
               </div>
               
@@ -55,7 +55,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                 <Mail className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
                 <div>
                   <h4 className="font-semibold mb-1">{dict.contact.email}</h4>
-                  <p className="text-muted-foreground">info@alrayees.com<br />support@alrayees.com</p>
+                  <p className="text-muted-foreground">info@gmail.com</p>
                 </div>
               </div>
 
