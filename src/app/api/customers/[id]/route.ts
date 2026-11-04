@@ -5,10 +5,11 @@ const customerRepo = new PrismaCustomerRepository();
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const customer = await customerRepo.findById(params.id);
+    const { id } = await params;
+    const customer = await customerRepo.findById(id);
     if (!customer) {
       return NextResponse.json({ success: false, message: 'Customer not found' }, { status: 404 });
     }
@@ -21,11 +22,12 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await request.json();
-    const customer = await customerRepo.update(params.id, body);
+    const customer = await customerRepo.update(id, body);
     return NextResponse.json({ success: true, customer });
   } catch (error: any) {
     console.error('Update Customer Error:', error);
