@@ -1,57 +1,78 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Dictionary, Locale } from '@/i18n';
+import { siteConfig } from '@/config/site';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Container } from '@/components/design-system';
 
 interface HeroProps {
   dict: Dictionary;
   lang: Locale;
 }
 
-import Image from 'next/image';
-
 export function Hero({ dict, lang }: HeroProps) {
   const isRtl = lang === 'ar';
-  const Icon = isRtl ? ArrowLeft : ArrowRight;
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative w-full overflow-hidden pt-32 pb-40 min-h-[80vh] flex items-center">
+    <section className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground py-20 sm:py-28 lg:py-32">
       {/* Background Image */}
       <div className="absolute inset-0 -z-20">
-        <Image 
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80"
-          alt="Luxury car on a beautiful road"
+        <Image
+          src={siteConfig.images.hero}
+          alt={dict.hero.title}
           fill
-          className="object-cover object-center"
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
           priority
         />
       </div>
-      
-      {/* Gradient Overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30 -z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent -z-10" />
-      
-      <div className="container mx-auto px-4 flex flex-col items-start text-start relative z-10">
-        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 max-w-4xl text-white drop-shadow-md leading-tight">
-          {dict.hero.title}
-        </h1>
-        <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-2xl leading-relaxed drop-shadow">
-          {dict.hero.subtitle}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4">
-          <Button size="lg" asChild className="font-semibold text-lg px-8 h-14 rounded-full shadow-lg hover:shadow-primary/50 transition-all duration-300 hover:-translate-y-1 bg-primary text-primary-foreground border-0">
-            <Link href={`/${lang}/cars`}>
-              {dict.hero.cta}
-              <Icon className="ml-2 h-5 w-5 rtl:mr-2 rtl:ml-0" />
-            </Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild className="font-semibold text-lg px-8 h-14 rounded-full backdrop-blur-md bg-white/10 border-white/30 text-white hover:bg-white/20 hover:text-white transition-all duration-300 hover:-translate-y-1">
-            <Link href={`/${lang}/contact`}>
-              {dict.hero.ctaSecondary}
-            </Link>
-          </Button>
+
+      {/* High-contrast Midnight Navy Scrim */}
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081829]/95 via-primary/85 to-[#0f2942]/70"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-28 -end-24 -z-10 h-96 w-96 rounded-full bg-brand-accent-on-dark/15 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <Container>
+        <div className="flex flex-col items-start text-start max-w-3xl gap-6">
+          <Badge variant="dark" className="px-3.5 py-1 text-xs uppercase tracking-wider">
+            {dict.hero.eyebrow}
+          </Badge>
+
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            {dict.hero.title}
+          </h1>
+
+          <p className="text-lg sm:text-xl text-white/85 max-w-2xl leading-relaxed">
+            {dict.hero.subtitle}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2 w-full sm:w-auto">
+            <Button variant="accent" size="lg" asChild>
+              <Link href={`/${lang}/cars`}>
+                <span>{dict.hero.cta}</span>
+                <ArrowIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 hover:text-white"
+            >
+              <Link href={`/${lang}/contact`}>{dict.hero.ctaSecondary}</Link>
+            </Button>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

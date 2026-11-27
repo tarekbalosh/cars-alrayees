@@ -1,24 +1,40 @@
 'use client';
 
 import { useState } from 'react';
+import { Loader2, AlertCircle, Lock } from 'lucide-react';
+import type { Dictionary, Locale } from '@/i18n';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
 
-export function BookingForm({ carId, initialDays, pricing, lang, dict }: any) {
-  const router = useRouter();
+interface BookingFormProps {
+  carId: string;
+  initialDays: number;
+  pricing: {
+    dailyRate: number | string;
+    securityDeposit: number | string;
+  };
+  lang: Locale;
+  dict: Dictionary;
+}
+
+export function BookingForm({
+  carId,
+  initialDays,
+  lang,
+  dict,
+}: BookingFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Default dates
   const today = new Date();
   const tmr = new Date(today);
   tmr.setDate(tmr.getDate() + 1);
-  
+
   const future = new Date(tmr);
   future.setDate(future.getDate() + initialDays);
+
+  const defaultLocation = dict.booking.mainOffice;
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -29,8 +45,8 @@ export function BookingForm({ carId, initialDays, pricing, lang, dict }: any) {
     pickupTime: '10:00',
     returnDate: future.toISOString().split('T')[0],
     returnTime: '10:00',
-    pickupLocation: lang === 'ar' ? 'المكتب الرئيسي' : 'Main Office',
-    returnLocation: lang === 'ar' ? 'المكتب الرئيسي' : 'Main Office',
+    pickupLocation: defaultLocation,
+    returnLocation: defaultLocation,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -50,7 +66,7 @@ export function BookingForm({ carId, initialDays, pricing, lang, dict }: any) {
         },
         body: JSON.stringify({
           ...formData,
-          carId
+          carId,
         }),
       });
 
@@ -60,16 +76,12 @@ export function BookingForm({ carId, initialDays, pricing, lang, dict }: any) {
         throw new Error(data.message || 'Failed to create booking');
       }
 
-      // We have a payment URL from Fiuu!
-      // In Fiuu Hosted Payment, we usually need to construct a form and submit it via POST
-      // However, if the API returns a direct GET URL or parameters, we handle it here.
       if (data.payment && data.payment.paymentUrl) {
-        // Build a form dynamically and submit it
         const form = document.createElement('form');
         form.method = 'POST';
         form.action = data.payment.paymentUrl;
 
-        Object.keys(data.payment.parameters).forEach(key => {
+        Object.keys(data.payment.parameters).forEach((key) => {
           const hiddenField = document.createElement('input');
           hiddenField.type = 'hidden';
           hiddenField.name = key;
@@ -82,72 +94,173 @@ export function BookingForm({ carId, initialDays, pricing, lang, dict }: any) {
       } else {
         throw new Error('Payment gateway error');
       }
-
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : lang === 'ar'
+          ? 'حدث خطأ أثناء إنشاء الحجز'
+          : 'Failed to create booking'
+      );
       setLoading(false);
     }
   };
 
+  const todayIso = new Date().toISOString().split('T')[0];
+
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-4 bg-destructive/10 text-destructive rounded-lg text-sm">
-          {error}
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-xl border border-destructive/25 bg-destructive-soft px-4 py-3 text-sm font-medium text-destructive-soft-foreground"
+        >
+          <AlertCircle className="size-4 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{error}</span>
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="firstName">{lang === 'ar' ? 'الاسم الأول' : 'First Name'} *</Label>
-          <Input id="firstName" name="firstName" required value={formData.firstName} onChange={handleChange} />
+          <Label htmlFor="firstName">
+            {dict.booking.firstName} <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            id="firstName"
+            name="firstName"
+            required
+            autoComplete="given-name"
+            value={formData.firstName}
+            onChange={handleChange}
+          />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="lastName">{lang === 'ar' ? 'الاسم الأخير' : 'Last Name'} *</Label>
-          <Input id="lastName" name="lastName" required value={formData.lastName} onChange={handleChange} />
+          <Label htmlFor="lastName">
+            {dict.booking.lastName} <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            id="lastName"
+            name="lastName"
+            required
+            autoComplete="family-name"
+            value={formData.lastName}
+            onChange={handleChange}
+          />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="email">{lang === 'ar' ? 'البريد الإلكتروني' : 'Email'} *</Label>
-          <Input id="email" type="email" name="email" required value={formData.email} onChange={handleChange} />
+          <Label htmlFor="email">
+            {dict.booking.email} <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            id="email"
+            type="email"
+            name="email"
+            dir="ltr"
+            required
+            autoComplete="email"
+            value={formData.email}
+            onChange={handleChange}
+          />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">{lang === 'ar' ? 'رقم الهاتف (واتساب)' : 'Phone (WhatsApp)'} *</Label>
-          <Input id="phone" type="tel" name="phone" required value={formData.phone} onChange={handleChange} />
+          <Label htmlFor="phone">
+            {dict.booking.phone} <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            id="phone"
+            type="tel"
+            name="phone"
+            dir="ltr"
+            required
+            autoComplete="tel"
+            value={formData.phone}
+            onChange={handleChange}
+          />
         </div>
       </div>
 
-      <div className="border-t pt-6 mt-6">
-        <h3 className="text-lg font-semibold mb-4">{lang === 'ar' ? 'تفاصيل الاستلام والتسليم' : 'Pickup & Return Details'}</h3>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div className="border-t border-border pt-6 space-y-4">
+        <h3 className="font-heading text-base font-bold text-foreground">
+          {dict.booking.pickupReturn}
+        </h3>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="pickupDate">{lang === 'ar' ? 'تاريخ الاستلام' : 'Pickup Date'} *</Label>
-            <Input id="pickupDate" type="date" name="pickupDate" required min={new Date().toISOString().split('T')[0]} value={formData.pickupDate} onChange={handleChange} />
+            <Label htmlFor="pickupDate">
+              {dict.booking.pickupDate} <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="pickupDate"
+              type="date"
+              name="pickupDate"
+              required
+              min={todayIso}
+              value={formData.pickupDate}
+              onChange={handleChange}
+            />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="pickupTime">{lang === 'ar' ? 'وقت الاستلام' : 'Pickup Time'} *</Label>
-            <Input id="pickupTime" type="time" name="pickupTime" required value={formData.pickupTime} onChange={handleChange} />
+            <Label htmlFor="pickupTime">
+              {dict.booking.pickupTime} <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="pickupTime"
+              type="time"
+              name="pickupTime"
+              required
+              value={formData.pickupTime}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="returnDate">{lang === 'ar' ? 'تاريخ التسليم' : 'Return Date'} *</Label>
-            <Input id="returnDate" type="date" name="returnDate" required min={formData.pickupDate} value={formData.returnDate} onChange={handleChange} />
+            <Label htmlFor="returnDate">
+              {dict.booking.returnDate} <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="returnDate"
+              type="date"
+              name="returnDate"
+              required
+              min={formData.pickupDate}
+              value={formData.returnDate}
+              onChange={handleChange}
+            />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="returnTime">{lang === 'ar' ? 'وقت التسليم' : 'Return Time'} *</Label>
-            <Input id="returnTime" type="time" name="returnTime" required value={formData.returnTime} onChange={handleChange} />
+            <Label htmlFor="returnTime">
+              {dict.booking.returnTime} <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="returnTime"
+              type="time"
+              name="returnTime"
+              required
+              value={formData.returnTime}
+              onChange={handleChange}
+            />
           </div>
         </div>
       </div>
 
-      <Button type="submit" className="w-full h-12 text-lg mt-8" disabled={loading}>
-        {loading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-        {lang === 'ar' ? 'المتابعة للدفع الآمن' : 'Proceed to Secure Payment'}
+      <Button
+        type="submit"
+        variant="accent"
+        size="lg"
+        className="w-full"
+        disabled={loading}
+      >
+        {loading ? (
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <Lock className="size-4" aria-hidden="true" />
+        )}
+        <span>{loading ? dict.booking.processing : dict.booking.proceed}</span>
       </Button>
     </form>
   );

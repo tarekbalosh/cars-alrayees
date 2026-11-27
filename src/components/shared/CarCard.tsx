@@ -1,12 +1,20 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import {
+  Users,
+  Briefcase,
+  Fuel,
+  Settings,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Users, Briefcase, Fuel, Settings, ChevronRight, ChevronLeft } from 'lucide-react';
 import type { CarWithDetails } from '@/core/domain';
 import type { Dictionary, Locale } from '@/i18n';
 import { TRANSMISSION_LABELS, FUEL_TYPE_LABELS } from '@/lib/constants';
+import { siteConfig } from '@/config/site';
 
 interface CarCardProps {
   car: CarWithDetails;
@@ -15,95 +23,129 @@ interface CarCardProps {
 }
 
 export function CarCard({ car, dict, lang }: CarCardProps) {
-  const primaryImage = car.images?.find((img) => img.isPrimary) || car.images?.[0];
-  const imageUrl = primaryImage?.url || '/placeholder-car.jpg';
-  const imageAlt = lang === 'ar' ? (primaryImage?.altAr || car.brand) : (primaryImage?.altEn || car.brand);
+  const primaryImage =
+    car.images?.find((img) => img.isPrimary) || car.images?.[0];
+  const imageUrl = primaryImage?.url || siteConfig.images.carFallback;
+  const imageAlt =
+    lang === 'ar'
+      ? primaryImage?.altAr || `${car.brand} ${car.model}`
+      : primaryImage?.altEn || `${car.brand} ${car.model}`;
   const transmissionLabel = TRANSMISSION_LABELS[lang][car.transmission];
   const fuelTypeLabel = FUEL_TYPE_LABELS[lang][car.fuelType];
+  const categoryName =
+    lang === 'ar' ? car.category?.nameAr : car.category?.nameEn;
   const isRtl = lang === 'ar';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <Card className="p-0 overflow-hidden group flex flex-col h-full rounded-2xl border border-border/40 bg-card shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+    <Card className="p-0 gap-0 group flex flex-col h-full transition-all duration-200 hover:shadow-[var(--ds-shadow-card-hover)] hover:border-primary/25">
+      {/* Fixed aspect-ratio media */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
         <Image
           src={imageUrl}
           alt={imageAlt}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        
-        {!car.isAvailable && (
-          <div className="absolute inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-10">
-            <Badge variant="destructive" className="text-lg px-6 py-2 rounded-xl shadow-lg">
-              {dict.cars.unavailable}
+
+        {/* Top badges */}
+        <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
+          {categoryName ? (
+            <Badge
+              variant="secondary"
+              className="bg-background/90 text-foreground backdrop-blur-xs shadow-2xs"
+            >
+              {categoryName}
             </Badge>
-          </div>
-        )}
-      </div>
-      
-      <CardContent className="p-6 flex-1 flex flex-col relative z-10 bg-card">
-        <div className="flex justify-between items-start mb-6">
-          <div className="space-y-1.5">
-            <h3 className="text-xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-1">
-              {car.brand} {car.model}
-            </h3>
-            <div className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
-              {car.year}
-            </div>
-          </div>
-          {car.pricing && (
-            <div className="text-right flex flex-col items-end shrink-0 pl-2 rtl:pl-0 rtl:pr-2">
-              <div className="flex items-baseline gap-1">
-                <span className="text-2xl font-black text-primary">
-                  {car.pricing.dailyRate}
-                </span>
-                <span className="text-sm font-bold text-primary/70">
-                  {dict.common.currency}
-                </span>
-              </div>
-              <span className="text-xs text-muted-foreground font-medium mt-0.5">
-                {dict.cars.perDay}
-              </span>
-            </div>
+          ) : (
+            <span />
           )}
+
+          <Badge variant={car.isAvailable ? 'success' : 'destructive'}>
+            {car.isAvailable ? dict.cars.available : dict.cars.unavailable}
+          </Badge>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 mt-auto">
-          <div className="flex items-center text-xs font-medium text-muted-foreground bg-muted/40 rounded-xl p-2.5 border border-border/40 transition-colors group-hover:bg-muted/60">
-            <Users className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0 text-primary/70 shrink-0" />
-            <span className="truncate">{car.seats} {dict.carDetails.seats}</span>
+        {!car.isAvailable && (
+          <div
+            className="absolute inset-0 bg-foreground/35 backdrop-blur-[1px]"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+
+      {/* Body */}
+      <CardContent className="p-5 flex-1 flex flex-col gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="font-heading text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-1">
+              {car.brand} {car.model}
+            </h3>
+            <span className="shrink-0 rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground tabular-nums">
+              {car.year}
+            </span>
           </div>
-          <div className="flex items-center text-xs font-medium text-muted-foreground bg-muted/40 rounded-xl p-2.5 border border-border/40 transition-colors group-hover:bg-muted/60">
-            <Briefcase className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0 text-primary/70 shrink-0" />
-            <span className="truncate">{car.luggageCapacity} {dict.carDetails.luggage}</span>
+        </div>
+
+        {/* Specifications */}
+        <div className="grid grid-cols-2 gap-2.5 mt-auto">
+          <div className="flex items-center gap-2 rounded-lg bg-surface-subtle px-2.5 py-2 text-xs font-medium text-muted-foreground border border-border/60">
+            <Users className="size-3.5 text-primary shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              {car.seats} {dict.carDetails.seats}
+            </span>
           </div>
-          <div className="flex items-center text-xs font-medium text-muted-foreground bg-muted/40 rounded-xl p-2.5 border border-border/40 transition-colors group-hover:bg-muted/60">
-            <Settings className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0 text-primary/70 shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg bg-surface-subtle px-2.5 py-2 text-xs font-medium text-muted-foreground border border-border/60">
+            <Briefcase className="size-3.5 text-primary shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              {car.luggageCapacity} {dict.carDetails.luggage}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 rounded-lg bg-surface-subtle px-2.5 py-2 text-xs font-medium text-muted-foreground border border-border/60">
+            <Settings className="size-3.5 text-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{transmissionLabel}</span>
           </div>
-          <div className="flex items-center text-xs font-medium text-muted-foreground bg-muted/40 rounded-xl p-2.5 border border-border/40 transition-colors group-hover:bg-muted/60">
-            <Fuel className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0 text-primary/70 shrink-0" />
+          <div className="flex items-center gap-2 rounded-lg bg-surface-subtle px-2.5 py-2 text-xs font-medium text-muted-foreground border border-border/60">
+            <Fuel className="size-3.5 text-primary shrink-0" aria-hidden="true" />
             <span className="truncate">{fuelTypeLabel}</span>
           </div>
         </div>
       </CardContent>
 
-      <CardFooter className="p-5 pt-2 border-t-0 bg-transparent mt-auto">
-        <Button 
-          asChild 
-          className="w-full h-12 rounded-xl font-bold text-base shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 hover:-translate-y-1 bg-gradient-to-r from-primary to-primary/80 hover:from-primary hover:to-primary text-primary-foreground border-0" 
-          variant={car.isAvailable ? "default" : "secondary"}
+      {/* Aligned Price & CTA Footer */}
+      <CardFooter className="p-5 pt-4 flex items-center justify-between gap-3 bg-surface-subtle/50 border-t border-border">
+        <div className="min-w-0">
+          {car.pricing ? (
+            <>
+              <div className="flex items-baseline gap-1 tabular-nums">
+                <span className="font-heading text-xl font-extrabold text-primary">
+                  {Number(car.pricing.dailyRate).toLocaleString()}
+                </span>
+                <span className="text-xs font-bold text-muted-foreground">
+                  {dict.common.currency}
+                </span>
+              </div>
+              <span className="block text-xs text-muted-foreground">
+                {dict.cars.perDay}
+              </span>
+            </>
+          ) : (
+            <span className="text-sm font-semibold text-primary">
+              {dict.carDetails.inquireWhatsApp}
+            </span>
+          )}
+        </div>
+
+        <Button
+          asChild
+          size="sm"
+          variant={car.isAvailable ? 'default' : 'secondary'}
+          className="shrink-0"
         >
-          <Link href={`/${lang}/cars/${car.slug}`} className="flex items-center justify-center gap-2 w-full">
+          <Link href={`/${lang}/cars/${car.slug}`}>
             <span>{dict.cars.viewDetails}</span>
-            <div className="bg-background/20 rounded-full p-1 transition-transform duration-300 group-hover:scale-110">
-              {isRtl ? (
-                <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-              ) : (
-                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              )}
-            </div>
+            <ArrowIcon className="size-4" aria-hidden="true" />
           </Link>
         </Button>
       </CardFooter>

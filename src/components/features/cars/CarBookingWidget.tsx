@@ -1,15 +1,16 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
+import { CalendarDays, MessageCircle, ArrowLeft, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Phone, CalendarDays } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import Link from 'next/link';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface Pricing {
-  dailyRate: any;
-  securityDeposit: any;
+  dailyRate: number | string;
+  securityDeposit: number | string;
 }
 
 interface Translations {
@@ -33,18 +34,37 @@ interface CarBookingWidgetProps {
   isAvailable: boolean;
 }
 
-export function CarBookingWidget({ pricing, carBrand, carModel, carSlug, whatsappNumber, t, lang, isAvailable }: CarBookingWidgetProps) {
+export function CarBookingWidget({
+  pricing,
+  carBrand,
+  carModel,
+  carSlug,
+  whatsappNumber,
+  t,
+  lang,
+  isAvailable,
+}: CarBookingWidgetProps) {
   const [days, setDays] = React.useState<number>(1);
   const isRtl = lang === 'ar';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const dailyRateNum = pricing ? Number(pricing.dailyRate) : 0;
-  const totalPrice = dailyRateNum * days;
+  const effectiveDays = Math.max(1, days);
+  const totalPrice = dailyRateNum * effectiveDays;
 
-  const checkoutUrl = `/${lang}/book/${carSlug}?days=${days}`;
+  const checkoutUrl = `/${lang}/book/${carSlug}?days=${effectiveDays}`;
+
+  const whatsappDigits = whatsappNumber.replace(/[^\d]/g, '');
+  const whatsappMessage = isRtl
+    ? `مرحباً، أود الاستفسار عن سيارة ${carBrand} ${carModel} لمدة ${effectiveDays} يوم.`
+    : `Hello, I would like to inquire about ${carBrand} ${carModel} for ${effectiveDays} day(s).`;
+  const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
 
   const handleDaysChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseInt(e.target.value);
-    if (!isNaN(val) && val > 0) {
+    const val = parseInt(e.target.value, 10);
+    if (!Number.isNaN(val) && val > 0) {
       setDays(val);
     } else if (e.target.value === '') {
       setDays(0);
@@ -58,61 +78,90 @@ export function CarBookingWidget({ pricing, carBrand, carModel, carSlug, whatsap
   };
 
   return (
-    <div className="bg-muted/30 p-8 rounded-2xl border border-border/50 space-y-6">
-      {pricing ? (
-        <>
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
-            <div>
-              <span className="text-4xl font-bold text-primary">{pricing.dailyRate}</span>
-              <span className="text-muted-foreground font-medium ml-2 rtl:ml-0 rtl:mr-2">
-                {t.currency} / {t.perDay}
-              </span>
-            </div>
-            <div className="text-sm text-muted-foreground">
-              <p>{t.securityDeposit}: {pricing.securityDeposit} {t.currency}</p>
-            </div>
-          </div>
-          
-          <div className="space-y-3 bg-background p-4 rounded-xl border border-border/50">
-            <Label htmlFor="rental-days" className="text-base font-semibold flex items-center gap-2">
-              <CalendarDays className="w-5 h-5 text-primary" />
-              {t.rentalDuration}
-            </Label>
-            <div className="flex items-center gap-4">
-              <div className="w-1/3">
-                <Input 
-                  id="rental-days"
-                  type="number" 
-                  min="1" 
-                  value={days === 0 ? '' : days} 
-                  onChange={handleDaysChange}
-                  onBlur={handleBlur}
-                  className="h-14 text-xl text-center font-bold bg-muted/20"
-                />
+    <Card className="bg-surface-subtle/60">
+      <CardContent className="space-y-6">
+        {pricing ? (
+          <>
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-border">
+              <div className="flex items-baseline gap-1.5 tabular-nums">
+                <span className="font-heading text-3xl sm:text-4xl font-extrabold text-primary">
+                  {Number(pricing.dailyRate).toLocaleString()}
+                </span>
+                <span className="text-sm font-semibold text-muted-foreground">
+                  {t.currency} {t.perDay}
+                </span>
               </div>
-              <div className="flex-1 text-center bg-primary/5 p-3 rounded-xl border border-primary/10">
-                <span className="block text-xs text-primary/70 uppercase font-bold tracking-wider mb-1">{t.totalPrice}</span>
-                <span className="block text-2xl sm:text-3xl font-bold text-primary">{totalPrice.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">{t.currency}</span></span>
+              <p className="text-sm text-muted-foreground tabular-nums">
+                {t.securityDeposit}:{' '}
+                <strong className="text-foreground">
+                  {Number(pricing.securityDeposit).toLocaleString()} {t.currency}
+                </strong>
+              </p>
+            </div>
+
+            <div className="space-y-3 rounded-xl border border-border bg-card p-4">
+              <Label
+                htmlFor="rental-days"
+                className="text-sm font-semibold flex items-center gap-2 text-foreground"
+              >
+                <CalendarDays className="size-4 text-primary" aria-hidden="true" />
+                <span>{t.rentalDuration}</span>
+              </Label>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-stretch">
+                <div>
+                  <Input
+                    id="rental-days"
+                    type="number"
+                    min="1"
+                    value={days === 0 ? '' : days}
+                    onChange={handleDaysChange}
+                    onBlur={handleBlur}
+                    className="h-full min-h-14 text-xl text-center font-bold tabular-nums"
+                  />
+                </div>
+                <div className="sm:col-span-2 flex flex-col justify-center rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-center">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                    {t.totalPrice}
+                  </span>
+                  <span className="font-heading text-2xl sm:text-3xl font-extrabold text-primary tabular-nums">
+                    {totalPrice.toLocaleString()}{' '}
+                    <span className="text-sm font-semibold text-muted-foreground">
+                      {t.currency}
+                    </span>
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </>
-      ) : (
-        <div className="text-xl font-semibold">{t.inquireWhatsApp}</div>
-      )}
-      
-      {isAvailable ? (
-        <Button size="lg" asChild className="w-full h-14 text-lg font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20">
-          <Link href={checkoutUrl}>
-            {t.bookNow}
-          </Link>
-        </Button>
-      ) : (
-        <Button size="lg" disabled className="w-full h-14 text-lg font-semibold">
-          <Phone className={isRtl ? "w-5 h-5 ml-2" : "w-5 h-5 mr-2"} />
-          {t.bookNow}
-        </Button>
-      )}
-    </div>
+          </>
+        ) : (
+          <p className="font-heading text-lg font-bold text-foreground">
+            {t.inquireWhatsApp}
+          </p>
+        )}
+
+        <div className="flex flex-col sm:flex-row gap-3">
+          {isAvailable ? (
+            <Button variant="accent" size="lg" asChild className="flex-1">
+              <Link href={checkoutUrl}>
+                <span>{t.bookNow}</span>
+                <ArrowIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          ) : (
+            <Button size="lg" disabled className="flex-1">
+              {t.bookNow}
+            </Button>
+          )}
+
+          <Button variant="outline" size="lg" asChild className="sm:w-auto">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="size-4" aria-hidden="true" />
+              <span>{t.inquireWhatsApp}</span>
+            </a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
   );
 }

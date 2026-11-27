@@ -1,12 +1,28 @@
+import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
+import { siteConfig, getWhatsAppHref } from '@/config/site';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import {
+  Container,
+  Section,
+  PageHero,
+  CTASection,
+} from '@/components/design-system';
+import { ContactForm } from '@/components/features/contact/ContactForm';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   return {
@@ -15,96 +31,138 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
-  const dict = await getDictionary(lang as Locale);
+  const locale = lang as Locale;
+  const dict = await getDictionary(locale);
+
+  const address =
+    locale === 'ar'
+      ? siteConfig.contact.address.fullAr
+      : siteConfig.contact.address.fullEn;
+  const businessHours =
+    locale === 'ar'
+      ? siteConfig.contact.businessHours.ar
+      : siteConfig.contact.businessHours.en;
 
   return (
-    <div className="container mx-auto px-4 py-12 md:py-24">
-      <div className="text-center mb-16 max-w-2xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">{dict.nav.contact}</h1>
-        <p className="text-xl text-muted-foreground">
-          {dict.contact.subtitle}
-        </p>
-      </div>
+    <div className="flex flex-col flex-1">
+      <PageHero
+        eyebrow={dict.contact.eyebrow}
+        title={dict.contact.title}
+        description={dict.contact.subtitle}
+        imageSrc={siteConfig.images.aboutHero}
+        imageAlt={dict.contact.title}
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
-        {/* Contact Info */}
-        <div className="space-y-8">
-          <div className="bg-muted/30 p-8 rounded-2xl border border-border/50">
-            <h3 className="text-2xl font-bold mb-6">{dict.contact.title}</h3>
-            
-            <div className="space-y-6">
-              <div className="flex items-start">
-                <MapPin className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
-                <div>
-                  <h4 className="font-semibold mb-1">Our Location</h4>
-                  <p className="text-muted-foreground">123 Business Avenue, KLCC<br />50450 Kuala Lumpur, Malaysia</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start">
-                <Phone className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
-                <div>
-                  <h4 className="font-semibold mb-1">{dict.contact.phone}</h4>
-                  <p className="text-muted-foreground">+601169397149</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start">
-                <Mail className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
-                <div>
-                  <h4 className="font-semibold mb-1">{dict.contact.email}</h4>
-                  <p className="text-muted-foreground">info@gmail.com</p>
-                </div>
-              </div>
+      <Section tone="subtle" spacing="md">
+        <Container>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+            {/* Contact Information */}
+            <div className="lg:col-span-5">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-2xl">
+                    {dict.contact.infoTitle}
+                  </CardTitle>
+                  <CardDescription>{dict.contact.infoSubtitle}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <MapPin className="size-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-bold text-foreground mb-1">
+                        {dict.contact.location}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {address}
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="flex items-start">
-                <Clock className="w-6 h-6 text-primary mt-1 mr-4 rtl:ml-4 rtl:mr-0" />
-                <div>
-                  <h4 className="font-semibold mb-1">Business Hours</h4>
-                  <p className="text-muted-foreground">Monday - Friday: 9:00 AM - 6:00 PM<br />Saturday: 9:00 AM - 2:00 PM</p>
-                </div>
-              </div>
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Phone className="size-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-bold text-foreground mb-1">
+                        {dict.contact.phone}
+                      </h3>
+                      <a
+                        href={siteConfig.contact.phoneHref}
+                        dir="ltr"
+                        className="inline-block text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        {siteConfig.contact.phoneDisplay}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Mail className="size-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-bold text-foreground mb-1">
+                        {dict.contact.email}
+                      </h3>
+                      <a
+                        href={siteConfig.contact.emailHref}
+                        dir="ltr"
+                        className="inline-block text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        {siteConfig.contact.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Clock className="size-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-sm font-bold text-foreground mb-1">
+                        {dict.contact.businessHours}
+                      </h3>
+                      <div className="space-y-1 text-sm text-muted-foreground">
+                        {businessHours.map((line) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-border">
+                    <Button variant="accent" size="lg" asChild className="w-full">
+                      <a
+                        href={getWhatsAppHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="size-4" aria-hidden="true" />
+                        <span>{dict.contact.whatsapp}</span>
+                      </a>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Contact Form */}
+            <div className="lg:col-span-7">
+              <ContactForm dict={dict} />
             </div>
           </div>
-        </div>
+        </Container>
+      </Section>
 
-        {/* Contact Form */}
-        <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
-          <h3 className="text-2xl font-bold mb-6">Send us a Message</h3>
-          <form className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="name">Full Name</Label>
-                <Input id="name" placeholder="John Doe" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" placeholder="john@example.com" />
-              </div>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="subject">Subject</Label>
-              <Input id="subject" placeholder="How can we help you?" />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="message">Message</Label>
-              <Textarea 
-                id="message" 
-                placeholder="Write your message here..." 
-                className="min-h-[150px] resize-none"
-              />
-            </div>
-            
-            <Button type="button" size="lg" className="w-full h-12 text-lg font-semibold">
-              Send Message
-            </Button>
-          </form>
-        </div>
-      </div>
+      <CTASection lang={locale} dict={dict} />
     </div>
   );
 }

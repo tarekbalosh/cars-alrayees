@@ -1,10 +1,23 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CarFront, Menu, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Locale, Dictionary } from '@/i18n';
+import { getBrandName } from '@/config/site';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from '@/components/ui/sheet';
+import { Container } from '@/components/design-system';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { SITE_NAME, SITE_NAME_AR } from '@/lib/constants';
 
 interface HeaderProps {
   lang: Locale;
@@ -12,37 +25,159 @@ interface HeaderProps {
 }
 
 export function Header({ lang, dict }: HeaderProps) {
-  const siteName = lang === 'ar' ? SITE_NAME_AR : SITE_NAME;
+  const siteName = getBrandName(lang);
   const pathname = usePathname();
+  const isRtl = lang === 'ar';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+  const [scrolled, setScrolled] = React.useState(false);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
 
-  const isActive = (path: string) => {
-    if (path === `/${lang}`) {
-      return pathname === path;
-    }
-    return pathname.startsWith(path);
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const navItems = [
+    { href: `/${lang}`, label: dict.nav.home, exact: true },
+    { href: `/${lang}/cars`, label: dict.nav.cars, exact: false },
+    { href: `/${lang}/services`, label: dict.nav.services, exact: false },
+    { href: `/${lang}/about`, label: dict.nav.about, exact: false },
+    { href: `/${lang}/contact`, label: dict.nav.contact, exact: false },
+  ];
+
+  const isActive = (href: string, exact: boolean) => {
+    if (exact) return pathname === href;
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href={`/${lang}`} className="flex items-center space-x-2 rtl:space-x-reverse">
-          <span className="text-2xl font-bold tracking-tight text-primary">
-            {siteName}
-          </span>
-        </Link>
-        
-        <nav className="hidden md:flex items-center space-x-6 text-sm font-medium rtl:space-x-reverse">
-          <Link href={`/${lang}`} className={`transition-colors hover:text-foreground/80 ${isActive(`/${lang}`) ? 'text-foreground font-semibold' : 'text-foreground/60'}`}>{dict.nav.home}</Link>
-          <Link href={`/${lang}/cars`} className={`transition-colors hover:text-foreground/80 ${isActive(`/${lang}/cars`) ? 'text-foreground font-semibold' : 'text-foreground/60'}`}>{dict.nav.cars}</Link>
-          <Link href={`/${lang}/services`} className={`transition-colors hover:text-foreground/80 ${isActive(`/${lang}/services`) ? 'text-foreground font-semibold' : 'text-foreground/60'}`}>{dict.nav.services}</Link>
-          <Link href={`/${lang}/about`} className={`transition-colors hover:text-foreground/80 ${isActive(`/${lang}/about`) ? 'text-foreground font-semibold' : 'text-foreground/60'}`}>{dict.nav.about}</Link>
-          <Link href={`/${lang}/contact`} className={`transition-colors hover:text-foreground/80 ${isActive(`/${lang}/contact`) ? 'text-foreground font-semibold' : 'text-foreground/60'}`}>{dict.nav.contact}</Link>
-        </nav>
+    <header
+      className={cn(
+        'sticky top-0 z-50 w-full border-b transition-all duration-200',
+        scrolled
+          ? 'border-border bg-background/95 shadow-sm backdrop-blur-md'
+          : 'border-border/60 bg-background/90 backdrop-blur-xs'
+      )}
+    >
+      <Container>
+        <div className="flex h-16 md:h-18 items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            href={`/${lang}`}
+            className="flex items-center gap-2.5 min-w-0 group focus-visible:rounded-lg"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
+              <CarFront className="size-5 text-brand-accent-on-dark" aria-hidden="true" />
+            </span>
+            <span className="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-primary truncate">
+              {siteName}
+            </span>
+          </Link>
 
-        <div className="flex items-center space-x-4 rtl:space-x-reverse">
-          <LanguageSwitcher currentLang={lang} />
+          {/* Desktop Navigation */}
+          <nav
+            aria-label={dict.nav.menuTitle}
+            className="hidden lg:flex items-center gap-1"
+          >
+            {navItems.map((item) => {
+              const active = isActive(item.href, item.exact);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                    active
+                      ? 'bg-primary/10 text-primary font-semibold'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Right / End Actions */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <LanguageSwitcher currentLang={lang} className="hidden sm:inline-flex" />
+
+            <Button variant="accent" size="sm" asChild className="hidden sm:inline-flex">
+              <Link href={`/${lang}/cars`}>
+                <span>{dict.nav.bookNow}</span>
+                <ArrowIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+
+            {/* Mobile Drawer Trigger */}
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  className="lg:hidden"
+                  aria-label={dict.nav.openMenu}
+                >
+                  <Menu className="size-5" aria-hidden="true" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side={isRtl ? 'left' : 'right'}
+                className="w-[85vw] max-w-xs p-0 flex flex-col"
+              >
+                <SheetHeader className="border-b border-border px-5 py-4 text-start">
+                  <SheetTitle className="flex items-center gap-2.5 text-primary font-extrabold">
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-brand-accent-on-dark">
+                      <CarFront className="size-4" aria-hidden="true" />
+                    </span>
+                    <span className="truncate">{siteName}</span>
+                  </SheetTitle>
+                </SheetHeader>
+
+                <nav
+                  aria-label={dict.nav.menuTitle}
+                  className="flex flex-col gap-1 p-4 flex-1"
+                >
+                  {navItems.map((item) => {
+                    const active = isActive(item.href, item.exact);
+                    return (
+                      <SheetClose asChild key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? 'page' : undefined}
+                          className={cn(
+                            'flex items-center rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                            active
+                              ? 'bg-primary/10 text-primary font-semibold'
+                              : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+                          )}
+                        >
+                          {item.label}
+                        </Link>
+                      </SheetClose>
+                    );
+                  })}
+                </nav>
+
+                <div className="border-t border-border p-4 space-y-3 bg-surface-subtle/60">
+                  <LanguageSwitcher currentLang={lang} className="w-full justify-center" />
+                  <SheetClose asChild>
+                    <Button variant="accent" size="default" asChild className="w-full">
+                      <Link href={`/${lang}/cars`}>
+                        <span>{dict.nav.bookNow}</span>
+                        <ArrowIcon className="size-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </SheetClose>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

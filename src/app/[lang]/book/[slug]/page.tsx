@@ -1,92 +1,162 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { CarService } from '@/core/services';
+import { siteConfig } from '@/config/site';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Container,
+  Section,
+  PageHero,
+  CTASection,
+} from '@/components/design-system';
 import { BookingForm } from './BookingForm';
-import Image from 'next/image';
 
 interface BookPageProps {
   params: Promise<{ lang: string; slug: string }>;
   searchParams: Promise<{ days?: string }>;
 }
 
+export async function generateMetadata({ params }: BookPageProps) {
+  const { lang, slug } = await params;
+  const dict = await getDictionary(lang as Locale);
+  const car = await CarService.getCarBySlug(slug);
+  return {
+    title: car
+      ? `${dict.booking.title} - ${car.brand} ${car.model}`
+      : dict.booking.title,
+    description: dict.booking.subtitle,
+  };
+}
+
 export default async function BookPage({ params, searchParams }: BookPageProps) {
   const { lang, slug } = await params;
   const { days } = await searchParams;
-  
-  const dict = await getDictionary(lang as Locale);
+  const locale = lang as Locale;
+
+  const dict = await getDictionary(locale);
   const car = await CarService.getCarBySlug(slug);
-  
+
   if (!car || !car.pricing) {
     notFound();
   }
 
-  const initialDays = days ? parseInt(days, 10) : 1;
-  const primaryImage = car.images?.find((img) => img.isPrimary) || car.images?.[0];
+  const parsedDays = days ? parseInt(days, 10) : 1;
+  const initialDays = Number.isNaN(parsedDays) || parsedDays < 1 ? 1 : parsedDays;
+  const primaryImage =
+    car.images?.find((img) => img.isPrimary) || car.images?.[0];
+  const imageUrl = primaryImage?.url || siteConfig.images.carFallback;
 
   return (
-    <div className="container mx-auto px-4 py-12 max-w-5xl">
-      <h1 className="text-3xl md:text-4xl font-bold mb-8">
-        {lang === 'ar' ? 'إتمام الحجز' : 'Complete Booking'}
-      </h1>
-      
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
-          <div className="bg-card border rounded-2xl p-6 shadow-sm">
-            <h2 className="text-xl font-semibold mb-6">
-              {lang === 'ar' ? 'بيانات المستأجر' : 'Renter Details'}
-            </h2>
-            <BookingForm 
-              carId={car.id} 
-              initialDays={initialDays} 
-              pricing={car.pricing} 
-              lang={lang as Locale} 
-              dict={dict} 
-            />
-          </div>
-        </div>
-        
-        <div className="lg:col-span-1">
-          <div className="bg-muted/30 border rounded-2xl p-6 shadow-sm sticky top-24">
-            <h3 className="text-lg font-bold mb-4">{lang === 'ar' ? 'ملخص الحجز' : 'Booking Summary'}</h3>
-            
-            <div className="flex gap-4 mb-6">
-              {primaryImage && (
-                <div className="relative w-24 h-24 rounded-lg overflow-hidden shrink-0">
-                  <Image 
-                    src={primaryImage.url} 
-                    alt={`${car.brand} ${car.model}`}
-                    fill
-                    className="object-cover"
+    <div className="flex flex-col flex-1">
+      <PageHero
+        compact
+        eyebrow={dict.booking.eyebrow}
+        title={dict.booking.title}
+        description={dict.booking.subtitle}
+        backLink={{
+          href: `/${locale}/cars/${slug}`,
+          label: `${car.brand} ${car.model}`,
+          lang: locale,
+        }}
+      />
+
+      <Section tone="subtle" spacing="md">
+        <Container size="narrow">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+            {/* Booking Form */}
+            <div className="lg:col-span-7">
+              <Card>
+                <CardHeader className="border-b border-border">
+                  <CardTitle className="text-xl">
+                    {dict.booking.renterDetails}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <BookingForm
+                    carId={car.id}
+                    initialDays={initialDays}
+                    pricing={car.pricing}
+                    lang={locale}
+                    dict={dict}
                   />
-                </div>
-              )}
-              <div>
-                <h4 className="font-semibold text-lg">{car.brand} {car.model}</h4>
-                <p className="text-muted-foreground">{car.year}</p>
-              </div>
+                </CardContent>
+              </Card>
             </div>
-            
-            <div className="space-y-3 text-sm border-t pt-4">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">{lang === 'ar' ? 'الإيجار اليومي' : 'Daily Rate'}</span>
-                <span className="font-medium">{Number(car.pricing.dailyRate).toLocaleString()} {dict.common.currency}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">{lang === 'ar' ? 'مبلغ التأمين' : 'Security Deposit'}</span>
-                <span className="font-medium">{Number(car.pricing.securityDeposit).toLocaleString()} {dict.common.currency}</span>
-              </div>
-              
-              <div className="mt-4 bg-primary/10 p-4 rounded-xl flex justify-between items-center">
-                <span className="font-bold text-primary">{lang === 'ar' ? 'الإجمالي المتوقع' : 'Expected Total'}</span>
-                <div className="text-right">
-                  <span className="text-xs text-muted-foreground block">{lang === 'ar' ? 'سيتم حسابه نهائياً بناءً على التواريخ' : 'Will be calculated based on dates'}</span>
-                </div>
-              </div>
+
+            {/* Summary */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <Card>
+                <CardHeader className="border-b border-border">
+                  <CardTitle className="text-xl">
+                    {dict.booking.summary}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="flex items-center gap-4">
+                    <div className="relative size-20 rounded-xl overflow-hidden shrink-0 border border-border bg-surface-subtle">
+                      <Image
+                        src={imageUrl}
+                        alt={`${car.brand} ${car.model}`}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-lg font-bold text-foreground truncate">
+                        {car.brand} {car.model}
+                      </h3>
+                      <p className="text-sm text-muted-foreground tabular-nums">
+                        {car.year}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 border-t border-border pt-4 text-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">
+                        {dict.booking.dailyRate}
+                      </span>
+                      <span className="font-semibold text-foreground tabular-nums">
+                        {Number(car.pricing.dailyRate).toLocaleString()}{' '}
+                        {dict.common.currency}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">
+                        {dict.booking.securityDeposit}
+                      </span>
+                      <span className="font-semibold text-foreground tabular-nums">
+                        {Number(car.pricing.securityDeposit).toLocaleString()}{' '}
+                        {dict.common.currency}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 rounded-xl border border-primary/15 bg-primary/5 p-4 flex flex-col gap-1">
+                      <span className="font-heading text-sm font-bold text-primary">
+                        {dict.booking.expectedTotal}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {dict.booking.totalNote}
+                      </span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
-        </div>
-      </div>
+        </Container>
+      </Section>
+
+      <CTASection lang={locale} dict={dict} />
     </div>
   );
 }

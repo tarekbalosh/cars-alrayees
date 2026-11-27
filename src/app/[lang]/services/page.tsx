@@ -1,8 +1,31 @@
+import Link from 'next/link';
+import {
+  CalendarDays,
+  CalendarRange,
+  Clock,
+  Plane,
+  UserCheck,
+  ArrowLeft,
+  ArrowRight,
+} from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
-import { Shield, Clock, MapPin, Key, HeartHandshake, PhoneCall } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import {
+  Container,
+  Section,
+  SectionHeading,
+  PageHero,
+  CTASection,
+} from '@/components/design-system';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
   const dict = await getDictionary(lang as Locale);
   return {
@@ -11,63 +34,109 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-export default async function ServicesPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function ServicesPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const { lang } = await params;
-  const dict = await getDictionary(lang as Locale);
+  const locale = lang as Locale;
+  const dict = await getDictionary(locale);
+  const isRtl = locale === 'ar';
+  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const services = [
     {
-      icon: <Key className="w-10 h-10 mb-4 text-primary" />,
-      title: 'Daily & Weekly Rentals',
-      description: 'Flexible short-term rental options perfect for business trips, weekend getaways, or when your car is in the shop.'
+      icon: CalendarDays,
+      title: dict.services.daily,
+      description: dict.services.dailyDesc,
+      href: `/${locale}/cars`,
+      actionLabel: dict.services.exploreFleet,
     },
     {
-      icon: <Clock className="w-10 h-10 mb-4 text-primary" />,
-      title: 'Long-term Leasing',
-      description: 'Cost-effective monthly and yearly leasing solutions with maintenance included for ultimate peace of mind.'
+      icon: CalendarRange,
+      title: dict.services.weekly,
+      description: dict.services.weeklyDesc,
+      href: `/${locale}/cars`,
+      actionLabel: dict.services.exploreFleet,
     },
     {
-      icon: <MapPin className="w-10 h-10 mb-4 text-primary" />,
-      title: 'Airport Transfers',
-      description: 'Punctual and comfortable pick-up and drop-off services to and from the airport.'
+      icon: Clock,
+      title: dict.services.monthly,
+      description: dict.services.monthlyDesc,
+      href: `/${locale}/cars`,
+      actionLabel: dict.services.exploreFleet,
     },
     {
-      icon: <Shield className="w-10 h-10 mb-4 text-primary" />,
-      title: 'Chauffeur Services',
-      description: 'Professional, multilingual drivers available for corporate events, weddings, or city tours.'
+      icon: Plane,
+      title: dict.services.airport,
+      description: dict.services.airportDesc,
+      href: `/${locale}/contact`,
+      actionLabel: dict.services.inquireService,
     },
     {
-      icon: <HeartHandshake className="w-10 h-10 mb-4 text-primary" />,
-      title: 'Corporate Accounts',
-      description: 'Customized fleet solutions and dedicated account management for businesses of all sizes.'
+      icon: UserCheck,
+      title: dict.services.chauffeur,
+      description: dict.services.chauffeurDesc,
+      href: `/${locale}/contact`,
+      actionLabel: dict.services.inquireService,
     },
-    {
-      icon: <PhoneCall className="w-10 h-10 mb-4 text-primary" />,
-      title: '24/7 Roadside Assistance',
-      description: 'Round-the-clock support to ensure you are never stranded, no matter where your journey takes you.'
-    }
   ];
 
   return (
-    <div className="container mx-auto px-4 py-12 md:py-24">
-      <div className="text-center mb-16 max-w-2xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">{dict.nav.services}</h1>
-        <p className="text-xl text-muted-foreground">
-          Comprehensive mobility solutions designed to exceed your expectations.
-        </p>
-      </div>
+    <div className="flex flex-col flex-1">
+      <PageHero
+        eyebrow={dict.services.eyebrow}
+        title={dict.services.title}
+        description={dict.services.subtitle}
+        imageSrc={siteConfig.images.aboutHero}
+        imageAlt={dict.services.title}
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {services.map((service, idx) => (
-          <div key={idx} className="bg-card border border-border/50 rounded-2xl p-8 hover:shadow-lg transition-all hover:-translate-y-1">
-            {service.icon}
-            <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              {service.description}
-            </p>
+      <Section tone="subtle" spacing="md">
+        <Container>
+          <SectionHeading
+            align="center"
+            eyebrow={dict.services.eyebrow}
+            title={dict.services.title}
+            description={dict.services.subtitle}
+          />
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
+              const Icon = service.icon;
+              return (
+                <Card
+                  key={service.title}
+                  className="h-full transition-shadow duration-200 hover:shadow-[var(--ds-shadow-card-hover)]"
+                >
+                  <CardContent className="flex flex-col gap-4 flex-1">
+                    <div className="inline-flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="size-6" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-heading text-xl font-bold text-foreground">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
+                      {service.description}
+                    </p>
+                  </CardContent>
+                  <CardFooter className="bg-transparent border-t border-border/60 pt-4">
+                    <Button variant="ghost" size="sm" asChild className="px-0 text-primary hover:bg-transparent hover:text-brand-accent">
+                      <Link href={service.href}>
+                        <span>{service.actionLabel}</span>
+                        <ArrowIcon className="size-4" aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              );
+            })}
           </div>
-        ))}
-      </div>
+        </Container>
+      </Section>
+
+      <CTASection lang={locale} dict={dict} />
     </div>
   );
 }
