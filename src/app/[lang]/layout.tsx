@@ -9,9 +9,20 @@ import {
 import '../globals.css';
 import { isValidLocale, type Locale } from '@/i18n/config';
 import { notFound } from 'next/navigation';
-import { SITE_NAME, SITE_NAME_AR, SITE_URL } from '@/lib/constants';
+import { SITE_URL } from '@/lib/constants';
+import { siteConfig } from '@/config/site';
+import { getCompanySettings } from '@/lib/company-settings';
+import {
+  buildGoogleMapsHref,
+  getActiveSocialLinks,
+  getLocalizedAddress,
+  getLocalizedBrandName,
+  getLocalizedBusinessHours,
+  getLocalizedShortDescription,
+} from '@/lib/company-settings-validation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { SiteShell } from '@/components/layout/SiteShell';
 import { getDictionary } from '@/i18n';
 
 const enHeading = Outfit({
@@ -47,18 +58,27 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  const siteName = lang === 'ar' ? SITE_NAME_AR : SITE_NAME;
+  const locale: Locale = lang === 'ar' ? 'ar' : 'en';
+  const company = await getCompanySettings();
+  const siteName = getLocalizedBrandName(company, locale);
+  const description =
+    getLocalizedShortDescription(company, locale) ||
+    (locale === 'ar'
+      ? `${siteName} — مركزك المتكامل لتأجير السيارات وصيانة المركبات في ماليزيا.`
+      : `${siteName} — full-service automotive hub in Malaysia offering car rental, leasing, and certified vehicle maintenance workshop services.`);
 
   return {
     title: {
       template: `%s | ${siteName}`,
       default: siteName,
     },
-    description:
-      lang === 'ar'
-        ? 'خدمات تأجير السيارات الرائدة في ماليزيا. استأجر سيارات فخمة، اقتصادية، وعائلية بأفضل الأسعار.'
-        : 'Premium car rental services in Malaysia. Rent luxury, economy, SUV and sports cars at competitive prices.',
+    description,
     metadataBase: new URL(SITE_URL),
+    icons: company.faviconUrl
+      ? {
+          icon: company.faviconUrl,
+        }
+      : undefined,
     alternates: {
       languages: {
         'en-US': '/en',
@@ -67,14 +87,25 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     openGraph: {
       title: siteName,
-      description:
-        lang === 'ar'
-          ? 'خدمات تأجير السيارات الرائدة في ماليزيا'
-          : 'Premium car rental services in Malaysia',
+      description,
       url: SITE_URL,
       siteName,
-      locale: lang === 'ar' ? 'ar_SA' : 'en_US',
+      locale: locale === 'ar' ? 'ar_SA' : 'en_US',
       type: 'website',
+      images: [
+        {
+          url: siteConfig.brand.logo.ogImage,
+          width: 1200,
+          height: 630,
+          alt: siteName,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: siteName,
+      description,
+      images: [siteConfig.brand.logo.ogImage],
     },
   };
 }
@@ -96,7 +127,57 @@ export default async function RootLayout({
 
   const locale = lang as Locale;
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
-  const dict = await getDictionary(locale);
+  const [dict, company] = await Promise.all([
+    getDictionary(locale),
+    getCompanySettings(),
+  ]);
+
+  const brandName = getLocalizedBrandName(company, locale);
+  const shortDescription = getLocalizedShortDescription(company, locale);
+  const localizedAddress = getLocalizedAddress(company, locale);
+  const businessHours = getLocalizedBusinessHours(company, locale);
+  const socialLinks = getActiveSocialLinks(company);
+  const mapsHref = buildGoogleMapsHref(company);
+  const logoAbsUrl = company.logoUrl
+    ? company.logoUrl.startsWith('http')
+      ? company.logoUrl
+      : `${SITE_URL}${company.logoUrl}`
+    : `${SITE_URL}${siteConfig.brand.logo.src}`;
+
+  const jsonLd: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'AutoRental',
+    name: brandName,
+    ...(company.legalName ? { legalName: company.legalName } : {}),
+    ...(shortDescription ? { description: shortDescription } : {}),
+    url: `${SITE_URL}/${locale}`,
+    logo: logoAbsUrl,
+    ...(company.phoneNumber ? { telephone: company.phoneNumber } : {}),
+    ...(company.email ? { email: company.email } : {}),
+    ...(localizedAddress || company.city || company.country
+      ? {
+          address: {
+            '@type': 'PostalAddress',
+            ...(localizedAddress ? { streetAddress: localizedAddress } : {}),
+            ...(company.city ? { addressLocality: company.city } : {}),
+            ...(company.state ? { addressRegion: company.state } : {}),
+            ...(company.country ? { addressCountry: company.country } : {}),
+          },
+        }
+      : {}),
+    ...(typeof company.latitude === 'number' && typeof company.longitude === 'number'
+      ? {
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: company.latitude,
+            longitude: company.longitude,
+          },
+        }
+      : {}),
+    ...(mapsHref ? { hasMap: mapsHref } : {}),
+    ...(businessHours.length > 0 ? { openingHours: businessHours } : {}),
+    ...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.url) } : {}),
+  };
 
   const fontVars = [
     enHeading.variable,
@@ -115,17 +196,24 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased min-h-screen flex flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:start-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg"
         >
           {locale === 'ar' ? 'الانتقال إلى المحتوى الرئيسي' : 'Skip to main content'}
         </a>
-        <Header lang={locale} dict={dict} />
-        <main id="main-content" className="flex-1 flex flex-col">
+        <SiteShell
+          header={<Header lang={locale} dict={dict} company={company} />}
+          footer={<Footer lang={locale} dict={dict} company={company} />}
+        >
           {children}
-        </main>
-        <Footer lang={locale} dict={dict} />
+        </SiteShell>
       </body>
     </html>
   );

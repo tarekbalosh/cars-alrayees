@@ -5,7 +5,7 @@ import {
   Eye,
   CarFront,
   BadgeDollarSign,
-  Headphones,
+  Wrench,
   CalendarCheck,
   CheckCircle2,
   ArrowLeft,
@@ -14,6 +14,11 @@ import {
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { siteConfig } from '@/config/site';
+import { getCompanySettings } from '@/lib/company-settings';
+import {
+  getLocalizedBrandName,
+  getLocalizedShortDescription,
+} from '@/lib/company-settings-validation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -45,9 +50,18 @@ export default async function AboutPage({
 }) {
   const { lang } = await params;
   const locale = lang as Locale;
-  const dict = await getDictionary(locale);
+  const [dict, company] = await Promise.all([
+    getDictionary(locale),
+    getCompanySettings(),
+  ]);
   const isRtl = locale === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+  const brandName = getLocalizedBrandName(company, locale);
+  const aboutEyebrow = locale === 'ar' ? `عن ${brandName}` : `About ${brandName}`;
+  const whyUsEyebrow =
+    locale === 'ar' ? `لماذا تختار ${brandName}` : `Why Choose ${brandName}`;
+  const aboutLeadDescription =
+    getLocalizedShortDescription(company, locale) || dict.about.description;
 
   const whyUsFeatures = [
     {
@@ -61,7 +75,7 @@ export default async function AboutPage({
       description: dict.whyUs.pricesDesc,
     },
     {
-      icon: Headphones,
+      icon: Wrench,
       title: dict.whyUs.support,
       description: dict.whyUs.supportDesc,
     },
@@ -72,17 +86,13 @@ export default async function AboutPage({
     },
   ];
 
-  const storyHighlights = [
-    dict.services.daily,
-    dict.services.weekly,
-    dict.services.monthly,
-  ];
+  const storyHighlights = dict.about.highlights;
 
   return (
     <div className="flex flex-col flex-1">
       {/* 1. Unified Page Hero */}
       <PageHero
-        eyebrow={dict.about.eyebrow}
+        eyebrow={aboutEyebrow}
         title={dict.about.title}
         description={dict.about.subtitle}
         imageSrc={siteConfig.images.aboutHero}
@@ -113,18 +123,18 @@ export default async function AboutPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-6">
               <SectionHeading
-                eyebrow={dict.about.eyebrow}
+                eyebrow={aboutEyebrow}
                 title={dict.about.storyTitle}
                 className="mb-4"
               />
               <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
-                {dict.about.description}
+                {aboutLeadDescription}
               </p>
               <p className="text-base leading-relaxed text-muted-foreground">
                 {dict.about.storyExtra}
               </p>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {storyHighlights.map((item) => (
                   <li
                     key={item}
@@ -232,7 +242,7 @@ export default async function AboutPage({
         <Container>
           <SectionHeading
             align="center"
-            eyebrow={dict.about.whyUsEyebrow}
+            eyebrow={whyUsEyebrow}
             title={dict.whyUs.title}
             description={dict.about.whyUsSubtitle}
           />
@@ -263,7 +273,11 @@ export default async function AboutPage({
       </Section>
 
       {/* 6. Unified CTA Section */}
-      <CTASection lang={locale} dict={dict} />
+      <CTASection
+        lang={locale}
+        dict={dict}
+        whatsappNumber={company.whatsappNumber}
+      />
     </div>
   );
 }

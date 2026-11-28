@@ -1,11 +1,15 @@
 import { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import { redirect } from 'next/navigation';
-import { LogOut } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { getAdminSession } from '@/lib/auth';
 import { AdminSidebarNav } from '@/components/layout/AdminSidebarNav';
+import { AdminLogoutButton } from '@/components/layout/AdminLogoutButton';
+import { AdminTopBar } from '@/components/layout/AdminTopBar';
+import { siteConfig } from '@/config/site';
+import { getCompanySettings } from '@/lib/company-settings';
+import { getLocalizedBrandName } from '@/lib/company-settings-validation';
+import { getDictionary, type Locale } from '@/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,42 +21,70 @@ export default async function AdminLayout({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const session = await getServerSession(authOptions);
+  const locale: Locale = lang === 'ar' ? 'ar' : 'en';
+  const session = await getAdminSession();
 
-  // Fallback protection if middleware misses it
+  // Strict server-side guard (defense in depth alongside proxy.ts)
   if (!session) {
-    redirect(`/${lang}/admin/login`);
+    redirect(`/${locale}/admin/login`);
   }
 
+  const [dict, company] = await Promise.all([
+    getDictionary(locale),
+    getCompanySettings(),
+  ]);
+  const logoSrc = company.logoUrl?.trim() || siteConfig.brand.logo.navSrc;
+  const brandAlt = getLocalizedBrandName(company, locale);
+
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-slate-50 dark:bg-background">
-      {/* Sidebar */}
-      <aside className="w-full md:w-72 bg-card border-r shadow-[2px_0_8px_-3px_rgba(0,0,0,0.05)] flex flex-col z-10">
-        <div className="p-8 border-b border-border/50">
-          <h2 className="text-2xl font-black bg-gradient-to-br from-primary to-blue-600 bg-clip-text text-transparent">
-            Admin Panel
+    <div className="min-h-screen flex bg-slate-50/80 dark:bg-background">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex md:w-72 shrink-0 bg-card border-e border-border shadow-xs flex-col sticky top-0 h-screen">
+        <div className="p-6 border-b border-border/60">
+          <Link
+            href={`/${locale}/admin`}
+            className="inline-flex items-center mb-3 focus-visible:rounded-lg"
+          >
+            <Image
+              src={logoSrc}
+              alt={brandAlt}
+              width={siteConfig.brand.logo.navWidth}
+              height={siteConfig.brand.logo.navHeight}
+              preload
+              className="h-12 w-auto object-contain"
+            />
+          </Link>
+          <h2 className="text-lg font-extrabold tracking-tight text-primary">
+            {dict.admin.panelTitle}
           </h2>
-          <p className="text-sm text-muted-foreground mt-1 font-medium">Manage your platform</p>
+          <p className="text-xs text-muted-foreground mt-0.5 font-medium">
+            {dict.admin.panelSubtitle}
+          </p>
         </div>
-        
-        <AdminSidebarNav lang={lang} />
-        <div className="p-6 border-t border-border/50">
-          <form action="/api/auth/signout" method="POST">
-            <input type="hidden" name="csrfToken" value="" />
-            <Button type="submit" variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10 rounded-xl font-semibold h-12">
-              <LogOut className="w-5 h-5 mr-3 rtl:ml-3 rtl:mr-0" />
-              Logout
-            </Button>
-          </form>
+
+        <AdminSidebarNav lang={locale} labels={dict.admin.nav} />
+
+        <div className="p-4 border-t border-border/60">
+          <AdminLogoutButton
+            lang={locale}
+            label={dict.admin.logout}
+            loadingLabel={dict.admin.loggingOut}
+          />
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 p-6 md:p-10 overflow-auto">
-        <div className="max-w-6xl mx-auto">
-          {children}
-        </div>
-      </main>
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <AdminTopBar
+          lang={locale}
+          adminDict={dict.admin}
+          logoSrc={logoSrc}
+          logoAlt={brandAlt}
+        />
+        <main className="flex-1 p-4 sm:p-6 md:p-8 lg:p-10 overflow-x-hidden">
+          <div className="max-w-6xl mx-auto">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }

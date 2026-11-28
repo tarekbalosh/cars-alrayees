@@ -102,6 +102,8 @@ export class PrismaBookingRepository implements BookingRepository {
         totalAmount: data.totalAmount,
         currency: data.currency ?? 'MYR',
         customerNotes: data.customerNotes,
+        termsAcceptedAt: data.termsAcceptedAt,
+        termsVersion: data.termsVersion,
         status: 'PENDING_PAYMENT',
       },
     });

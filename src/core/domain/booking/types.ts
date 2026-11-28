@@ -26,6 +26,8 @@ export interface Booking {
 
   customerNotes: string | null;
   adminNotes: string | null;
+  termsAcceptedAt: Date | null;
+  termsVersion: string | null;
 
   createdAt: Date;
   updatedAt: Date;
@@ -77,6 +79,8 @@ export interface CreateBookingInput {
 
   customerNotes?: string;
   currency?: string;
+  termsAcceptedAt: Date;
+  termsVersion: string;
 }
 
 export interface PriceBreakdown {

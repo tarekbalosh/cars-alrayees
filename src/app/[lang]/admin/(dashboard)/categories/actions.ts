@@ -1,43 +1,83 @@
 'use server';
 
 import { prisma } from '@/infrastructure/database/prisma';
-import { revalidatePath } from 'next/cache';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { invalidateCategoryCatalogCache } from '@/lib/cache';
+import { requireAdminSession } from '@/lib/auth';
+
+export interface CategoryActionResult {
+  ok: boolean;
+  errorCode?: string;
+}
+
+function revalidateCategoryRoutes() {
+  invalidateCategoryCatalogCache();
+}
 
 export async function getCategories() {
+  await requireAdminSession();
+
   return prisma.category.findMany({
+    select: {
+      id: true,
+      nameAr: true,
+      nameEn: true,
+      slug: true,
+      _count: { select: { cars: true } },
+    },
     orderBy: { createdAt: 'desc' },
   });
 }
 
-export async function createCategory(formData: FormData) {
-  const session = await getServerSession(authOptions);
-  if (!session) throw new Error('Unauthorized');
+export async function createCategory(formData: FormData): Promise<CategoryActionResult> {
+  await requireAdminSession();
 
-  const nameAr = formData.get('nameAr') as string;
-  const nameEn = formData.get('nameEn') as string;
+  const nameAr = String(formData.get('nameAr') ?? '').trim();
+  const nameEn = String(formData.get('nameEn') ?? '').trim();
 
-  if (!nameAr || !nameEn) throw new Error('Missing required fields');
+  if (!nameAr || !nameEn) {
+    return { ok: false, errorCode: 'MISSING_FIELDS' };
+  }
+
+  const baseSlug = nameEn
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || `category-${Date.now().toString(36)}`;
+
+  const existing = await prisma.category.findUnique({ where: { slug: baseSlug } });
+  const slug = existing ? `${baseSlug}-${Date.now().toString(36)}` : baseSlug;
 
   await prisma.category.create({
-    data: { 
-      nameAr, 
+    data: {
+      nameAr,
       nameEn,
-      slug: nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-') 
+      slug,
     },
   });
 
-  revalidatePath('/admin/categories');
+  revalidateCategoryRoutes();
+  return { ok: true };
 }
 
-export async function deleteCategory(id: string) {
-  const session = await getServerSession(authOptions);
-  if (!session) throw new Error('Unauthorized');
+export async function deleteCategory(id: string): Promise<CategoryActionResult> {
+  await requireAdminSession();
+
+  const existing = await prisma.category.findUnique({
+    where: { id },
+    select: { _count: { select: { cars: true } } },
+  });
+
+  if (!existing) {
+    return { ok: false, errorCode: 'NOT_FOUND' };
+  }
+
+  if (existing._count.cars > 0) {
+    return { ok: false, errorCode: 'CATEGORY_HAS_CARS' };
+  }
 
   await prisma.category.delete({
     where: { id },
   });
 
-  revalidatePath('/admin/categories');
+  revalidateCategoryRoutes();
+  return { ok: true };
 }

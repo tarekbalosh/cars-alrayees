@@ -1,10 +1,11 @@
-import type { Booking, CreateBookingInput, BookingStatus, BookingWithRelations, CreateCustomerInput, Customer, RentalPeriod } from '@/core/domain';
+import type { Booking, CreateBookingInput, BookingStatus, BookingWithRelations, CreateCustomerInput } from '@/core/domain';
 import type { BookingRepository, CarRepository, CustomerRepository } from '@/core/repositories';
 import { PrismaBookingRepository } from '@/infrastructure/database/repositories/PrismaBookingRepository';
 import { PrismaCarRepository } from '@/infrastructure/database/repositories/PrismaCarRepository';
 import { PrismaCustomerRepository } from '@/infrastructure/database/repositories/PrismaCustomerRepository';
 import prisma from '@/infrastructure/database/prisma';
 import { PricingService } from './PricingService';
+import { calculateValidatedDaysFromDates } from '@/lib/rental-pricing';
 import { generateBookingNumber } from '@/lib/utils';
 
 class BookingServiceImpl {
@@ -23,6 +24,10 @@ class BookingServiceImpl {
   }
 
   async processBooking(customerInput: CreateCustomerInput, bookingInput: CreateBookingInput): Promise<BookingWithRelations> {
+    if (!bookingInput.termsAcceptedAt || !bookingInput.termsVersion) {
+      throw new Error('Explicit policy acceptance is required to create a booking');
+    }
+
     // 1. Validate / Get / Create Customer
     let customer = await this.customerRepo.findByEmail(customerInput.email);
     if (!customer) {
@@ -70,20 +75,22 @@ class BookingServiceImpl {
       throw new Error('Car is already booked for the selected dates');
     }
 
-    // 4. Calculate Price on Backend
+    // 4. Strictly validate duration & recalculate price authoritatively on the server
+    //    using database vehicle rates only (ignores any client-submitted amounts).
     const pickup = new Date(bookingInput.pickupDate);
     const returnDate = new Date(bookingInput.returnDate);
-    const diffTime = Math.abs(returnDate.getTime() - pickup.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1; // Minimum 1 day
+    const diffDays = calculateValidatedDaysFromDates(pickup, returnDate);
 
-    const period = PricingService.determinePeriod(diffDays);
-    const rentalAmount = PricingService.calculateTotal(
-      Number(car.pricing.dailyRate),
-      Number(car.pricing.weeklyRate),
-      Number(car.pricing.monthlyRate),
-      period,
-      diffDays
+    const priceCalc = PricingService.calculateForCar(
+      {
+        dailyRate: Number(car.pricing.dailyRate),
+        weeklyRate: Number(car.pricing.weeklyRate),
+        monthlyRate: Number(car.pricing.monthlyRate),
+      },
+      diffDays,
+      { strict: true }
     );
+    const rentalAmount = priceCalc.rentalAmount;
 
     const depositAmount = Number(car.pricing.securityDeposit);
     const taxAmount = 0; // Configurable tax

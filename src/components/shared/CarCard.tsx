@@ -14,7 +14,13 @@ import { Button } from '@/components/ui/button';
 import type { CarWithDetails } from '@/core/domain';
 import type { Dictionary, Locale } from '@/i18n';
 import { TRANSMISSION_LABELS, FUEL_TYPE_LABELS } from '@/lib/constants';
-import { siteConfig } from '@/config/site';
+import {
+  getCarImageAlt,
+  getCarImageBadgeLabel,
+  selectCarCardImage,
+  withCarImageCacheVersion,
+} from '@/lib/car-images';
+import { CarImagePlaceholder } from '@/components/shared/CarImagePlaceholder';
 
 interface CarCardProps {
   car: CarWithDetails;
@@ -23,13 +29,12 @@ interface CarCardProps {
 }
 
 export function CarCard({ car, dict, lang }: CarCardProps) {
-  const primaryImage =
-    car.images?.find((img) => img.isPrimary) || car.images?.[0];
-  const imageUrl = primaryImage?.url || siteConfig.images.carFallback;
-  const imageAlt =
-    lang === 'ar'
-      ? primaryImage?.altAr || `${car.brand} ${car.model}`
-      : primaryImage?.altEn || `${car.brand} ${car.model}`;
+  const cardImage = selectCarCardImage(car.id, car.images);
+  const badgeLabel = getCarImageBadgeLabel(cardImage, lang);
+  const carTitle = `${car.brand} ${car.model} ${car.year}`;
+  const imageAlt = cardImage
+    ? getCarImageAlt(cardImage, carTitle, lang)
+    : carTitle;
   const transmissionLabel = TRANSMISSION_LABELS[lang][car.transmission];
   const fuelTypeLabel = FUEL_TYPE_LABELS[lang][car.fuelType];
   const categoryName =
@@ -41,13 +46,27 @@ export function CarCard({ car, dict, lang }: CarCardProps) {
     <Card className="p-0 gap-0 group flex flex-col h-full transition-all duration-200 hover:shadow-[var(--ds-shadow-card-hover)] hover:border-primary/25">
       {/* Fixed aspect-ratio media */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-subtle">
-        <Image
-          src={imageUrl}
-          alt={imageAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {cardImage ? (
+          <>
+            <Image
+              src={withCarImageCacheVersion(cardImage.thumbUrl, cardImage)}
+              alt={imageAlt}
+              fill
+              loading="lazy"
+              placeholder="blur"
+              blurDataURL={cardImage.blurDataUrl}
+              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            {badgeLabel && (
+              <span className="pointer-events-none absolute bottom-2.5 start-3 z-10 rounded-full border border-border/70 bg-background/90 px-2 py-0.5 text-[10px] font-semibold text-foreground/85 backdrop-blur-xs shadow-2xs">
+                {badgeLabel}
+              </span>
+            )}
+          </>
+        ) : (
+          <CarImagePlaceholder carTitle={carTitle} lang={lang} />
+        )}
 
         {/* Top badges */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">

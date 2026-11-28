@@ -1,8 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Loader2, AlertCircle, Lock } from 'lucide-react';
 import type { Dictionary, Locale } from '@/i18n';
+import { getLegalRoutes } from '@/config/legal';
+import { RENTAL_PRICING_CONFIG } from '@/config/pricing';
+import {
+  calculateRentalPrice,
+  formatRentalBreakdown,
+} from '@/lib/rental-pricing';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -12,6 +19,8 @@ interface BookingFormProps {
   initialDays: number;
   pricing: {
     dailyRate: number | string;
+    weeklyRate?: number | string | null;
+    monthlyRate?: number | string | null;
     securityDeposit: number | string;
   };
   lang: Locale;
@@ -21,11 +30,15 @@ interface BookingFormProps {
 export function BookingForm({
   carId,
   initialDays,
+  pricing,
   lang,
   dict,
 }: BookingFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+  const legalRoutes = getLegalRoutes(lang);
 
   const today = new Date();
   const tmr = new Date(today);
@@ -55,8 +68,16 @@ export function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!acceptedTerms) {
+      setConsentError(dict.booking.consentRequiredError);
+      setError(dict.booking.consentRequiredError);
+      return;
+    }
+
     setLoading(true);
     setError(null);
+    setConsentError(null);
 
     try {
       const response = await fetch('/api/bookings', {
@@ -67,6 +88,7 @@ export function BookingForm({
         body: JSON.stringify({
           ...formData,
           carId,
+          accepted_terms: acceptedTerms,
         }),
       });
 
@@ -107,6 +129,30 @@ export function BookingForm({
   };
 
   const todayIso = new Date().toISOString().split('T')[0];
+
+  const liveDays = (() => {
+    const p = new Date(formData.pickupDate);
+    const r = new Date(formData.returnDate);
+    if (Number.isNaN(p.getTime()) || Number.isNaN(r.getTime())) return null;
+    const diffMs = r.getTime() - p.getTime();
+    if (diffMs < 0) return null;
+    const raw = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    return raw === 0 ? 1 : raw;
+  })();
+
+  const durationOutOfRange =
+    liveDays === null ||
+    liveDays < RENTAL_PRICING_CONFIG.minDays ||
+    liveDays > RENTAL_PRICING_CONFIG.maxDays;
+
+  const liveEstimate =
+    !durationOutOfRange && liveDays !== null
+      ? calculateRentalPrice(pricing, liveDays)
+      : null;
+  const liveBreakdown =
+    liveEstimate && liveEstimate.showBreakdown
+      ? formatRentalBreakdown(liveEstimate, lang)
+      : null;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -246,6 +292,101 @@ export function BookingForm({
             />
           </div>
         </div>
+        <div className="rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-sm">
+          {liveEstimate ? (
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="space-y-0.5">
+                <span className="font-semibold text-primary block">
+                  {dict.booking.expectedTotal} ({liveEstimate.requestedDays}{' '}
+                  {lang === 'ar' ? 'يوم' : liveEstimate.requestedDays === 1 ? 'day' : 'days'})
+                </span>
+                {liveBreakdown && (
+                  <span className="text-xs text-muted-foreground block">
+                    {liveBreakdown}
+                  </span>
+                )}
+              </div>
+              <span className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                {liveEstimate.rentalAmount.toLocaleString()} {dict.common.currency}
+              </span>
+            </div>
+          ) : (
+            <p className="text-xs font-medium text-destructive">
+              {lang === 'ar'
+                ? `يجب أن تكون مدة الإيجار بين ${RENTAL_PRICING_CONFIG.minDays} و${RENTAL_PRICING_CONFIG.maxDays} يومًا وأن يكون تاريخ التسليم بعد تاريخ الاستلام.`
+                : `Rental duration must be between ${RENTAL_PRICING_CONFIG.minDays} and ${RENTAL_PRICING_CONFIG.maxDays} days with a valid return date.`}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Explicit Legal Policy Consent (Unchecked by Default) */}
+      <div className="rounded-xl border border-border bg-surface-subtle/70 p-4 space-y-2">
+        <div className="flex items-start gap-3">
+          <input
+            id="accept-terms"
+            name="accepted_terms"
+            type="checkbox"
+            checked={acceptedTerms}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              setAcceptedTerms(checked);
+              if (checked) {
+                setConsentError(null);
+                if (error === dict.booking.consentRequiredError) {
+                  setError(null);
+                }
+              }
+            }}
+            aria-required="true"
+            aria-invalid={Boolean(consentError)}
+            aria-describedby={consentError ? 'accept-terms-error' : undefined}
+            className="mt-1 size-4 shrink-0 rounded border-input accent-primary cursor-pointer"
+          />
+          <label
+            htmlFor="accept-terms"
+            className="text-sm leading-relaxed text-foreground cursor-pointer select-none"
+          >
+            {dict.booking.consentPrefix}{' '}
+            <Link
+              href={legalRoutes.refundPolicy}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-brand-accent transition-colors"
+            >
+              {dict.booking.refundPolicyLabel}
+            </Link>
+            {dict.booking.consentComma}{' '}
+            <Link
+              href={legalRoutes.terms}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-brand-accent transition-colors"
+            >
+              {dict.booking.termsLabel}
+            </Link>{' '}
+            {dict.booking.consentAnd}{' '}
+            <Link
+              href={legalRoutes.privacy}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-brand-accent transition-colors"
+            >
+              {dict.booking.privacyLabel}
+            </Link>
+            .
+          </label>
+        </div>
+
+        {consentError && (
+          <p
+            id="accept-terms-error"
+            role="alert"
+            className="text-xs font-medium text-destructive ps-7"
+          >
+            {consentError}
+          </p>
+        )}
       </div>
 
       <Button
@@ -253,7 +394,7 @@ export function BookingForm({
         variant="accent"
         size="lg"
         className="w-full"
-        disabled={loading}
+        disabled={loading || !acceptedTerms || durationOutOfRange}
       >
         {loading ? (
           <Loader2 className="size-4 animate-spin" aria-hidden="true" />

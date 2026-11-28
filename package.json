@@ -7,10 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx --test tests/*.test.ts",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "images:generate-demo": "tsx scripts/generate-demo-car-images.ts",
+    "photos:import": "tsx scripts/import-car-photos.ts",
+    "photos:search": "tsx scripts/search-car-photos.ts",
+    "photos:apply-approved": "tsx scripts/apply-approved-car-photos.ts"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"

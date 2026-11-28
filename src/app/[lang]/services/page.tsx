@@ -1,25 +1,16 @@
 import Link from 'next/link';
-import {
-  CalendarDays,
-  CalendarRange,
-  Clock,
-  Plane,
-  UserCheck,
-  ArrowLeft,
-  ArrowRight,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { siteConfig } from '@/config/site';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { getCompanySettings } from '@/lib/company-settings';
 import {
-  Container,
-  Section,
-  SectionHeading,
-  PageHero,
-  CTASection,
-} from '@/components/design-system';
+  buildWhatsAppUrl,
+  getLocalizedBrandName,
+} from '@/lib/company-settings-validation';
+import { Button } from '@/components/ui/button';
+import { PageHero, CTASection } from '@/components/design-system';
+import { ServicesShowcase } from '@/components/features/services/ServicesShowcase';
 
 export async function generateMetadata({
   params,
@@ -41,47 +32,20 @@ export default async function ServicesPage({
 }) {
   const { lang } = await params;
   const locale = lang as Locale;
-  const dict = await getDictionary(locale);
+  const [dict, company] = await Promise.all([
+    getDictionary(locale),
+    getCompanySettings(),
+  ]);
   const isRtl = locale === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+  const brandName = getLocalizedBrandName(company, locale);
+  const workshopNumber = company.workshopWhatsappNumber || company.whatsappNumber;
 
-  const services = [
-    {
-      icon: CalendarDays,
-      title: dict.services.daily,
-      description: dict.services.dailyDesc,
-      href: `/${locale}/cars`,
-      actionLabel: dict.services.exploreFleet,
-    },
-    {
-      icon: CalendarRange,
-      title: dict.services.weekly,
-      description: dict.services.weeklyDesc,
-      href: `/${locale}/cars`,
-      actionLabel: dict.services.exploreFleet,
-    },
-    {
-      icon: Clock,
-      title: dict.services.monthly,
-      description: dict.services.monthlyDesc,
-      href: `/${locale}/cars`,
-      actionLabel: dict.services.exploreFleet,
-    },
-    {
-      icon: Plane,
-      title: dict.services.airport,
-      description: dict.services.airportDesc,
-      href: `/${locale}/contact`,
-      actionLabel: dict.services.inquireService,
-    },
-    {
-      icon: UserCheck,
-      title: dict.services.chauffeur,
-      description: dict.services.chauffeurDesc,
-      href: `/${locale}/contact`,
-      actionLabel: dict.services.inquireService,
-    },
-  ];
+  const workshopMessage =
+    locale === 'ar'
+      ? `مرحباً ${brandName}، أود حجز أو الاستفسار عن خدمة: ${dict.services.workshopCategoryTitle}. يرجى تزويدي بالمواعيد المتاحة والتفاصيل.`
+      : `Hello ${brandName}, I would like to book or inquire about: ${dict.services.workshopCategoryTitle}. Please share available slots and details.`;
+  const workshopWhatsAppHref = buildWhatsAppUrl(workshopNumber, workshopMessage);
 
   return (
     <div className="flex flex-col flex-1">
@@ -91,52 +55,49 @@ export default async function ServicesPage({
         description={dict.services.subtitle}
         imageSrc={siteConfig.images.aboutHero}
         imageAlt={dict.services.title}
+        actions={
+          <>
+            <Button variant="accent" size="lg" asChild>
+              <Link href={`/${locale}/cars`}>
+                <span>{dict.services.exploreFleet}</span>
+                <ArrowIcon className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            {workshopWhatsAppHref && (
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 hover:text-white"
+              >
+                <a
+                  href={workshopWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  <span>{dict.services.workshopBannerCta}</span>
+                </a>
+              </Button>
+            )}
+          </>
+        }
       />
 
-      <Section tone="subtle" spacing="md">
-        <Container>
-          <SectionHeading
-            align="center"
-            eyebrow={dict.services.eyebrow}
-            title={dict.services.title}
-            description={dict.services.subtitle}
-          />
+      <ServicesShowcase
+        lang={locale}
+        dict={dict}
+        company={company}
+        tone="subtle"
+        showWorkshopBanner
+        showHighlights
+      />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
-              const Icon = service.icon;
-              return (
-                <Card
-                  key={service.title}
-                  className="h-full transition-shadow duration-200 hover:shadow-[var(--ds-shadow-card-hover)]"
-                >
-                  <CardContent className="flex flex-col gap-4 flex-1">
-                    <div className="inline-flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="size-6" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-heading text-xl font-bold text-foreground">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                      {service.description}
-                    </p>
-                  </CardContent>
-                  <CardFooter className="bg-transparent border-t border-border/60 pt-4">
-                    <Button variant="ghost" size="sm" asChild className="px-0 text-primary hover:bg-transparent hover:text-brand-accent">
-                      <Link href={service.href}>
-                        <span>{service.actionLabel}</span>
-                        <ArrowIcon className="size-4" aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  </CardFooter>
-                </Card>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      <CTASection lang={locale} dict={dict} />
+      <CTASection
+        lang={locale}
+        dict={dict}
+        whatsappNumber={company.whatsappNumber}
+      />
     </div>
   );
 }

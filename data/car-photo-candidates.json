@@ -1,0 +1,3070 @@
+{
+  "generatedAt": "2026-11-28T10:56:59.147Z",
+  "note": "Manual review required before approval. Set status=\"approved\" and list approvedCandidateIds, then run npm run photos:apply-approved on your Neon staging branch first.",
+  "apiAvailability": {
+    "wikimedia": {
+      "available": true,
+      "requiresKey": false
+    },
+    "pexels": {
+      "available": false,
+      "envVar": "PEXELS_API_KEY"
+    },
+    "unsplash": {
+      "available": false,
+      "envVar": "UNSPLASH_ACCESS_KEY"
+    },
+    "pixabay": {
+      "available": false,
+      "envVar": "PIXABAY_API_KEY"
+    }
+  },
+  "cars": [
+    {
+      "slug": "toyota-vios-2024",
+      "brand": "Toyota",
+      "model": "Vios",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-168988597"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-125990933",
+          "carSlug": "toyota-vios-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Toyota Vios 1.3 High (Laos).jpg",
+          "description": "รูปภาพโดย Phout ที่ Lao Toyota Service",
+          "categories": [
+            "2023 Toyota automobiles",
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation",
+            "Self-published work",
+            "Toyota Vios (AC100)",
+            "White Toyota sedans"
+          ],
+          "author": "Phouthasinh Vorlavong",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Vios_1.3_High_(Laos).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/2023_Toyota_Vios_1.3_High_%28Laos%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/2023_Toyota_Vios_1.3_High_%28Laos%29.jpg/960px-2023_Toyota_Vios_1.3_High_%28Laos%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4618,
+          "height": 3464,
+          "dateTaken": "2022-09-04",
+          "seriesKey": "phouthasinh_vorlavong::2022-09-04::2023 toyota automobiles",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-154927767",
+          "carSlug": "toyota-vios-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Toyota Yaris ATIV Nightshade.jpg",
+          "description": "2024 Toyota Yaris ATIV Nightshade in Toyota Amata, Khon Kaen, Thailand.",
+          "categories": [],
+          "author": "Chanokchon",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Toyota_Yaris_ATIV_Nightshade.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/2024_Toyota_Yaris_ATIV_Nightshade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2024_Toyota_Yaris_ATIV_Nightshade.jpg/960px-2024_Toyota_Yaris_ATIV_Nightshade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4032,
+          "height": 3024,
+          "dateTaken": "2024-11-06 16:37:35",
+          "seriesKey": "chanokchon::2024-11-06::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-168988597",
+          "carSlug": "toyota-vios-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "ViosNGC102G1D4AmpangFR.jpg",
+          "description": "2024 Toyota Vios 1.5 G (NGC102R-EEXHKE) shown in Silver Metallic (1D4). Photographed in Ampang, Kuala Lumpur, Malaysia.",
+          "categories": [],
+          "author": "Celica21gtfour",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ViosNGC102G1D4AmpangFR.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/ViosNGC102G1D4AmpangFR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/ViosNGC102G1D4AmpangFR.jpg/960px-ViosNGC102G1D4AmpangFR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2125,
+          "height": 1646,
+          "dateTaken": "2024-06-20 09:30:07",
+          "seriesKey": "celica21gtfour::2024-06-20::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "honda-city-2024",
+      "brand": "Honda",
+      "model": "City",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-133982457"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-133982457",
+          "carSlug": "honda-city-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Honda City RS.jpg",
+          "description": "2023 Honda City RS in Honda Maliwan, Khon Kaen, Thailand.",
+          "categories": [],
+          "author": "Chanokchon",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_City_RS.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/2023_Honda_City_RS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/2023_Honda_City_RS.jpg/960px-2023_Honda_City_RS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4032,
+          "height": 3024,
+          "dateTaken": "2023-07-05 15:40:40",
+          "seriesKey": "chanokchon::2023-07-05::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-133982458",
+          "carSlug": "honda-city-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Honda City e-HEV RS.jpg",
+          "description": "2023 Honda City e-HEV RS in Honda Maliwan, Khon Kaen, Thailand.",
+          "categories": [],
+          "author": "Chanokchon",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_City_e-HEV_RS.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/2023_Honda_City_e-HEV_RS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_Honda_City_e-HEV_RS.jpg/960px-2023_Honda_City_e-HEV_RS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4032,
+          "height": 3024,
+          "dateTaken": "2023-07-05 15:40:06",
+          "seriesKey": "chanokchon::2023-07-05::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-177085547",
+          "carSlug": "honda-city-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Honda City 1.5 E (new facelift).jpg",
+          "description": "This new Honda City facelift spotted at the Supermarket parking lot. The is Honda City 1.5 E.",
+          "categories": [],
+          "author": "Aaront1059",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_City_1.5_E_(new_facelift).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/2023_Honda_City_1.5_E_%28new_facelift%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/2023_Honda_City_1.5_E_%28new_facelift%29.jpg/960px-2023_Honda_City_1.5_E_%28new_facelift%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 2245,
+          "dateTaken": "2025-10-18 22:22:00",
+          "seriesKey": "aaront1059::2025-10-18::uncategorized",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-camry-2024",
+      "brand": "Toyota",
+      "model": "Camry",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-121167865"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-121167865",
+          "carSlug": "toyota-camry-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CAMRY (XV70) China (5).jpg",
+          "description": "TOYOTA CAMRY (XV70) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CAMRY_(XV70)_China_(5).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/TOYOTA_CAMRY_%28XV70%29_China_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/TOYOTA_CAMRY_%28XV70%29_China_%285%29.jpg/960px-TOYOTA_CAMRY_%28XV70%29_China_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7821,
+          "height": 4316,
+          "dateTaken": "2022-02-16 16:03:03",
+          "seriesKey": "dinkun_chen::2022-02-16::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-119954063",
+          "carSlug": "toyota-camry-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CAMRY (XV70) China.jpg",
+          "description": "TOYOTA CAMRY (XV70) China",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation",
+            "Self-published work",
+            "Taken with Canon EOS R5",
+            "Toyota Camry (XV70, China, 2018)",
+            "Toyota automobiles in Shenzhen",
+            "White Toyota sedans"
+          ],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CAMRY_(XV70)_China.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/TOYOTA_CAMRY_%28XV70%29_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/TOYOTA_CAMRY_%28XV70%29_China.jpg/960px-TOYOTA_CAMRY_%28XV70%29_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6769,
+          "height": 4801,
+          "dateTaken": "2022-05-20 10:12:47",
+          "seriesKey": "dinkun_chen::2022-05-20::toyota camry (xv70, china, 2018)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-181431925",
+          "carSlug": "toyota-camry-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CAMRY (XV70) China (177).jpg",
+          "description": "TOYOTA CAMRY (XV70) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CAMRY_(XV70)_China_(177).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/TOYOTA_CAMRY_%28XV70%29_China_%28177%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/TOYOTA_CAMRY_%28XV70%29_China_%28177%29.jpg/960px-TOYOTA_CAMRY_%28XV70%29_China_%28177%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7369,
+          "height": 3943,
+          "dateTaken": "2026-01-07 14:56:10",
+          "seriesKey": "dinkun_chen::2026-01-07::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "proton-x50-2024",
+      "brand": "Proton",
+      "model": "X50",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-162803769"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-162803769",
+          "carSlug": "proton-x50-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Proton X50 1.5 TGDi Flagship – f 13032025.jpg",
+          "description": "Proton X50 1.5 TGDi Flagship",
+          "categories": [],
+          "author": "© M 93",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Proton_X50_1.5_TGDi_Flagship_%E2%80%93_f_13032025.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Proton_X50_1.5_TGDi_Flagship_%E2%80%93_f_13032025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Proton_X50_1.5_TGDi_Flagship_%E2%80%93_f_13032025.jpg/960px-Proton_X50_1.5_TGDi_Flagship_%E2%80%93_f_13032025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5744,
+          "height": 3121,
+          "dateTaken": "2025-03-13",
+          "seriesKey": "©_m_93::2025-03-13::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-171445622",
+          "carSlug": "proton-x50-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2025 Proton X50 facelift.jpg",
+          "description": "2025 Proton X50 facelift",
+          "categories": [],
+          "author": "Liauzh",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Proton_X50_facelift.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/2025_Proton_X50_facelift.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2025_Proton_X50_facelift.jpg/960px-2025_Proton_X50_facelift.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3500,
+          "height": 2625,
+          "dateTaken": "2025-07-25 13:35:23",
+          "seriesKey": "liauzh::2025-07-25::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-95515768",
+          "carSlug": "proton-x50-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2020 Proton X50 1.5 TGDi Flagship (front view).png",
+          "description": "2020 Proton X50 1.5 TGDi Flagship (front view)",
+          "categories": [
+            "CC-BY-3.0",
+            "Images from YouTube",
+            "Proton X50",
+            "Still images of YouTube videos"
+          ],
+          "author": "Vernonchan.com",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Proton_X50_1.5_TGDi_Flagship_(front_view).png",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/2020_Proton_X50_1.5_TGDi_Flagship_%28front_view%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/2020_Proton_X50_1.5_TGDi_Flagship_%28front_view%29.png/960px-2020_Proton_X50_1.5_TGDi_Flagship_%28front_view%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1797,
+          "height": 1011,
+          "dateTaken": "2020-10-02",
+          "seriesKey": "vernonchan.com::2020-10-02::proton x50",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-fortuner-2024",
+      "brand": "Toyota",
+      "model": "Fortuner",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-196621366"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-196621366",
+          "carSlug": "toyota-fortuner-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2022 Toyota Fortuner 2.8 VRZ GR Sport 4x2 GUN166R (20230704).jpg",
+          "description": "2022 Toyota Fortuner 2.8 VRZ GR Sport 4x2 (GUN166R)",
+          "categories": [
+            "2022 Toyota automobiles",
+            "CC-BY-SA-4.0",
+            "Diesel-powered Toyota automobiles",
+            "Grey Toyota SUVs",
+            "Self-published work",
+            "Taken with Sony DSC-W810",
+            "Toyota Fortuner GR Sport (Indonesia, 2021–2024)"
+          ],
+          "author": "オーバードライブ83",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_(20230704).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_%2820230704%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_%2820230704%29.jpg/960px-2022_Toyota_Fortuner_2.8_VRZ_GR_Sport_4x2_GUN166R_%2820230704%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3390,
+          "height": 2541,
+          "dateTaken": "2023-07-04 15:10:39",
+          "seriesKey": "オーバードライブ83::2023-07-04::2022 toyota automobiles",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-173962348",
+          "carSlug": "toyota-fortuner-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA FORTUNER (AN150,AN160) China (5).jpg",
+          "description": "TOYOTA FORTUNER (AN150,AN160) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_FORTUNER_(AN150,AN160)_China_(5).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%285%29.jpg/960px-TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6363,
+          "height": 4892,
+          "dateTaken": "2025-08-29 14:37:28",
+          "seriesKey": "dinkun_chen::2025-08-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-173962354",
+          "carSlug": "toyota-fortuner-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA FORTUNER (AN150,AN160) China (6).jpg",
+          "description": "TOYOTA FORTUNER (AN150,AN160) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_FORTUNER_(AN150,AN160)_China_(6).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%286%29.jpg/960px-TOYOTA_FORTUNER_%28AN150%2CAN160%29_China_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6397,
+          "height": 4858,
+          "dateTaken": "2025-08-29 14:38:00",
+          "seriesKey": "dinkun_chen::2025-08-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mercedes-c-class-2024",
+      "brand": "Mercedes-Benz",
+      "model": "C-Class",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-147662683",
+        "wikimedia-147662694"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-147662694",
+          "carSlug": "mercedes-c-class-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "REAR",
+          "title": "Mercedes-Benz C 300 d AMG Line (W 206) – h 10032024.jpg",
+          "description": "Mercedes C 300 d AMG Line (W 206)",
+          "categories": [
+            "CC-BY-SA-3.0-DE",
+            "Information field template with formatting",
+            "Mercedes-Benz W206",
+            "Quality images",
+            "Quality images missing SDC creator",
+            "Quality images missing SDC depicts",
+            "Quality images of Mercedes-Benz automobiles",
+            "Self-published work"
+          ],
+          "author": "© M 93",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C_300_d_AMG_Line_(W_206)_%E2%80%93_h_10032024.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_h_10032024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_h_10032024.jpg/960px-Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_h_10032024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5687,
+          "height": 3010,
+          "dateTaken": "2024-03-10",
+          "seriesKey": "©_m_93::2024-03-10::information field template with formatting",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-147662683",
+          "carSlug": "mercedes-c-class-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mercedes-Benz C 300 d AMG Line (W 206) – f 10032024.jpg",
+          "description": "Mercedes C 300 d AMG Line (W 206)",
+          "categories": [
+            "CC-BY-SA-3.0-DE",
+            "Information field template with formatting",
+            "Mercedes-Benz W206",
+            "Quality images",
+            "Quality images missing SDC creator",
+            "Quality images missing SDC depicts",
+            "Quality images of Mercedes-Benz automobiles",
+            "Self-published work"
+          ],
+          "author": "© M 93",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C_300_d_AMG_Line_(W_206)_%E2%80%93_f_10032024.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_f_10032024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_f_10032024.jpg/960px-Mercedes-Benz_C_300_d_AMG_Line_%28W_206%29_%E2%80%93_f_10032024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5705,
+          "height": 2933,
+          "dateTaken": "2024-03-10",
+          "seriesKey": "©_m_93::2024-03-10::information field template with formatting",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-151300092",
+          "carSlug": "mercedes-c-class-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mercedes-AMG C 63 (W206) IMG 0309.jpg",
+          "description": "Mercedes-AMG C 63 (W206) in Stuttgart",
+          "categories": [],
+          "author": "Alexander-93",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_C_63_(W206)_IMG_0309.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Mercedes-AMG_C_63_%28W206%29_IMG_0309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mercedes-AMG_C_63_%28W206%29_IMG_0309.jpg/960px-Mercedes-AMG_C_63_%28W206%29_IMG_0309.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5053,
+          "height": 3363,
+          "dateTaken": "2024-08-04",
+          "seriesKey": "alexander-93::2024-08-04::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bmw-3-series-2024",
+      "brand": "BMW",
+      "model": "3 Series",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-157622049"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-157622049",
+          "carSlug": "bmw-3-series-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 BMW G20 DSC 7350.jpg",
+          "description": "2024 BMW G20 in Stuttgart-Vaihingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_BMW_G20_DSC_7350.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/2024_BMW_G20_DSC_7350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/2024_BMW_G20_DSC_7350.jpg/960px-2024_BMW_G20_DSC_7350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4626,
+          "height": 2336,
+          "dateTaken": "2025-01-06",
+          "seriesKey": "alexander_migl::2025-01-06::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-74807308",
+          "carSlug": "bmw-3-series-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "BMW G20, Paris Motor Show 2018, Paris (1Y7A1393).jpg",
+          "description": "BMW G20, Modial Paris Motor Show 2018",
+          "categories": [
+            "BMW G20",
+            "Blue BMW sedans",
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation (48° N, 2° E)",
+            "Mondial de l’Automobile de Paris 2018 (supported by WMFR & WMDE)",
+            "Quality images",
+            "Quality images by MB-one",
+            "Quality images of BMW automobiles"
+          ],
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G20,_Paris_Motor_Show_2018,_Paris_(1Y7A1393).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1393%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1393%29.jpg/960px-BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1393%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5760,
+          "height": 3840,
+          "dateTaken": "2018-10-02",
+          "seriesKey": "matti_blume::2018-10-02::bmw g20",
+          "reviewNotes": [
+            "Motor show / exhibition setting — check manually for people/crowd faces in background."
+          ]
+        },
+        {
+          "id": "wikimedia-74807340",
+          "carSlug": "bmw-3-series-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "BMW G20, Paris Motor Show 2018, Paris (1Y7A1378).jpg",
+          "description": "BMW G20, Modial Paris Motor Show 2018",
+          "categories": [
+            "BMW G20",
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation (48° N, 2° E)",
+            "Mondial de l’Automobile de Paris 2018 (supported by WMFR & WMDE)",
+            "Quality images",
+            "Quality images by MB-one",
+            "Quality images of BMW automobiles"
+          ],
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G20,_Paris_Motor_Show_2018,_Paris_(1Y7A1378).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1378%29.jpg/960px-BMW_G20%2C_Paris_Motor_Show_2018%2C_Paris_%281Y7A1378%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5760,
+          "height": 3840,
+          "dateTaken": "2018-10-02",
+          "seriesKey": "matti_blume::2018-10-02::bmw g20",
+          "reviewNotes": [
+            "Motor show / exhibition setting — check manually for people/crowd faces in background."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "perodua-myvi-2024",
+      "brand": "Perodua",
+      "model": "Myvi",
+      "year": 2024,
+      "bodyStyle": "hatchback",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-165038249"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-150472855",
+          "carSlug": "perodua-myvi-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2018 Perodua Myvi 1.3 G (Ivory White).jpg",
+          "description": "2018 Perodua Myvi 1.3 g (Ivory White) in Kuching.",
+          "categories": [],
+          "author": "Aaront1059",
+          "license": "CC0 1.0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "attributionRequired": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Perodua_Myvi_1.3_G_(Ivory_White).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/2018_Perodua_Myvi_1.3_G_%28Ivory_White%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2018_Perodua_Myvi_1.3_G_%28Ivory_White%29.jpg/960px-2018_Perodua_Myvi_1.3_G_%28Ivory_White%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5792,
+          "height": 4344,
+          "dateTaken": "2024-07-14 12:44:42",
+          "seriesKey": "aaront1059::2024-07-14::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-165038249",
+          "carSlug": "perodua-myvi-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Perodua Myvi (M800) 1.5 AV (Facelift).jpg",
+          "description": "Displayed at the Malaysia Autoshow 2025 (MAS2025), which took place in MAEPS Serdang, Serdang, Selangor, Malaysia.",
+          "categories": [
+            "CC-BY-4.0",
+            "Perodua Myvi (third generation)",
+            "Self-published work"
+          ],
+          "author": "Hdbdp4",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perodua_Myvi_(M800)_1.5_AV_(Facelift).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Perodua_Myvi_%28M800%29_1.5_AV_%28Facelift%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Perodua_Myvi_%28M800%29_1.5_AV_%28Facelift%29.jpg/960px-Perodua_Myvi_%28M800%29_1.5_AV_%28Facelift%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3456,
+          "dateTaken": "2025-05-09",
+          "seriesKey": "hdbdp4::2025-05-09::perodua myvi (third generation)",
+          "reviewNotes": [
+            "Motor show / exhibition setting — check manually for people/crowd faces in background."
+          ]
+        },
+        {
+          "id": "wikimedia-179236426",
+          "carSlug": "perodua-myvi-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Perodua Myvi GT Concept.jpg",
+          "description": "Displayed at the 2018 Kuala Lumpur International Motorshow (KLIMS 2018), based on the pre-facelift thrid generation Perodua Myvi (M800).",
+          "categories": [
+            "CC-BY-4.0",
+            "Concept automobiles",
+            "Perodua Myvi (third generation)",
+            "Perodua vehicles",
+            "Self-published work"
+          ],
+          "author": "Hdbdp4",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perodua_Myvi_GT_Concept.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Perodua_Myvi_GT_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Perodua_Myvi_GT_Concept.jpg/960px-Perodua_Myvi_GT_Concept.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3456,
+          "dateTaken": "2018-12-01",
+          "seriesKey": "hdbdp4::2018-12-01::concept automobiles",
+          "reviewNotes": [
+            "Motor show / exhibition setting — check manually for people/crowd faces in background."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mazda-mx5-2024",
+      "brand": "Mazda",
+      "model": "MX-5",
+      "year": 2024,
+      "bodyStyle": "roadster",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-141107686"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-141107686",
+          "carSlug": "mazda-mx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda MX-5 ND convertible 2023 (1).jpg",
+          "description": "Front view of a 2023 Mazda MX-5 ND convertible photographed at a Petron gas station in Filinvest City , Brgy. Alabang , Muntinlupa , Metro Manila , Philippines.",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_ND_convertible_2023_(1).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Mazda_MX-5_ND_convertible_2023_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Mazda_MX-5_ND_convertible_2023_%281%29.jpg/960px-Mazda_MX-5_ND_convertible_2023_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2980,
+          "height": 2236,
+          "dateTaken": "2023-11-19 08:10:22",
+          "seriesKey": "ethan_llamas::2023-11-19::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-77974669",
+          "carSlug": "mazda-mx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "GIMS 2019, Le Grand-Saconnex (GIMS0566).jpg",
+          "description": "Geneva International Motor Show 2019, Le Grand-Saconnex",
+          "categories": [
+            "Automobiles at GIMS 2019",
+            "CC-BY-SA-4.0",
+            "Fotoprojekt Genfer Auto-Salon 2019 (supported by Wikimedia Deutschland)",
+            "Mazda MX-5 (ND)",
+            "Mazda at the Motorshow Geneva 2019",
+            "Orange Mazda convertibles",
+            "Quality images",
+            "Quality images by MB-one"
+          ],
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:GIMS_2019,_Le_Grand-Saconnex_(GIMS0566).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0566%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0566%29.jpg/960px-GIMS_2019%2C_Le_Grand-Saconnex_%28GIMS0566%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6720,
+          "height": 4480,
+          "dateTaken": "2019-03-04",
+          "seriesKey": "matti_blume::2019-03-04::automobiles at gims 2019",
+          "reviewNotes": [
+            "Motor show / exhibition setting — check manually for people/crowd faces in background."
+          ]
+        },
+        {
+          "id": "wikimedia-145488554",
+          "carSlug": "mazda-mx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda MX-5 ND convertible 2017 (5).jpg",
+          "description": "Front view of a 2017 Mazda MX-5 ND roadster photographed at Westgate Center, Filinvest City , Brgy. Alabang , Muntinlupa , Metro Manila , Philippines.",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_ND_convertible_2017_(5).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Mazda_MX-5_ND_convertible_2017_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Mazda_MX-5_ND_convertible_2017_%285%29.jpg/960px-Mazda_MX-5_ND_convertible_2017_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6051,
+          "height": 4539,
+          "dateTaken": "2024-02-18 07:53:25",
+          "seriesKey": "ethan_llamas::2024-02-18::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "honda-crv-2024",
+      "brand": "Honda",
+      "model": "CR-V",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": false,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-138815985"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-138815985",
+          "carSlug": "honda-crv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Honda CRV 1.5 VX AWD 2024 (9).jpg",
+          "description": "Honda CRV 1.5 VX AWD was displayed at Honda Cars Fairview, Inc. Photo locationː Mindanao Avenue corner Regalado Street, Barangay Greater Lagro - Fairview, Quezon City, Manila 🇵🇭",
+          "categories": [],
+          "author": "Captainmorlypogi1959",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CRV_1.5_VX_AWD_2024_(9).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Honda_CRV_1.5_VX_AWD_2024_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Honda_CRV_1.5_VX_AWD_2024_%289%29.jpg/960px-Honda_CRV_1.5_VX_AWD_2024_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2023-10-04 09:55:28",
+          "seriesKey": "captainmorlypogi1959::2023-10-04::uncategorized",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        },
+        {
+          "id": "wikimedia-195343812",
+          "carSlug": "honda-crv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "HONDA CR-V SIXTH GENERATION China (49).jpg",
+          "description": "HONDA CR-V SIXTH GENERATION China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_CR-V_SIXTH_GENERATION_China_(49).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/HONDA_CR-V_SIXTH_GENERATION_China_%2849%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/HONDA_CR-V_SIXTH_GENERATION_China_%2849%29.jpg/960px-HONDA_CR-V_SIXTH_GENERATION_China_%2849%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7055,
+          "height": 4606,
+          "dateTaken": "2026-07-08 16:18:49",
+          "seriesKey": "dinkun_chen::2026-07-08::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-192773912",
+          "carSlug": "honda-crv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "HONDA CR-V SIXTH GENERATION China (46).jpg",
+          "description": "HONDA CR-V SIXTH GENERATION China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_CR-V_SIXTH_GENERATION_China_(46).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/HONDA_CR-V_SIXTH_GENERATION_China_%2846%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/HONDA_CR-V_SIXTH_GENERATION_China_%2846%29.jpg/960px-HONDA_CR-V_SIXTH_GENERATION_China_%2846%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7055,
+          "height": 4258,
+          "dateTaken": "2026-05-25 16:05:07",
+          "seriesKey": "dinkun_chen::2026-05-25::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "perodua-axia-2024",
+      "brand": "Perodua",
+      "model": "Axia",
+      "year": 2024,
+      "bodyStyle": "hatchback",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-187791634"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-187791634",
+          "carSlug": "perodua-axia-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2020 Perodua Axia Style front.jpg",
+          "description": "2020 Perodua Axia Style in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Perodua_Axia_Style_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2020_Perodua_Axia_Style_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2020_Perodua_Axia_Style_front.jpg/960px-2020_Perodua_Axia_Style_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5366,
+          "height": 3640,
+          "dateTaken": "2024-12-31 10:09:46",
+          "seriesKey": "luvsmg481::2024-12-31::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-187730299",
+          "carSlug": "perodua-axia-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2018 Perodua Axia base front.jpg",
+          "description": "2018 Perodua Axia base in Penang, Malaysia.",
+          "categories": [
+            "Automobiles in Malaysia",
+            "CC-BY-SA-4.0",
+            "Perodua Axia (2017)",
+            "Self-published work",
+            "Silver hatchbacks"
+          ],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Perodua_Axia_base_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/2018_Perodua_Axia_base_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/2018_Perodua_Axia_base_front.jpg/960px-2018_Perodua_Axia_base_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5942,
+          "height": 3188,
+          "dateTaken": "2024-12-29 11:15:28",
+          "seriesKey": "luvsmg481::2024-12-29::automobiles in malaysia",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-187930228",
+          "carSlug": "perodua-axia-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2014 Perodua Axia G front.jpg",
+          "description": "2014 Perodua Axia G in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Perodua_Axia_G_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/2014_Perodua_Axia_G_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/2014_Perodua_Axia_G_front.jpg/960px-2014_Perodua_Axia_G_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5639,
+          "height": 2841,
+          "dateTaken": "2024-12-31 09:27:51",
+          "seriesKey": "luvsmg481::2024-12-31::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "perodua-bezza-2024",
+      "brand": "Perodua",
+      "model": "Bezza",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-188337372"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-188337372",
+          "carSlug": "perodua-bezza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2021 Perodua Bezza 1.0G front.jpg",
+          "description": "2021 Perodua Bezza 1.0G in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Perodua_Bezza_1.0G_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/2021_Perodua_Bezza_1.0G_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/2021_Perodua_Bezza_1.0G_front.jpg/960px-2021_Perodua_Bezza_1.0G_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5974,
+          "height": 3148,
+          "dateTaken": "2024-12-29 11:11:40",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-178075195",
+          "carSlug": "perodua-bezza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2020 Perodua Bezza 1.0 G.jpg",
+          "description": "This is an image of 2020 Perodua Bezza 1.0 G.",
+          "categories": [],
+          "author": "Aaront1059",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Perodua_Bezza_1.0_G.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/2020_Perodua_Bezza_1.0_G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/2020_Perodua_Bezza_1.0_G.jpg/960px-2020_Perodua_Bezza_1.0_G.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4180,
+          "height": 2346,
+          "dateTaken": "2024-08-14 20:35:29",
+          "seriesKey": "aaront1059::2024-08-14::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-174518073",
+          "carSlug": "perodua-bezza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2020 Perodua Bezza 1.3 AV (Advance).jpg",
+          "description": "2020 Perodua Bezza 1.3 AV at the traffic lights.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Perodua Bezza (2020)"
+          ],
+          "author": "Aaront1059",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Perodua_Bezza_1.3_AV_(Advance).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/2020_Perodua_Bezza_1.3_AV_%28Advance%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/2020_Perodua_Bezza_1.3_AV_%28Advance%29.jpg/960px-2020_Perodua_Bezza_1.3_AV_%28Advance%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3050,
+          "height": 1712,
+          "dateTaken": "2025-08-08 13:24:36",
+          "seriesKey": "aaront1059::2025-08-08::perodua bezza (2020)",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "proton-saga-2024",
+      "brand": "Proton",
+      "model": "Saga",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-99445764"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-99445764",
+          "carSlug": "proton-saga-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2022 Proton Saga 1.3AT Premium maroon front view in Brunei.jpg",
+          "description": "2022 Proton Saga 1.3AT Premium front view finished in Rosewood Maroon. Photographed at One City Mall, Salambigar, Brunei.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Proton Saga (BT, Mk4)",
+            "Self-published work"
+          ],
+          "author": "AIMHO'S REBELLION 8490s",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Proton_Saga_1.3AT_Premium_maroon_front_view_in_Brunei.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/2022_Proton_Saga_1.3AT_Premium_maroon_front_view_in_Brunei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2022_Proton_Saga_1.3AT_Premium_maroon_front_view_in_Brunei.jpg/960px-2022_Proton_Saga_1.3AT_Premium_maroon_front_view_in_Brunei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4160,
+          "height": 3120,
+          "dateTaken": "2021-01-31 12:44:01",
+          "seriesKey": "aimho's_rebellion_8490s::2021-01-31::proton saga (bt, mk4)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-88740947",
+          "carSlug": "proton-saga-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Proton Saga Sedan in Malaysia (4).jpg",
+          "description": "Taken at Proton's Centre of Excellence (Proton COE) on the 14th of December 2019.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Proton Saga (1985–1992)",
+            "Self-published work"
+          ],
+          "author": "Bindydad123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Proton_Saga_Sedan_in_Malaysia_(4).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Proton_Saga_Sedan_in_Malaysia_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Proton_Saga_Sedan_in_Malaysia_%284%29.jpg/960px-Proton_Saga_Sedan_in_Malaysia_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "dateTaken": "2019-12-14 11:13:36",
+          "seriesKey": "bindydad123::2019-12-14::proton saga (1985–1992)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-88740948",
+          "carSlug": "proton-saga-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Proton Saga Sedan in Malaysia (5).jpg",
+          "description": "Taken at Proton's Centre of Excellence (Proton COE) on the 14th of December 2019.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Proton Saga (1985–1992)",
+            "Self-published work"
+          ],
+          "author": "Bindydad123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Proton_Saga_Sedan_in_Malaysia_(5).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Proton_Saga_Sedan_in_Malaysia_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Proton_Saga_Sedan_in_Malaysia_%285%29.jpg/960px-Proton_Saga_Sedan_in_Malaysia_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "dateTaken": "2019-12-14 11:14:36",
+          "seriesKey": "bindydad123::2019-12-14::proton saga (1985–1992)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-88740952",
+          "carSlug": "proton-saga-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Proton Saga Sedan in Malaysia (11).jpg",
+          "description": "Car's description. Taken at Proton's Centre of Excellence (Proton COE) on the 14th of December 2019.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Proton Saga (1985–1992)",
+            "Self-published work"
+          ],
+          "author": "Bindydad123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Proton_Saga_Sedan_in_Malaysia_(11).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Proton_Saga_Sedan_in_Malaysia_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Proton_Saga_Sedan_in_Malaysia_%2811%29.jpg/960px-Proton_Saga_Sedan_in_Malaysia_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4608,
+          "height": 3456,
+          "dateTaken": "2019-12-14 11:21:15",
+          "seriesKey": "bindydad123::2019-12-14::proton saga (1985–1992)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "proton-persona-2024",
+      "brand": "Proton",
+      "model": "Persona",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-187741080"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-187741080",
+          "carSlug": "proton-persona-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Proton Persona Executive front.jpg",
+          "description": "2023 Proton Persona Executive in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Proton_Persona_Executive_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/06/2023_Proton_Persona_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/2023_Proton_Persona_Executive_front.jpg/960px-2023_Proton_Persona_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5958,
+          "height": 3176,
+          "dateTaken": "2024-12-31 09:49:23",
+          "seriesKey": "luvsmg481::2024-12-31::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-51049616",
+          "carSlug": "proton-persona-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "On stage with the 2016 Proton Persona (BH) 1.6 Premium SE (01) (28635368744).jpg",
+          "description": "The Premium SE, the range-topping model, can be easily distinguished by its all-round bodykit.",
+          "categories": [
+            "CC-BY-SA-2.0",
+            "Flickr images reviewed by FlickreviewR",
+            "Proton Persona (BH)"
+          ],
+          "author": "Manoj Prasad from Kuala Lumpur, Malaysia",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_stage_with_the_2016_Proton_Persona_(BH)_1.6_Premium_SE_(01)_(28635368744).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/33/On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2801%29_%2828635368744%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2801%29_%2828635368744%29.jpg/960px-On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2801%29_%2828635368744%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3456,
+          "dateTaken": "2016-08-23 13:28",
+          "seriesKey": "manoj_prasad_from_kuala_lumpur,_malaysia::2016-08-23::flickr images reviewed by flickreviewr",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-51049617",
+          "carSlug": "proton-persona-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "On stage with the 2016 Proton Persona (BH) 1.6 Premium SE (02) (28637381403).jpg",
+          "description": "This metallic bronze/ brown colour (Carnelian Brown) is the 'hero colour' of the new BH Persona.",
+          "categories": [
+            "CC-BY-SA-2.0",
+            "Flickr images reviewed by FlickreviewR",
+            "Proton Persona (BH)"
+          ],
+          "author": "Manoj Prasad from Kuala Lumpur, Malaysia",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_stage_with_the_2016_Proton_Persona_(BH)_1.6_Premium_SE_(02)_(28637381403).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2802%29_%2828637381403%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2802%29_%2828637381403%29.jpg/960px-On_stage_with_the_2016_Proton_Persona_%28BH%29_1.6_Premium_SE_%2802%29_%2828637381403%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3456,
+          "dateTaken": "2016-08-23 13:29",
+          "seriesKey": "manoj_prasad_from_kuala_lumpur,_malaysia::2016-08-23::flickr images reviewed by flickreviewr",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nissan-almera-2024",
+      "brand": "Nissan",
+      "model": "Almera",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-168120977"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-168120977",
+          "carSlug": "nissan-almera-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Nissan Versa (N18) IMG 3099.jpg",
+          "description": "2023 Nissan Versa (N18) in Stuttgart-Vaihingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Versa_(N18)_IMG_3099.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/2023_Nissan_Versa_%28N18%29_IMG_3099.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/2023_Nissan_Versa_%28N18%29_IMG_3099.jpg/960px-2023_Nissan_Versa_%28N18%29_IMG_3099.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5077,
+          "height": 3379,
+          "dateTaken": "2025-06-15",
+          "seriesKey": "alexander_migl::2025-06-15::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-168120960",
+          "carSlug": "nissan-almera-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Nissan Versa (N18) IMG 3105.jpg",
+          "description": "2023 Nissan Versa (N18) in Stuttgart-Vaihingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Versa_(N18)_IMG_3105.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/2023_Nissan_Versa_%28N18%29_IMG_3105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2023_Nissan_Versa_%28N18%29_IMG_3105.jpg/960px-2023_Nissan_Versa_%28N18%29_IMG_3105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5074,
+          "height": 2996,
+          "dateTaken": "2025-06-15",
+          "seriesKey": "alexander_migl::2025-06-15::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-175753358",
+          "carSlug": "nissan-almera-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Nissan Versa (N18) DSC 2669.jpg",
+          "description": "2023 Nissan Versa (N18) in Stuttgart-Vaihingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Nissan_Versa_(N18)_DSC_2669.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/2023_Nissan_Versa_%28N18%29_DSC_2669.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2023_Nissan_Versa_%28N18%29_DSC_2669.jpg/960px-2023_Nissan_Versa_%28N18%29_DSC_2669.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4589,
+          "height": 3067,
+          "dateTaken": "2025-09-27",
+          "seriesKey": "alexander_migl::2025-09-27::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "perodua-ativa-2024",
+      "brand": "Perodua",
+      "model": "Ativa",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-187814648"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-187814648",
+          "carSlug": "perodua-ativa-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Perodua Ativa AV front.jpg",
+          "description": "2023 Perodua Ativa AV in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Perodua_Ativa_AV_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/2023_Perodua_Ativa_AV_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2023_Perodua_Ativa_AV_front.jpg/960px-2023_Perodua_Ativa_AV_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5676,
+          "height": 3019,
+          "dateTaken": "2024-12-29 11:31:08",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-187811155",
+          "carSlug": "perodua-ativa-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Perodua Ativa AV front.jpg",
+          "description": "2024 Perodua Ativa AV in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Perodua_Ativa_AV_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/2024_Perodua_Ativa_AV_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/2024_Perodua_Ativa_AV_front.jpg/960px-2024_Perodua_Ativa_AV_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5593,
+          "height": 3019,
+          "dateTaken": "2024-12-29 13:00:44",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-187809267",
+          "carSlug": "perodua-ativa-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Perodua Ativa X front.jpg",
+          "description": "2023 Perodua Ativa X in Penang, Malaysia.",
+          "categories": [
+            "Automobiles in Malaysia",
+            "CC-BY-SA-4.0",
+            "Perodua Ativa",
+            "Self-published work",
+            "Silver SUVs"
+          ],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Perodua_Ativa_X_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/2023_Perodua_Ativa_X_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/2023_Perodua_Ativa_X_front.jpg/960px-2023_Perodua_Ativa_X_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5502,
+          "height": 3051,
+          "dateTaken": "2024-12-29 11:11:10",
+          "seriesKey": "luvsmg481::2024-12-29::automobiles in malaysia",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "proton-x70-2024",
+      "brand": "Proton",
+      "model": "X70",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-188206999"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-188206999",
+          "carSlug": "proton-x70-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Proton X70 Executive front.jpg",
+          "description": "2024 Proton X70 Executive in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Proton_X70_Executive_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/2024_Proton_X70_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/2024_Proton_X70_Executive_front.jpg/960px-2024_Proton_X70_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5992,
+          "height": 3259,
+          "dateTaken": "2024-12-29 13:14:49",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-188318977",
+          "carSlug": "proton-x70-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Proton X70 Executive front (1).jpg",
+          "description": "2024 Proton X70 Executive front in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Proton_X70_Executive_front_(1).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/2024_Proton_X70_Executive_front_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2024_Proton_X70_Executive_front_%281%29.jpg/960px-2024_Proton_X70_Executive_front_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6063,
+          "height": 3059,
+          "dateTaken": "2024-12-29 11:05:59",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-187756607",
+          "carSlug": "proton-x70-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2019 Proton X70 Executive front.jpg",
+          "description": "2019 Proton X70 Executive in Penang, Malaysia",
+          "categories": [
+            "Automobiles in Malaysia",
+            "CC-BY-SA-4.0",
+            "Proton X70 (2020)",
+            "Self-published work",
+            "Silver SUVs"
+          ],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Proton_X70_Executive_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/2019_Proton_X70_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2019_Proton_X70_Executive_front.jpg/960px-2019_Proton_X70_Executive_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5411,
+          "height": 2914,
+          "dateTaken": "2024-12-29 12:00:09",
+          "seriesKey": "luvsmg481::2024-12-29::automobiles in malaysia",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "honda-hrv-2024",
+      "brand": "Honda",
+      "model": "HR-V",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-155055174"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-155055174",
+          "carSlug": "honda-hrv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Honda HR-V, Auto 2024, Zurich (PANA0760).jpg",
+          "description": "Honda HR-V at Auto Zürich 2024",
+          "categories": [
+            "Automobiles at Auto Zürich 2024",
+            "CC-BY-SA-2.0+",
+            "Fotoprojekt Auto Zürich Car Show 2024 (supported by Wikimedia Deutschland)",
+            "GFDL",
+            "Honda HR-V e:HEV (RV)",
+            "Honda at Auto Zürich 2024",
+            "License migration redundant",
+            "Quality image candidates by User:MB-one - ready to submit"
+          ],
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_HR-V,_Auto_2024,_Zurich_(PANA0760).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Honda_HR-V%2C_Auto_2024%2C_Zurich_%28PANA0760%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Honda_HR-V%2C_Auto_2024%2C_Zurich_%28PANA0760%29.jpg/960px-Honda_HR-V%2C_Auto_2024%2C_Zurich_%28PANA0760%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3888,
+          "dateTaken": "2024-11-06",
+          "seriesKey": "matti_blume::2024-11-06::automobiles at auto zürich 2024",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-143357194",
+          "carSlug": "honda-hrv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Honda HR-V eHEV Advance (III) – h 31122023.jpg",
+          "description": "Honda HR-V e:HEV Advance (III)",
+          "categories": [],
+          "author": "© M 93",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_HR-V_eHEV_Advance_(III)_%E2%80%93_h_31122023.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Honda_HR-V_eHEV_Advance_%28III%29_%E2%80%93_h_31122023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Honda_HR-V_eHEV_Advance_%28III%29_%E2%80%93_h_31122023.jpg/960px-Honda_HR-V_eHEV_Advance_%28III%29_%E2%80%93_h_31122023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5732,
+          "height": 3144,
+          "dateTaken": "2023-12-31",
+          "seriesKey": "©_m_93::2023-12-31::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-125402006",
+          "carSlug": "honda-hrv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Honda HR-V LX AWD, front right, 11-13-2022.jpg",
+          "description": "2023 Honda HR-V LX AWD photographed in New Castle, Pennsylvania. Finished in Platinum White Pearl.",
+          "categories": [],
+          "author": "MercurySable99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_HR-V_LX_AWD,_front_right,_11-13-2022.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022.jpg/960px-2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4820,
+          "height": 2953,
+          "dateTaken": "2022-11-13 12:49:24",
+          "seriesKey": "mercurysable99::2022-11-13::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-129678043",
+          "carSlug": "honda-hrv-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Honda HR-V LX AWD, front right, 11-13-2022 (cropped).jpg",
+          "description": "2023 Honda HR-V LX AWD photographed in New Castle, Pennsylvania. Finished in Platinum White Pearl.",
+          "categories": [],
+          "author": "MercurySable99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_HR-V_LX_AWD,_front_right,_11-13-2022_(cropped).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022_%28cropped%29.jpg/960px-2023_Honda_HR-V_LX_AWD%2C_front_right%2C_11-13-2022_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4820,
+          "height": 2712,
+          "dateTaken": "2022-11-13 12:49:24",
+          "seriesKey": "mercurysable99::2022-11-13::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-corolla-cross-2024",
+      "brand": "Toyota",
+      "model": "Corolla Cross",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-150534837"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-150534837",
+          "carSlug": "toyota-corolla-cross-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Toyota Corolla Cross XLE 4WD in Wind Chill Pearl, front left.jpg",
+          "description": "A 2023 Toyota Corolla Cross XLE 4WD in Wind Chill Pearl.",
+          "categories": [],
+          "author": "Mr.choppers",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl,_front_left.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg/960px-2023_Toyota_Corolla_Cross_XLE_4WD_in_Wind_Chill_Pearl%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3616,
+          "height": 2259,
+          "dateTaken": "2024-05-14",
+          "seriesKey": "mr.choppers::2024-05-14::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-127555257",
+          "carSlug": "toyota-corolla-cross-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota Corolla Cross Hybrid 1X7A6357.jpg",
+          "description": "Toyota Corolla Cross Hybrid in Esslingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg/960px-Toyota_Corolla_Cross_Hybrid_1X7A6357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5809,
+          "height": 3556,
+          "dateTaken": "2023-01-06 15:45:11",
+          "seriesKey": "alexander_migl::2023-01-06::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-127343118",
+          "carSlug": "toyota-corolla-cross-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota Corolla Cross Hybrid 1X7A6286.jpg",
+          "description": "Toyota Corolla Cross Hybrid in Stuttgart",
+          "categories": [
+            "2022 Toyota automobiles",
+            "Black Toyota SUVs",
+            "CC-BY-SA-4.0",
+            "Files uploaded by Wmigda's script",
+            "Quality images",
+            "Quality images by Alexander Migl",
+            "Quality images missing SDC depicts",
+            "Self-published work"
+          ],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Cross_Hybrid_1X7A6286.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Toyota_Corolla_Cross_Hybrid_1X7A6286.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Toyota_Corolla_Cross_Hybrid_1X7A6286.jpg/960px-Toyota_Corolla_Cross_Hybrid_1X7A6286.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5307,
+          "height": 3339,
+          "dateTaken": "2023-01-01 16:19:43",
+          "seriesKey": "alexander_migl::2023-01-01::2022 toyota automobiles",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mazda-cx5-2024",
+      "brand": "Mazda",
+      "model": "CX-5",
+      "year": 2024,
+      "bodyStyle": "suv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-155915150"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-155915150",
+          "carSlug": "mazda-cx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2025 Mazda CX-5 2.5 Skyactiv AWD Turbo in Machine Gray, front left.jpg",
+          "description": "2025 Mazda CX-5 2.5 AWD Turbo in Machine Gray, displayed inside Alabang Town Center.",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-5_2.5_Skyactiv_AWD_Turbo_in_Machine_Gray,_front_left.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/2025_Mazda_CX-5_2.5_Skyactiv_AWD_Turbo_in_Machine_Gray%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2025_Mazda_CX-5_2.5_Skyactiv_AWD_Turbo_in_Machine_Gray%2C_front_left.jpg/960px-2025_Mazda_CX-5_2.5_Skyactiv_AWD_Turbo_in_Machine_Gray%2C_front_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5016,
+          "height": 3582,
+          "dateTaken": "2024-11-28 16:14:14",
+          "seriesKey": "ethan_llamas::2024-11-28::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138140610",
+          "carSlug": "mazda-cx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda CX-8 2.5 Signature 2022.jpg",
+          "description": "2022 Mazda CX-8 2.5 Signature photographed in Las Piñas , Metro Manila , Philippines.",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda_CX-8_2.5_Signature_2022.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Mazda_CX-8_2.5_Signature_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Mazda_CX-8_2.5_Signature_2022.jpg/960px-Mazda_CX-8_2.5_Signature_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2023-09-26 17:02:19",
+          "seriesKey": "ethan_llamas::2023-09-26::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-137845883",
+          "carSlug": "mazda-cx5-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda CX-5 2.5 Skyactiv-G AWD Turbo 2022.jpg",
+          "description": "2022 Mazda CX-5 2.5 Skyactiv-G AWD Turbo photographed at Westgate Center, en:Filinvest City , Brgy. Alabang , Muntinlupa , Metro Manila , Philippines.",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda_CX-5_2.5_Skyactiv-G_AWD_Turbo_2022.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Mazda_CX-5_2.5_Skyactiv-G_AWD_Turbo_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Mazda_CX-5_2.5_Skyactiv-G_AWD_Turbo_2022.jpg/960px-Mazda_CX-5_2.5_Skyactiv-G_AWD_Turbo_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3544,
+          "height": 2658,
+          "dateTaken": "2023-09-20 08:14:59",
+          "seriesKey": "ethan_llamas::2023-09-20::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "perodua-alza-2024",
+      "brand": "Perodua",
+      "model": "Alza",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-187755170"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-187755170",
+          "carSlug": "perodua-alza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Perodua Alza 1.5 X front.jpg",
+          "description": "2024 Perodua Alza 1.5 X in Penang, Malaysia.",
+          "categories": [],
+          "author": "LuvsMG481",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Perodua_Alza_1.5_X_front.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/2024_Perodua_Alza_1.5_X_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2024_Perodua_Alza_1.5_X_front.jpg/960px-2024_Perodua_Alza_1.5_X_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5340,
+          "height": 2950,
+          "dateTaken": "2024-12-29 11:53:49",
+          "seriesKey": "luvsmg481::2024-12-29::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-128593146",
+          "carSlug": "perodua-alza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2022 Perodua Alza AV GearUp (Malaysia) front view 02.png",
+          "description": "2022 Perodua Alza AV GearUp (Malaysia) front view",
+          "categories": [],
+          "author": "Automachi",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Perodua_Alza_AV_GearUp_(Malaysia)_front_view_02.png",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_02.png/960px-2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1920,
+          "height": 1280,
+          "dateTaken": "2022-11-26",
+          "seriesKey": "automachi::2022-11-26::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-128593143",
+          "carSlug": "perodua-alza-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2022 Perodua Alza AV GearUp (Malaysia) front view 01.jpg",
+          "description": "2022 Perodua Alza AV GearUp (Malaysia) front view",
+          "categories": [
+            "2022 automobiles",
+            "Black station wagons",
+            "CC-BY-3.0",
+            "Images from YouTube",
+            "Perodua Alza (W150)",
+            "Perodua automobiles in Malaysia",
+            "Still images of YouTube videos"
+          ],
+          "author": "Automachi",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Perodua_Alza_AV_GearUp_(Malaysia)_front_view_01.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_01.jpg/960px-2022_Perodua_Alza_AV_GearUp_%28Malaysia%29_front_view_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 1920,
+          "height": 1152,
+          "dateTaken": "2022-11-26",
+          "seriesKey": "automachi::2022-11-26::2022 automobiles",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "proton-exora-2024",
+      "brand": "Proton",
+      "model": "Exora",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-122586999"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-122586999",
+          "carSlug": "proton-exora-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Proton Exora Premium in Malaysia - front three quarter angle.jpg",
+          "description": "A 2023 Proton Exora Premium in a showroom in Malaysia - showing a front three quarter angle.",
+          "categories": [],
+          "author": "Paulvinder Tan Teck Kheong",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Proton_Exora_Premium_in_Malaysia_-_front_three_quarter_angle.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/2023_Proton_Exora_Premium_in_Malaysia_-_front_three_quarter_angle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/2023_Proton_Exora_Premium_in_Malaysia_-_front_three_quarter_angle.jpg/960px-2023_Proton_Exora_Premium_in_Malaysia_-_front_three_quarter_angle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2530,
+          "height": 1474,
+          "dateTaken": "2022-08-19",
+          "seriesKey": "paulvinder_tan_teck_kheong::2022-08-19::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-81313529",
+          "carSlug": "proton-exora-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2019 Proton Exora Premium CVT (20).jpg",
+          "description": "A 2019 Proton Exora Premium CVT photographed at Gurney Paragon, Penang, Malaysia on the 21st of June 2019.",
+          "categories": [],
+          "author": "Bindydad123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Proton_Exora_Premium_CVT_(20).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/2019_Proton_Exora_Premium_CVT_%2820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2019_Proton_Exora_Premium_CVT_%2820%29.jpg/960px-2019_Proton_Exora_Premium_CVT_%2820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2019-06-21 13:18:22",
+          "seriesKey": "bindydad123::2019-06-21::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-81313564",
+          "carSlug": "proton-exora-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2019 Proton Exora Premium CVT (41).jpg",
+          "description": "A 2019 Proton Exora Premium CVT photographed at Gurney Paragon, Penang, Malaysia on the 21st of June 2019.",
+          "categories": [],
+          "author": "Bindydad123",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Proton_Exora_Premium_CVT_(41).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/2019_Proton_Exora_Premium_CVT_%2841%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2019_Proton_Exora_Premium_CVT_%2841%29.jpg/960px-2019_Proton_Exora_Premium_CVT_%2841%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2019-06-21 13:21:13",
+          "seriesKey": "bindydad123::2019-06-21::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-veloz-2024",
+      "brand": "Toyota",
+      "model": "Veloz",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-114165805"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-114165805",
+          "carSlug": "toyota-veloz-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2021 Toyota Veloz (W100) 1.5 (front), Ngawi-Kertosono Toll Road Rest Area, Madiun.jpg",
+          "description": "2021 Toyota Veloz (W100) 1.5 photographed at Ngawi-Kertosono Toll Road Rest Area in Madiun, East Java, Indonesia.",
+          "categories": [
+            "2021 Toyota automobiles",
+            "Automobiles with license plates of Indonesia",
+            "CC-BY-SA-4.0",
+            "Ngawi",
+            "Ngawi–Kertosono Toll Road"
+          ],
+          "author": "Alex Neman",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Veloz_(W100)_1.5_(front),_Ngawi-Kertosono_Toll_Road_Rest_Area,_Madiun.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/2021_Toyota_Veloz_%28W100%29_1.5_%28front%29%2C_Ngawi-Kertosono_Toll_Road_Rest_Area%2C_Madiun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2021_Toyota_Veloz_%28W100%29_1.5_%28front%29%2C_Ngawi-Kertosono_Toll_Road_Rest_Area%2C_Madiun.jpg/960px-2021_Toyota_Veloz_%28W100%29_1.5_%28front%29%2C_Ngawi-Kertosono_Toll_Road_Rest_Area%2C_Madiun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2022-01-08 07:33:10",
+          "seriesKey": "alex_neman::2022-01-08::2021 toyota automobiles",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        },
+        {
+          "id": "wikimedia-119814923",
+          "carSlug": "toyota-veloz-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2021 Toyota Avanza 1.5 G & Veloz 1.5 Q.jpg",
+          "description": "2021 Toyota Avanza 1.5 G & Veloz 1.5 Q photographed at JW Marriott parking lot in Mega Kuningan, Setiabudi, South Jakarta, Indonesia.",
+          "categories": [],
+          "author": "Alex Neman",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Avanza_1.5_G_%26_Veloz_1.5_Q.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/2021_Toyota_Avanza_1.5_G_%26_Veloz_1.5_Q.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/2021_Toyota_Avanza_1.5_G_%26_Veloz_1.5_Q.jpg/960px-2021_Toyota_Avanza_1.5_G_%26_Veloz_1.5_Q.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4000,
+          "height": 3000,
+          "dateTaken": "2022-06-26 16:40:01",
+          "seriesKey": "alex_neman::2022-06-26::uncategorized",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        },
+        {
+          "id": "wikimedia-132612445",
+          "carSlug": "toyota-veloz-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota Veloz 1.5 G 2022 (tuned).jpg",
+          "description": "Tuned 2022 Toyota Veloz 1.5 G photographed in Las Piñas, Metro Manila, Philippines",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation",
+            "Las Piñas",
+            "Self-published work",
+            "Taken with iPhone 6S",
+            "Toyota Veloz",
+            "Toyota automobiles in the Philippines",
+            "White Toyota station wagons"
+          ],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Veloz_1.5_G_2022_(tuned).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Toyota_Veloz_1.5_G_2022_%28tuned%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Toyota_Veloz_1.5_G_2022_%28tuned%29.jpg/960px-Toyota_Veloz_1.5_G_2022_%28tuned%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3040,
+          "height": 2280,
+          "dateTaken": "2023-06-02 17:52:56",
+          "seriesKey": "ethan_llamas::2023-06-02::las piñas",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mitsubishi-xpander-2024",
+      "brand": "Mitsubishi",
+      "model": "Xpander",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-135043047"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-135043224",
+          "carSlug": "mitsubishi-xpander-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mitsubishi Xpander Cross 2023 (3 - Cropped).jpg",
+          "description": "Cropped image of a Mitsubishi Xpander Cross MPV",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_Cross_2023_(3_-_Cropped).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Mitsubishi_Xpander_Cross_2023_%283_-_Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Mitsubishi_Xpander_Cross_2023_%283_-_Cropped%29.jpg/960px-Mitsubishi_Xpander_Cross_2023_%283_-_Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3584,
+          "height": 2045,
+          "dateTaken": "2023-05-14 08:28:05",
+          "seriesKey": "ethan_llamas::2023-05-14::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-135043047",
+          "carSlug": "mitsubishi-xpander-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mitsubishi Xpander 1.5 GLS (Expander) 2023 (Cropped).jpg",
+          "description": "Cropped Image of a Mitsubishi Xpander MPV",
+          "categories": [],
+          "author": "Captainmorlypogi1959",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_1.5_GLS_(Expander)_2023_(Cropped).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2023_%28Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2023_%28Cropped%29.jpg/960px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2023_%28Cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2934,
+          "height": 1885,
+          "dateTaken": "2023-03-06 11:53:57",
+          "seriesKey": "captainmorlypogi1959::2023-03-06::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-186676380",
+          "carSlug": "mitsubishi-xpander-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mitsubishi Xpander AP4 at the 2025 Shannons Adelaide Rally (028A4410).jpg",
+          "description": "Mitsubishi Xpander AP4 at the 2025 Shannons Adelaide Rally.",
+          "categories": [],
+          "author": "Yu Chu Chin",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_AP4_at_the_2025_Shannons_Adelaide_Rally_(028A4410).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Mitsubishi_Xpander_AP4_at_the_2025_Shannons_Adelaide_Rally_%28028A4410%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Mitsubishi_Xpander_AP4_at_the_2025_Shannons_Adelaide_Rally_%28028A4410%29.jpg/960px-Mitsubishi_Xpander_AP4_at_the_2025_Shannons_Adelaide_Rally_%28028A4410%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5791,
+          "height": 3861,
+          "dateTaken": "2025-11-22",
+          "seriesKey": "yu_chu_chin::2025-11-22::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-innova-2024",
+      "brand": "Toyota",
+      "model": "Innova",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-138745916"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-151760397",
+          "carSlug": "toyota-innova-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "(SGP-Singapore) Private Toyota Innova Zenix MAL-JWX137 2024-08-23.jpg",
+          "description": "Malaysian plate JWX137 (fictionalized license plate), a privately operated Toyota Innova Zenix. Photo taken on 2024/8/23.",
+          "categories": [],
+          "author": "S5A-0043",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Toyota_Innova_Zenix_MAL-JWX137_2024-08-23.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%28SGP-Singapore%29_Private_Toyota_Innova_Zenix_MAL-JWX137_2024-08-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%28SGP-Singapore%29_Private_Toyota_Innova_Zenix_MAL-JWX137_2024-08-23.jpg/960px-%28SGP-Singapore%29_Private_Toyota_Innova_Zenix_MAL-JWX137_2024-08-23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3592,
+          "height": 2873,
+          "dateTaken": "2024-08-23 16:50:41",
+          "seriesKey": "s5a-0043::2024-08-23::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138745916",
+          "carSlug": "toyota-innova-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota (Innova) Zenix 2.0 V 2023 (2).jpg",
+          "description": "2023 Toyota Zenix 2.0 V photographed at Westgate Center, Filinvest City , Brgy. Alabang , Muntinlupa , Metro Manila , Philippines. Finished in Platinum White Pearl Mica.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation",
+            "Self-published work",
+            "Toyota Innova (AG10, 2022)",
+            "Toyota automobiles in the Philippines",
+            "White Toyota station wagons"
+          ],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_(Innova)_Zenix_2.0_V_2023_(2).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Toyota_%28Innova%29_Zenix_2.0_V_2023_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Toyota_%28Innova%29_Zenix_2.0_V_2023_%282%29.jpg/960px-Toyota_%28Innova%29_Zenix_2.0_V_2023_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3004,
+          "height": 2254,
+          "dateTaken": "2023-10-12 08:10:54",
+          "seriesKey": "ethan_llamas::2023-10-12::toyota innova (ag10, 2022)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138745914",
+          "carSlug": "toyota-innova-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota (Innova) Zenix 2.0 V 2023 (1).jpg",
+          "description": "2023 Toyota Zenix 2.0 V photographed at Westgate Center, Filinvest City , Brgy. Alabang , Muntinlupa , Metro Manila , Philippines. Finished in Silver Metallic.",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Files with coordinates missing SDC location of creation",
+            "Self-published work",
+            "Silver Toyota station wagons",
+            "Toyota Innova (AG10, 2022)",
+            "Toyota automobiles in the Philippines"
+          ],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_(Innova)_Zenix_2.0_V_2023_(1).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Toyota_%28Innova%29_Zenix_2.0_V_2023_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Toyota_%28Innova%29_Zenix_2.0_V_2023_%281%29.jpg/960px-Toyota_%28Innova%29_Zenix_2.0_V_2023_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2930,
+          "height": 2198,
+          "dateTaken": "2023-10-12 08:03:48",
+          "seriesKey": "ethan_llamas::2023-10-12::silver toyota station wagons",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-alphard-2024",
+      "brand": "Toyota",
+      "model": "Alphard",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-195797107"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-195797107",
+          "carSlug": "toyota-alphard-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Toyota Alphard Hybrid Z.jpg",
+          "description": "2023- Toyota Alphard Hybrid Z",
+          "categories": [],
+          "author": "TTTNIS",
+          "license": "CC0 1.0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "attributionRequired": false,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Alphard_Hybrid_Z.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/2023_Toyota_Alphard_Hybrid_Z.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2023_Toyota_Alphard_Hybrid_Z.jpg/960px-2023_Toyota_Alphard_Hybrid_Z.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5267,
+          "height": 2670,
+          "dateTaken": "2026-07-12 08:47:09",
+          "seriesKey": "tttnis::2026-07-12::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138470840",
+          "carSlug": "toyota-alphard-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Toyota Alphard Hybrid (AH40) 1.jpg",
+          "description": "Toyota Alphard Hybrid (AH40)",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Self-published work",
+            "Toyota Alphard Hybrid (AH40)",
+            "Toyota automobiles in South Korea",
+            "White Toyota minivans"
+          ],
+          "author": "Benespit",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Alphard_Hybrid_(AH40)_1.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/2023_Toyota_Alphard_Hybrid_%28AH40%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/2023_Toyota_Alphard_Hybrid_%28AH40%29_1.jpg/960px-2023_Toyota_Alphard_Hybrid_%28AH40%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2229,
+          "height": 1587,
+          "dateTaken": "2023-10-02 15:17:02",
+          "seriesKey": "benespit::2023-10-02::toyota alphard hybrid (ah40)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138470842",
+          "carSlug": "toyota-alphard-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2023 Toyota Alphard Hybrid (AH40) 2.jpg",
+          "description": "Toyota Alphard Hybrid (AH40)",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Self-published work",
+            "Toyota Alphard Hybrid (AH40)",
+            "White Toyota minivans"
+          ],
+          "author": "Benespit",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Alphard_Hybrid_(AH40)_2.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/2023_Toyota_Alphard_Hybrid_%28AH40%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/2023_Toyota_Alphard_Hybrid_%28AH40%29_2.jpg/960px-2023_Toyota_Alphard_Hybrid_%28AH40%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2140,
+          "height": 1527,
+          "dateTaken": "2023-10-02 15:16:47",
+          "seriesKey": "benespit::2023-10-02::toyota alphard hybrid (ah40)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-vellfire-2024",
+      "brand": "Toyota",
+      "model": "Vellfire",
+      "year": 2024,
+      "bodyStyle": "mpv",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-186637313"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-186637313",
+          "carSlug": "toyota-vellfire-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CROWN VELLFIRE (AH40) China (18).jpg",
+          "description": "TOYOTA CROWN VELLFIRE (AH40) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CROWN_VELLFIRE_(AH40)_China_(18).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%2818%29.jpg/960px-TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%2818%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6897,
+          "height": 4703,
+          "dateTaken": "2026-03-21 15:38:12",
+          "seriesKey": "dinkun_chen::2026-03-21::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-124665276",
+          "carSlug": "toyota-vellfire-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CROWN VELLFIRE (AH30) China (4).jpg",
+          "description": "TOYOTA CROWN VELLFIRE (AH30) China",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "China photographs taken on 2022-10-28",
+            "Files with coordinates missing SDC location of creation",
+            "Self-published work",
+            "Taken with Canon EOS R5",
+            "Toyota Crown Vellfire (AH30)",
+            "Toyota automobiles in Shenzhen",
+            "White Toyota minivans"
+          ],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CROWN_VELLFIRE_(AH30)_China_(4).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/TOYOTA_CROWN_VELLFIRE_%28AH30%29_China_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/TOYOTA_CROWN_VELLFIRE_%28AH30%29_China_%284%29.jpg/960px-TOYOTA_CROWN_VELLFIRE_%28AH30%29_China_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 6733,
+          "height": 4045,
+          "dateTaken": "2022-10-28 10:23:30",
+          "seriesKey": "dinkun_chen::2022-10-28::china photographs taken on 2022-10-28",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-176659364",
+          "carSlug": "toyota-vellfire-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "TOYOTA CROWN VELLFIRE (AH40) China (7).jpg",
+          "description": "TOYOTA CROWN VELLFIRE (AH40) China",
+          "categories": [],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:TOYOTA_CROWN_VELLFIRE_(AH40)_China_(7).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%287%29.jpg/960px-TOYOTA_CROWN_VELLFIRE_%28AH40%29_China_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7339,
+          "height": 3624,
+          "dateTaken": "2025-10-13 15:23:08",
+          "seriesKey": "dinkun_chen::2025-10-13::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "honda-civic-2024",
+      "brand": "Honda",
+      "model": "Civic",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-147121078"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-147121078",
+          "carSlug": "honda-civic-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Honda Civic Sport (2024) (53625033326).jpg",
+          "description": "Production: 1972 - Generation: Eleventh (2021 - ) Engine: 2,0 litre R4 (petrol) Power: 160 PS Gearbox: CVT Layout: front engine, front drive This Rallye Red Civic Sport has a list price of $27.445.",
+          "categories": [
+            "CC-BY-2.0",
+            "Files with coordinates missing SDC location of creation",
+            "Flickr images reviewed by FlickreviewR 2",
+            "Front views of Honda automobiles"
+          ],
+          "author": "Charles from Port Chester, New York",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Civic_Sport_(2024)_(53625033326).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Honda_Civic_Sport_%282024%29_%2853625033326%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Honda_Civic_Sport_%282024%29_%2853625033326%29.jpg/960px-Honda_Civic_Sport_%282024%29_%2853625033326%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4555,
+          "height": 3532,
+          "dateTaken": "2024-03-29 11:15",
+          "seriesKey": "charles_from_port_chester,_new_york::2024-03-29::flickr images reviewed by flickreviewr 2",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-188497275",
+          "carSlug": "honda-civic-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Honda Civic FE4 FL 2.0 RS e-HEV Canyon River Blue.jpg",
+          "description": "Canyon River Blue Honda Civic FE4 FL 2.0 RS e:HEV sedan",
+          "categories": [],
+          "author": "Ethan Llamas",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Civic_FE4_FL_2.0_RS_e-HEV_Canyon_River_Blue.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Honda_Civic_FE4_FL_2.0_RS_e-HEV_Canyon_River_Blue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Honda_Civic_FE4_FL_2.0_RS_e-HEV_Canyon_River_Blue.jpg/960px-Honda_Civic_FE4_FL_2.0_RS_e-HEV_Canyon_River_Blue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4668,
+          "height": 2626,
+          "dateTaken": "2026-04-08 14:27:48",
+          "seriesKey": "ethan_llamas::2026-04-08::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-117887151",
+          "carSlug": "honda-civic-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2022 Honda Civic Touring in Lunar Silver Metallic, Front Left, 05-10-2022.jpg",
+          "description": "2022 Honda Civic Touring photographed in Sault Ste. Marie, Ontario, Canada.",
+          "categories": [
+            "2020s silver sedans",
+            "2022 Honda automobiles",
+            "Automobiles in Sault Ste. Marie, Ontario",
+            "CC-BY-SA-4.0",
+            "Honda Civic (2021) sedan",
+            "Honda automobiles in Canada",
+            "Self-published work",
+            "Silver Honda sedans"
+          ],
+          "author": "Elise240SX",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic,_Front_Left,_05-10-2022.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg/960px-2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 3766,
+          "height": 1965,
+          "dateTaken": "2022-05-10 08:05:43",
+          "seriesKey": "elise240sx::2022-05-10::2020s silver sedans",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mazda-3-2024",
+      "brand": "Mazda",
+      "model": "3",
+      "year": 2024,
+      "bodyStyle": "sedan",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-148921157"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-148921157",
+          "carSlug": "mazda-3-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda3 (BP) X e-Skyactiv-X IMG 9022.jpg",
+          "description": "Mazda3 (BP) X e-Skyactiv-X in Böblingen",
+          "categories": [],
+          "author": "Alexander Migl",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda3_(BP)_X_e-Skyactiv-X_IMG_9022.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Mazda3_%28BP%29_X_e-Skyactiv-X_IMG_9022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Mazda3_%28BP%29_X_e-Skyactiv-X_IMG_9022.jpg/960px-Mazda3_%28BP%29_X_e-Skyactiv-X_IMG_9022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4833,
+          "height": 3217,
+          "dateTaken": "2024-05-30 14:21:08",
+          "seriesKey": "alexander_migl::2024-05-30::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-131332128",
+          "carSlug": "mazda-3-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda3 (BP) 1X7A7264.jpg",
+          "description": "Mazda3 (BP) in Stuttgart",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Images with extracted images",
+            "Mazda3 (BP)",
+            "Quality images",
+            "Quality images by Alexander Migl",
+            "Quality images missing SDC depicts",
+            "Quality images of Mazda automobiles",
+            "Red Mazda hatchbacks"
+          ],
+          "author": "Alexander-93",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda3_(BP)_1X7A7264.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Mazda3_%28BP%29_1X7A7264.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Mazda3_%28BP%29_1X7A7264.jpg/960px-Mazda3_%28BP%29_1X7A7264.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5049,
+          "height": 2848,
+          "dateTaken": "2023-04-29",
+          "seriesKey": "alexander-93::2023-04-29::mazda3 (bp)",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-146802672",
+          "carSlug": "mazda-3-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Mazda3 (BP) X E-Skyactiv-X 1X7A2480.jpg",
+          "description": "Mazda3 (BP) X E-Skyactiv-X in Bietigheim-Bissingen",
+          "categories": [],
+          "author": "Alexander-93",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mazda3_(BP)_X_E-Skyactiv-X_1X7A2480.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Mazda3_%28BP%29_X_E-Skyactiv-X_1X7A2480.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mazda3_%28BP%29_X_E-Skyactiv-X_1X7A2480.jpg/960px-Mazda3_%28BP%29_X_E-Skyactiv-X_1X7A2480.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4947,
+          "height": 2790,
+          "dateTaken": "2024-03-17",
+          "seriesKey": "alexander-93::2024-03-17::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "toyota-hilux-2024",
+      "brand": "Toyota",
+      "model": "Hilux",
+      "year": 2024,
+      "bodyStyle": "pickup",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-175452684"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-175452684",
+          "carSlug": "toyota-hilux-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota Hilux 2024 (48021).jpg",
+          "description": "Toyota HILUX 2.7 D/C 4*4/MT/High",
+          "categories": [],
+          "author": "الدعوة السلفية في السعودية 2025",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_2024_(48021).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Toyota_Hilux_2024_%2848021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Toyota_Hilux_2024_%2848021%29.jpg/960px-Toyota_Hilux_2024_%2848021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 2560,
+          "height": 1920,
+          "dateTaken": "١٩٧٠-٠١-٠١",
+          "seriesKey": "الدعوة_السلفية_في_السعودية_2025::nodate::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-167833019",
+          "carSlug": "toyota-hilux-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Alsager Carnival - fire service Toyota Hilux - Jun 2025.jpg",
+          "description": "Cheshire Fire and Rescue Service Toyota Hilux in the parade at Alsager Carnival 2025",
+          "categories": [],
+          "author": "Dominic Nelson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alsager_Carnival_-_fire_service_Toyota_Hilux_-_Jun_2025.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Alsager_Carnival_-_fire_service_Toyota_Hilux_-_Jun_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Alsager_Carnival_-_fire_service_Toyota_Hilux_-_Jun_2025.jpg/960px-Alsager_Carnival_-_fire_service_Toyota_Hilux_-_Jun_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5921,
+          "height": 3947,
+          "dateTaken": "2025-06-07 12:13:41",
+          "seriesKey": "dominic_nelson::2025-06-07::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-62694164",
+          "carSlug": "toyota-hilux-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Toyota Hilux Dakar Rally, IAA 2017, Frankfurt (1Y7A3203).jpg",
+          "description": "Toyota Hilux Dakar Rally, IAA 2017",
+          "categories": [
+            "Automobiles at IAA 2017",
+            "CC-BY-SA-4.0",
+            "Fotoprojekt IAA 2017 (supported by Wikimedia Deutschland)",
+            "Quality images",
+            "Quality images by MB-one",
+            "Quality images of automobiles in Hesse",
+            "Quality images of vehicles in Frankfurt am Main",
+            "Quality images of vehicles in South Africa"
+          ],
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_Dakar_Rally,_IAA_2017,_Frankfurt_(1Y7A3203).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Toyota_Hilux_Dakar_Rally%2C_IAA_2017%2C_Frankfurt_%281Y7A3203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Toyota_Hilux_Dakar_Rally%2C_IAA_2017%2C_Frankfurt_%281Y7A3203%29.jpg/960px-Toyota_Hilux_Dakar_Rally%2C_IAA_2017%2C_Frankfurt_%281Y7A3203%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5671,
+          "height": 3781,
+          "dateTaken": "2017-09-13",
+          "seriesKey": "matti_blume::2017-09-13::automobiles at iaa 2017",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "isuzu-d-max-2024",
+      "brand": "Isuzu",
+      "model": "D-Max",
+      "year": 2024,
+      "bodyStyle": "pickup",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-146326364"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-146326364",
+          "carSlug": "isuzu-d-max-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Isuzu D-Max (third generation) GIMS 2024 1X7A2055.jpg",
+          "description": "2024 Isuzu D-Max (third generation) at GIMS 2024",
+          "categories": [],
+          "author": "Alexander-93",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_(third_generation)_GIMS_2024_1X7A2055.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2055.jpg/960px-2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5405,
+          "height": 3185,
+          "dateTaken": "2024-02-26",
+          "seriesKey": "alexander-93::2024-02-26::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-146326397",
+          "carSlug": "isuzu-d-max-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "2024 Isuzu D-Max (third generation) GIMS 2024 1X7A2056.jpg",
+          "description": "2024 Isuzu D-Max (third generation) at GIMS 2024",
+          "categories": [],
+          "author": "Alexander-93",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Isuzu_D-Max_(third_generation)_GIMS_2024_1X7A2056.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2056.jpg/960px-2024_Isuzu_D-Max_%28third_generation%29_GIMS_2024_1X7A2056.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4485,
+          "height": 2628,
+          "dateTaken": "2024-02-26",
+          "seriesKey": "alexander-93::2024-02-26::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-130100335",
+          "carSlug": "isuzu-d-max-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "ISUZU D-MAX (THIRD GENERATION) China.jpg",
+          "description": "ISUZU D-MAX (THIRD GENERATION) China",
+          "categories": [
+            "Automobiles in Shenzhen",
+            "CC-BY-SA-4.0",
+            "China photographs taken on 2023-03-28",
+            "Files with coordinates missing SDC location of creation",
+            "Isuzu D-Max (third generation)",
+            "Self-published work",
+            "Taken with Canon EOS R5"
+          ],
+          "author": "Dinkun Chen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:ISUZU_D-MAX_(THIRD_GENERATION)_China.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/ISUZU_D-MAX_%28THIRD_GENERATION%29_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/ISUZU_D-MAX_%28THIRD_GENERATION%29_China.jpg/960px-ISUZU_D-MAX_%28THIRD_GENERATION%29_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 7239,
+          "height": 4187,
+          "dateTaken": "2023-03-28 10:39:24",
+          "seriesKey": "dinkun_chen::2023-03-28::automobiles in shenzhen",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ford-ranger-2024",
+      "brand": "Ford",
+      "model": "Ranger",
+      "year": 2024,
+      "bodyStyle": "pickup",
+      "isDemo": true,
+      "status": "approved",
+      "approvedCandidateIds": [
+        "wikimedia-137176356"
+      ],
+      "candidates": [
+        {
+          "id": "wikimedia-137176356",
+          "carSlug": "ford-ranger-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Ford Ranger 4x2 Wildtrak 2023 (2).jpg",
+          "description": "Ford Ranger 4x2 Wildtrak was displayed at Ford Gapan City, Inc. Photo locationː Km. 88 Maharlika Highway, Barangay Santo Cristo Sur, Gapan City, Nueva Ecija 🇵🇭",
+          "categories": [
+            "CC-BY-SA-4.0",
+            "Diesel-powered pickup trucks"
+          ],
+          "author": "Captainmorlypogi1959",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Ranger_4x2_Wildtrak_2023_(2).jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ford_Ranger_4x2_Wildtrak_2023_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Ford_Ranger_4x2_Wildtrak_2023_%282%29.jpg/960px-Ford_Ranger_4x2_Wildtrak_2023_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5760,
+          "height": 4312,
+          "dateTaken": "2023-08-07 10:36:24",
+          "seriesKey": "captainmorlypogi1959::2023-08-07::diesel-powered pickup trucks",
+          "reviewNotes": [
+            "Street/parking shot — verify license plates and bystander faces before publishing."
+          ]
+        },
+        {
+          "id": "wikimedia-142205047",
+          "carSlug": "ford-ranger-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Leimershof 7. US-Car-Treffen Ford Ranger (T6, P703)-20230910-RM-162447.jpg",
+          "description": "Ford Ranger (T6, P703) at the 7th US car meeting in Leimershof",
+          "categories": [],
+          "author": "Ermell",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leimershof_7._US-Car-Treffen_Ford_Ranger_(T6,_P703)-20230910-RM-162447.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Leimershof_7._US-Car-Treffen_Ford_Ranger_%28T6%2C_P703%29-20230910-RM-162447.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Leimershof_7._US-Car-Treffen_Ford_Ranger_%28T6%2C_P703%29-20230910-RM-162447.jpg/960px-Leimershof_7._US-Car-Treffen_Ford_Ranger_%28T6%2C_P703%29-20230910-RM-162447.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 5184,
+          "height": 3252,
+          "dateTaken": "2023-09-09",
+          "seriesKey": "ermell::2023-09-09::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        },
+        {
+          "id": "wikimedia-138532475",
+          "carSlug": "ford-ranger-2024",
+          "source": "WIKIMEDIA",
+          "matchType": "exact_model",
+          "angle": "FRONT",
+          "title": "Ford Ranger Raptor - 20231003-P1003802.jpg",
+          "description": "Ford Ranger Raptor (P703)",
+          "categories": [],
+          "author": "JoachimKohler-HB",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "attributionRequired": true,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Ranger_Raptor_-_20231003-P1003802.jpg",
+          "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Ford_Ranger_Raptor_-_20231003-P1003802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ford_Ranger_Raptor_-_20231003-P1003802.jpg/960px-Ford_Ranger_Raptor_-_20231003-P1003802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "width": 4500,
+          "height": 3000,
+          "dateTaken": "2023-10-03 17:19:19",
+          "seriesKey": "joachimkohler-hb::2023-10-03::uncategorized",
+          "reviewNotes": [
+            "Verify manually before approval: confirm exact model/trim, no readable license plate, no identifiable faces, no watermark."
+          ]
+        }
+      ]
+    }
+  ]
+}

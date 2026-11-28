@@ -1,4 +1,4 @@
-export type { Car, CarWithDetails, Category, CarImage, CarPricing, Transmission, FuelType, CarFilters, CarSort, CarSortField, SortOrder } from './car/types';
+export type { Car, CarWithDetails, Category, CarImage, CarImageAngle, CarImageSource, CarPricing, Transmission, FuelType, CarFilters, CarSort, CarSortField, SortOrder } from './car/types';
 export type {
   Booking,
   BookingWithRelations,

@@ -15,10 +15,11 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  /* Brand Identity: Midnight Navy + Warm Amber */
+  /* Brand Identity: Deep Royal Navy + Metallic Gold (from Al Rayees Sdn Bhd logo) */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-deep: var(--primary-deep);
   --color-brand-accent: var(--brand-accent);
   --color-brand-accent-foreground: var(--brand-accent-foreground);
   --color-brand-accent-soft: var(--brand-accent-soft);
@@ -96,23 +97,24 @@
   --popover: #ffffff;
   --popover-foreground: #0f172a;
 
-  /* Brand Identity: Midnight Navy + Warm Amber */
-  --primary: #0f2942;
+  /* Brand Identity: Deep Royal Navy + Metallic Gold (from Al Rayees Sdn Bhd logo) */
+  --primary: #082a54;
   --primary-foreground: #ffffff;
-  --primary-hover: #173c5f;
-  --brand-accent: #b45309;
+  --primary-hover: #0f3b70;
+  --primary-deep: #061d3a;
+  --brand-accent: #8c6022;
   --brand-accent-foreground: #ffffff;
-  --brand-accent-soft: #fef3c7;
-  --brand-accent-soft-foreground: #92400e;
-  --brand-accent-on-dark: #f59e0b;
+  --brand-accent-soft: #faf3e4;
+  --brand-accent-soft-foreground: #78511a;
+  --brand-accent-on-dark: #dfb167;
 
   /* Secondary / Muted / Surface Accent */
   --secondary: #eef2f6;
-  --secondary-foreground: #0f2942;
+  --secondary-foreground: #082a54;
   --muted: #f4f6f9;
   --muted-foreground: #475569;
   --accent: #eef2f6;
-  --accent-foreground: #0f2942;
+  --accent-foreground: #082a54;
 
   /* Status Colors (WCAG AA >= 4.5:1) */
   --success: #15803d;
@@ -133,7 +135,7 @@
   /* Borders & Focus Ring */
   --border: #e2e8f0;
   --input: #cbd5e1;
-  --ring: #0f2942;
+  --ring: #082a54;
 
   /* Layout, Spacing & Shape Tokens */
   --radius: 0.75rem;
@@ -144,27 +146,27 @@
 
   /* Shadows */
   --ds-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 4px 12px -2px rgb(15 23 42 / 0.04);
-  --ds-shadow-card-hover: 0 12px 28px -8px rgb(15 41 66 / 0.14), 0 4px 10px -4px rgb(15 41 66 / 0.06);
-  --ds-shadow-elevated: 0 20px 40px -15px rgb(15 41 66 / 0.22);
+  --ds-shadow-card-hover: 0 12px 28px -8px rgb(8 42 84 / 0.14), 0 4px 10px -4px rgb(8 42 84 / 0.06);
+  --ds-shadow-elevated: 0 20px 40px -15px rgb(8 42 84 / 0.22);
 
   /* Language-aware Font Defaults (EN default) */
   --font-body: var(--font-en-sans), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-en-heading), var(--font-en-sans), system-ui, sans-serif;
 
   /* Charts & Sidebar (Admin) */
-  --chart-1: #0f2942;
-  --chart-2: #b45309;
+  --chart-1: #082a54;
+  --chart-2: #8c6022;
   --chart-3: #2563eb;
   --chart-4: #15803d;
   --chart-5: #64748b;
   --sidebar: #f8fafc;
   --sidebar-foreground: #0f172a;
-  --sidebar-primary: #0f2942;
+  --sidebar-primary: #082a54;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #eef2f6;
-  --sidebar-accent-foreground: #0f2942;
+  --sidebar-accent-foreground: #082a54;
   --sidebar-border: #e2e8f0;
-  --sidebar-ring: #0f2942;
+  --sidebar-ring: #082a54;
 }
 
 html[lang="ar"] {
@@ -181,14 +183,15 @@ html[lang="ar"] {
   --card-foreground: #f8fafc;
   --popover: #111b2e;
   --popover-foreground: #f8fafc;
-  --primary: #38bdf8;
+  --primary: #60a5fa;
   --primary-foreground: #0b1220;
-  --primary-hover: #7dd3fc;
-  --brand-accent: #f59e0b;
+  --primary-hover: #93c5fd;
+  --primary-deep: #061d3a;
+  --brand-accent: #dfb167;
   --brand-accent-foreground: #0b1220;
-  --brand-accent-soft: #451a03;
-  --brand-accent-soft-foreground: #fde68a;
-  --brand-accent-on-dark: #f59e0b;
+  --brand-accent-soft: #3a280e;
+  --brand-accent-soft-foreground: #f0d29c;
+  --brand-accent-on-dark: #dfb167;
   --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
   --muted: #1e293b;
@@ -209,15 +212,15 @@ html[lang="ar"] {
   --destructive-soft-foreground: #fecaca;
   --border: rgb(255 255 255 / 12%);
   --input: rgb(255 255 255 / 16%);
-  --ring: #38bdf8;
+  --ring: #60a5fa;
   --sidebar: #111b2e;
   --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #38bdf8;
+  --sidebar-primary: #60a5fa;
   --sidebar-primary-foreground: #0b1220;
   --sidebar-accent: #1e293b;
   --sidebar-accent-foreground: #f8fafc;
   --sidebar-border: rgb(255 255 255 / 12%);
-  --sidebar-ring: #38bdf8;
+  --sidebar-ring: #60a5fa;
 }
 
 @layer base {

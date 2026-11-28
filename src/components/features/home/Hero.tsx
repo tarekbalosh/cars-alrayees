@@ -25,32 +25,47 @@ export function Hero({ dict, lang }: HeroProps) {
           alt={dict.hero.title}
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-35"
+          className="object-cover object-[center_62%] opacity-90"
           priority
         />
       </div>
 
-      {/* High-contrast Midnight Navy Scrim */}
+      {/* Directional Brand Navy Scrim (darker behind text for WCAG AA, clearer on vehicle side) */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-[#081829]/95 via-primary/85 to-[#0f2942]/70"
+        className={`absolute inset-0 -z-10 ${
+          isRtl
+            ? 'bg-gradient-to-l from-primary-deep/92 via-primary-deep/78 to-primary-deep/62 lg:from-primary-deep/94 lg:via-primary-deep/75 lg:via-52% lg:to-primary-deep/15'
+            : 'bg-gradient-to-r from-primary-deep/92 via-primary-deep/78 to-primary-deep/62 lg:from-primary-deep/94 lg:via-primary-deep/75 lg:via-52% lg:to-primary-deep/15'
+        }`}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-28 -end-24 -z-10 h-96 w-96 rounded-full bg-brand-accent-on-dark/15 blur-3xl"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/55 via-transparent to-primary-deep/25"
         aria-hidden="true"
       />
 
       <Container>
-        <div className="flex flex-col items-start text-start max-w-3xl gap-6">
-          <Badge variant="dark" className="px-3.5 py-1 text-xs uppercase tracking-wider">
+        <div className="flex flex-col items-start text-start max-w-2xl lg:max-w-3xl gap-5 sm:gap-6">
+          <Badge
+            variant="dark"
+            className={`px-3.5 py-1 text-xs border-white/20 bg-primary-deep/55 ${
+              isRtl ? 'tracking-normal' : 'uppercase tracking-wider'
+            }`}
+          >
             {dict.hero.eyebrow}
           </Badge>
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          <h1
+            className={`font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white text-balance ${
+              isRtl
+                ? 'leading-[1.24] tracking-normal'
+                : 'leading-[1.12] tracking-tight'
+            }`}
+          >
             {dict.hero.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-white/85 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-xl text-white/90 max-w-xl leading-relaxed text-pretty">
             {dict.hero.subtitle}
           </p>
 
@@ -66,9 +81,9 @@ export function Hero({ dict, lang }: HeroProps) {
               variant="outline"
               size="lg"
               asChild
-              className="border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 hover:text-white"
+              className="border-white/30 bg-primary-deep/45 backdrop-blur-xs text-white hover:bg-white/20 hover:border-white/45 hover:text-white"
             >
-              <Link href={`/${lang}/contact`}>{dict.hero.ctaSecondary}</Link>
+              <Link href={`/${lang}/services`}>{dict.hero.ctaSecondary}</Link>
             </Button>
           </div>
         </div>

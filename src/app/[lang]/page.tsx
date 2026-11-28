@@ -1,17 +1,22 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   ArrowLeft,
   CarFront,
   BadgeDollarSign,
-  Headphones,
+  Wrench,
   CalendarCheck,
+  CheckCircle2,
 } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
+import { siteConfig } from '@/config/site';
+import { getCompanySettings } from '@/lib/company-settings';
 import { Hero } from '@/components/features/home/Hero';
+import { ServicesShowcase } from '@/components/features/services/ServicesShowcase';
 import { CarCard } from '@/components/shared/CarCard';
-import { CarService } from '@/core/services';
+import { getCachedFeaturedCars } from '@/lib/cached-catalog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -28,9 +33,11 @@ export default async function Home({
 }) {
   const { lang } = await params;
   const locale = lang as Locale;
-  const dict = await getDictionary(locale);
-
-  const featuredCars = await CarService.getFeaturedCars();
+  const [dict, featuredCars, company] = await Promise.all([
+    getDictionary(locale),
+    getCachedFeaturedCars(4),
+    getCompanySettings(),
+  ]);
   const isRtl = locale === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
@@ -46,7 +53,7 @@ export default async function Home({
       description: dict.whyUs.pricesDesc,
     },
     {
-      icon: Headphones,
+      icon: Wrench,
       title: dict.whyUs.support,
       description: dict.whyUs.supportDesc,
     },
@@ -60,6 +67,16 @@ export default async function Home({
   return (
     <div className="flex flex-col flex-1">
       <Hero dict={dict} lang={locale} />
+
+      {/* Our Services Section (Rental & Leasing + Repair & Maintenance Workshop) */}
+      <ServicesShowcase
+        lang={locale}
+        dict={dict}
+        company={company}
+        tone="default"
+        showViewAllAction
+        showHighlights
+      />
 
       {/* Featured Cars Section */}
       <Section tone="subtle" spacing="md">
@@ -95,8 +112,76 @@ export default async function Home({
         </Container>
       </Section>
 
+      {/* About Us Overview Section */}
+      <Section id="about" tone="default" spacing="md" className="scroll-mt-20">
+        <Container>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <SectionHeading
+                eyebrow={dict.about.eyebrow}
+                title={dict.about.storyTitle}
+                className="mb-4"
+              />
+              <p className="text-base sm:text-lg leading-relaxed text-foreground/90">
+                {dict.about.description}
+              </p>
+              <p className="text-base leading-relaxed text-muted-foreground">
+                {dict.about.storyExtra}
+              </p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {dict.about.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 rounded-xl border border-border bg-surface-subtle px-4 py-3 text-sm font-semibold text-foreground"
+                  >
+                    <CheckCircle2
+                      className="size-4 text-brand-accent shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Button variant="default" size="lg" asChild>
+                  <Link href={`/${locale}/about`}>
+                    <span>{dict.about.learnMore}</span>
+                    <ArrowIcon className="size-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button variant="outline" size="lg" asChild>
+                  <Link href={`/${locale}/services`}>
+                    <span>{dict.services.viewAll}</span>
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-3xl border border-border bg-surface-subtle shadow-[var(--ds-shadow-elevated)]">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    src={siteConfig.images.aboutStory}
+                    alt={dict.about.storyTitle}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div
+                  className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5 rounded-3xl"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* Why Choose Us Section */}
-      <Section tone="default" spacing="md">
+      <Section tone="subtle" spacing="md">
         <Container>
           <SectionHeading
             align="center"
@@ -132,7 +217,11 @@ export default async function Home({
       </Section>
 
       {/* Unified CTA Section */}
-      <CTASection lang={locale} dict={dict} />
+      <CTASection
+        lang={locale}
+        dict={dict}
+        whatsappNumber={company.whatsappNumber}
+      />
     </div>
   );
 }

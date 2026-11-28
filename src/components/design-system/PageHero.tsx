@@ -63,7 +63,7 @@ export function PageHero({
 
       {/* Brand Navy Gradient & Subtle Decorative Glow */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-[#091b2d]/95 via-primary/90 to-[#143758]/85"
+        className="absolute inset-0 -z-10 bg-gradient-to-br from-primary-deep/95 via-primary/90 to-primary-hover/85"
         aria-hidden="true"
       />
       <div

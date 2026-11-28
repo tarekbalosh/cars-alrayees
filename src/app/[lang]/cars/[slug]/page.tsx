@@ -2,12 +2,14 @@ import { notFound } from 'next/navigation';
 import { Users, Briefcase, Fuel, Settings, Check } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
-import { CarService } from '@/core/services';
+import { getCachedCarBySlug } from '@/lib/cached-catalog';
 import { CarGallery } from '@/components/features/cars/CarGallery';
 import { CarBookingWidget } from '@/components/features/cars/CarBookingWidget';
 import { Badge } from '@/components/ui/badge';
 import { TRANSMISSION_LABELS, FUEL_TYPE_LABELS } from '@/lib/constants';
 import { siteConfig } from '@/config/site';
+import { getCompanySettings } from '@/lib/company-settings';
+import { getLocalizedBrandName } from '@/lib/company-settings-validation';
 import {
   Container,
   Section,
@@ -21,14 +23,18 @@ interface CarDetailsPageProps {
 
 export async function generateMetadata({ params }: CarDetailsPageProps) {
   const { lang, slug } = await params;
-  const car = await CarService.getCarBySlug(slug);
+  const locale: Locale = lang === 'ar' ? 'ar' : 'en';
+  const [car, company] = await Promise.all([
+    getCachedCarBySlug(slug),
+    getCompanySettings(),
+  ]);
 
   if (!car) {
     return { title: 'Not Found' };
   }
 
   const title = `${car.brand} ${car.model} ${car.year}`;
-  const description = lang === 'ar' ? car.descriptionAr : car.descriptionEn;
+  const description = locale === 'ar' ? car.descriptionAr : car.descriptionEn;
   const imageUrl =
     car.images?.find((img) => img.isPrimary)?.url || car.images?.[0]?.url;
 
@@ -38,7 +44,16 @@ export async function generateMetadata({ params }: CarDetailsPageProps) {
     openGraph: {
       title,
       description: description.substring(0, 160),
-      images: imageUrl ? [{ url: imageUrl }] : [],
+      images: imageUrl
+        ? [{ url: imageUrl }]
+        : [
+            {
+              url: siteConfig.brand.logo.ogImage,
+              width: 1200,
+              height: 630,
+              alt: getLocalizedBrandName(company, locale),
+            },
+          ],
     },
   };
 }
@@ -46,9 +61,11 @@ export async function generateMetadata({ params }: CarDetailsPageProps) {
 export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
   const { lang, slug } = await params;
   const locale = lang as Locale;
-  const dict = await getDictionary(locale);
-
-  const car = await CarService.getCarBySlug(slug);
+  const [dict, car, company] = await Promise.all([
+    getDictionary(locale),
+    getCachedCarBySlug(slug),
+    getCompanySettings(),
+  ]);
 
   if (!car) {
     notFound();
@@ -68,6 +85,15 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
     bookNow: dict.carDetails.bookNow,
     rentalDuration: dict.carDetails.rentalDuration,
     totalPrice: dict.carDetails.totalPrice,
+    daily: dict.carDetails.daily,
+    weekly: dict.carDetails.weekly,
+    monthly: dict.carDetails.monthly,
+    forOneDay: dict.carDetails.forOneDay,
+    forSevenDays: dict.carDetails.forSevenDays,
+    forThirtyDays: dict.carDetails.forThirtyDays,
+    savePrefix: dict.carDetails.savePrefix,
+    quickDurationLabel: dict.carDetails.quickDurationLabel,
+    pricingOptionsLabel: dict.carDetails.pricingOptionsLabel,
   };
 
   const specs = [
@@ -96,7 +122,12 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
             {/* Gallery */}
             <div className="lg:col-span-6">
-              <CarGallery images={car.images || []} brand={car.brand} lang={locale} />
+              <CarGallery
+                carId={car.id}
+                images={car.images || []}
+                carTitle={`${car.brand} ${car.model} ${car.year}`}
+                lang={locale}
+              />
             </div>
 
             {/* Details & Booking */}
@@ -161,7 +192,7 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
                 carBrand={car.brand}
                 carModel={car.model}
                 carSlug={slug}
-                whatsappNumber={siteConfig.contact.whatsappNumber}
+                whatsappNumber={company.whatsappNumber ?? ''}
                 t={t}
                 lang={locale}
                 isAvailable={car.isAvailable}
@@ -171,7 +202,11 @@ export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
         </Container>
       </Section>
 
-      <CTASection lang={locale} dict={dict} />
+      <CTASection
+        lang={locale}
+        dict={dict}
+        whatsappNumber={company.whatsappNumber}
+      />
     </div>
   );
 }

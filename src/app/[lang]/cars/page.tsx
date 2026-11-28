@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CarFront } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import type { Locale } from '@/i18n';
-import { CarService, CategoryService } from '@/core/services';
+import { getCachedCategories, getCachedPublicCars } from '@/lib/cached-catalog';
 import { CarCard } from '@/components/shared/CarCard';
 import { CarFilters } from '@/components/features/cars/CarFilters';
 import type {
@@ -71,8 +71,8 @@ export default async function CarsPage({ params, searchParams }: CarsPageProps) 
   }
 
   const [cars, categories] = await Promise.all([
-    CarService.getCars(filters, sort),
-    CategoryService.getCategories(),
+    getCachedPublicCars(filters, sort),
+    getCachedCategories(),
   ]);
 
   return (

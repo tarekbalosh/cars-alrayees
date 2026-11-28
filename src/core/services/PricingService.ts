@@ -1,28 +1,46 @@
 import type { RentalPeriod } from '@/core/domain';
+import {
+  calculateRentalPrice,
+  type CarPricingRates,
+  type RentalPriceCalculation,
+} from '@/lib/rental-pricing';
+import { RENTAL_PRICING_CONFIG } from '@/config/pricing';
 
 class PricingServiceImpl {
-  calculateTotal(dailyRate: number, weeklyRate: number, monthlyRate: number, period: RentalPeriod, days: number): number {
-    switch (period) {
-      case 'DAILY':
-        return dailyRate * days;
-      case 'WEEKLY': {
-        const weeks = Math.ceil(days / 7);
-        return weeklyRate * weeks;
-      }
-      case 'MONTHLY': {
-        const months = Math.ceil(days / 30);
-        return monthlyRate * months;
-      }
-    }
+  calculateForCar(
+    pricing: CarPricingRates,
+    days: number,
+    options?: { strict?: boolean }
+  ): RentalPriceCalculation {
+    return calculateRentalPrice(pricing, days, options);
+  }
+
+  calculateTotal(
+    dailyRate: number,
+    weeklyRate: number,
+    monthlyRate: number,
+    _period: RentalPeriod,
+    days: number
+  ): number {
+    return calculateRentalPrice(
+      { dailyRate, weeklyRate, monthlyRate },
+      days,
+      { strict: true }
+    ).rentalAmount;
   }
 
   determinePeriod(days: number): RentalPeriod {
-    if (days >= 30) return 'MONTHLY';
-    if (days >= 7) return 'WEEKLY';
+    if (days >= RENTAL_PRICING_CONFIG.monthDays) return 'MONTHLY';
+    if (days >= RENTAL_PRICING_CONFIG.weekDays) return 'WEEKLY';
     return 'DAILY';
   }
 
-  getRateForPeriod(dailyRate: number, weeklyRate: number, monthlyRate: number, period: RentalPeriod): number {
+  getRateForPeriod(
+    dailyRate: number,
+    weeklyRate: number,
+    monthlyRate: number,
+    period: RentalPeriod
+  ): number {
     switch (period) {
       case 'DAILY':
         return dailyRate;

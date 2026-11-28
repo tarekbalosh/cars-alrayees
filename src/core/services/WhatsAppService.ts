@@ -75,8 +75,9 @@ class WhatsAppServiceImpl {
     return message;
   }
 
-  generateWhatsAppUrl(message: string): string {
-    const phone = this.getWhatsAppNumber();
+  generateWhatsAppUrl(message: string, whatsappNumber?: string | null): string {
+    const raw = whatsappNumber ?? this.getWhatsAppNumber();
+    const phone = raw.replace(/[^\d]/g, '');
     const encoded = encodeURIComponent(message);
     return `https://wa.me/${phone}?text=${encoded}`;
   }

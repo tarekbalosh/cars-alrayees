@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 
 interface ContactFormProps {
   dict: Dictionary;
+  initialSubject?: string;
 }
 
 interface FormFields {
@@ -25,12 +26,12 @@ type FieldErrors = Partial<Record<keyof FormFields, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactForm({ dict }: ContactFormProps) {
+export function ContactForm({ dict, initialSubject = '' }: ContactFormProps) {
   const [fields, setFields] = React.useState<FormFields>({
     name: '',
     email: '',
     phone: '',
-    subject: '',
+    subject: initialSubject,
     message: '',
   });
   const [errors, setErrors] = React.useState<FieldErrors>({});

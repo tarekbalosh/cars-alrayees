@@ -1,11 +1,16 @@
 'use client';
 
 import * as React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CarFront, Menu, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Menu, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Locale, Dictionary } from '@/i18n';
-import { getBrandName } from '@/config/site';
+import { siteConfig } from '@/config/site';
+import {
+  getLocalizedBrandName,
+  type CompanySettingsData,
+} from '@/lib/company-settings-validation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,10 +27,13 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 interface HeaderProps {
   lang: Locale;
   dict: Dictionary;
+  company?: Pick<CompanySettingsData, 'brandNameEn' | 'brandNameAr' | 'logoUrl'>;
 }
 
-export function Header({ lang, dict }: HeaderProps) {
-  const siteName = getBrandName(lang);
+export function Header({ lang, dict, company }: HeaderProps) {
+  const { logo } = siteConfig.brand;
+  const logoSrc = company?.logoUrl?.trim() || logo.navSrc;
+  const logoAlt = company ? getLocalizedBrandName(company, lang) : logo.alt;
   const pathname = usePathname();
   const isRtl = lang === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -66,14 +74,16 @@ export function Header({ lang, dict }: HeaderProps) {
           {/* Brand Logo */}
           <Link
             href={`/${lang}`}
-            className="flex items-center gap-2.5 min-w-0 group focus-visible:rounded-lg"
+            className="inline-flex items-center shrink-0 group focus-visible:rounded-lg py-1"
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs transition-transform duration-200 group-hover:scale-[1.03]">
-              <CarFront className="size-5 text-brand-accent-on-dark" aria-hidden="true" />
-            </span>
-            <span className="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-primary truncate">
-              {siteName}
-            </span>
+            <Image
+              src={logoSrc}
+              alt={logoAlt}
+              width={logo.navWidth}
+              height={logo.navHeight}
+              preload
+              className="h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -129,11 +139,14 @@ export function Header({ lang, dict }: HeaderProps) {
                 className="w-[85vw] max-w-xs p-0 flex flex-col"
               >
                 <SheetHeader className="border-b border-border px-5 py-4 text-start">
-                  <SheetTitle className="flex items-center gap-2.5 text-primary font-extrabold">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-brand-accent-on-dark">
-                      <CarFront className="size-4" aria-hidden="true" />
-                    </span>
-                    <span className="truncate">{siteName}</span>
+                  <SheetTitle className="flex items-center">
+                    <Image
+                      src={logoSrc}
+                      alt={logoAlt}
+                      width={logo.navWidth}
+                      height={logo.navHeight}
+                      className="h-11 w-auto object-contain"
+                    />
                   </SheetTitle>
                 </SheetHeader>
 

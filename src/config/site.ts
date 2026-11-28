@@ -8,10 +8,24 @@ import type { Locale } from '@/i18n/config';
  */
 export const siteConfig = {
   brand: {
-    nameEn: 'Car Rental Platform',
-    nameAr: 'منصة تاجير سيارات',
-    shortEn: 'CR',
-    shortAr: 'س',
+    nameEn: 'Al Rayees Motors',
+    nameAr: 'الريس موتورز',
+    shortEn: 'AR',
+    shortAr: 'ر',
+    logo: {
+      src: '/images/brand/al-rayees-logo.webp',
+      navSrc: '/images/brand/al-rayees-logo-nav.webp',
+      onDarkSrc: '/images/brand/al-rayees-logo-on-dark.webp',
+      markSrc: '/images/brand/al-rayees-mark.webp',
+      ogImage: '/images/brand/og-image.png',
+      alt: 'Al Rayees Sdn Bhd',
+      width: 1027,
+      height: 789,
+      navWidth: 240,
+      navHeight: 184,
+      onDarkWidth: 360,
+      onDarkHeight: 277,
+    },
   },
 
   /**
@@ -21,8 +35,10 @@ export const siteConfig = {
     phoneDisplay: '+601169397149', // TODO: Confirm official phone number
     phoneHref: 'tel:+601169397149',
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '601169397149', // TODO: Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env
-    email: 'info@gmail.com', // TODO: Replace with official company email
-    emailHref: 'mailto:info@gmail.com',
+    workshopWhatsappDisplay: '+601168206810',
+    workshopWhatsappNumber: '601168206810',
+    email: 'info@alrayeesmotors.com', // TODO: Confirm official company email
+    emailHref: 'mailto:info@alrayeesmotors.com',
     address: {
       shortEn: 'Kuala Lumpur, Malaysia', // TODO: Confirm office city/address
       shortAr: 'كوالالمبور، ماليزيا',
@@ -50,12 +66,10 @@ export const siteConfig = {
     twitter: '#', // TODO: Add official X/Twitter profile URL
   },
 
-  /**
-   * TODO: Link to real legal pages once Privacy Policy & Terms of Service routes are created.
-   */
   legal: {
-    privacyHref: '#privacy', // TODO: Replace with actual Privacy Policy URL
-    termsHref: '#terms', // TODO: Replace with actual Terms of Service URL
+    refundPolicyPath: '/refund-policy',
+    privacyPath: '/privacy',
+    termsPath: '/terms',
   },
 
   /**
@@ -74,8 +88,8 @@ export const siteConfig = {
         ar: 'سنوات من الخبرة',
       },
       description: {
-        en: 'Serving travelers and residents across Malaysia',
-        ar: 'خبرة متواصلة في خدمة المسافرين والمقيمين في ماليزيا',
+        en: 'Serving drivers, travelers, and businesses across Malaysia',
+        ar: 'خبرة متواصلة في خدمة السائقين والمسافرين والشركات في ماليزيا',
       },
     },
     {
@@ -89,8 +103,8 @@ export const siteConfig = {
         ar: 'سيارة في الأسطول',
       },
       description: {
-        en: 'Economy, sedan, SUV, luxury, and sports categories',
-        ar: 'تشكيلة متنوعة تشمل الاقتصادية والعائلية والفاخرة والرياضية',
+        en: 'Economy, sedan, SUV, and executive vehicles maintained in-house',
+        ar: 'تشكيلة متنوعة من السيارات الاقتصادية والعائلية والتنفيذية المصانة داخلياً',
       },
     },
     {
@@ -104,21 +118,21 @@ export const siteConfig = {
         ar: 'عميل سعيد',
       },
       description: {
-        en: 'Seamless bookings for business and leisure trips',
-        ar: 'حجوزات سلسة لرحلات العمل والسياحة',
+        en: 'Trusted for car rentals, corporate leasing, and workshop care',
+        ar: 'ثقة متواصلة في تأجير السيارات والتأجير طويل الأجل وخدمات الورشة',
       },
     },
   ],
 
   /**
-   * Local optimized images bundled in /public/images/seed/.
-   * TODO: Replace with original branded photography for hero, About Us, and fallback car thumbnails.
+   * Local optimized marketing banner images bundled in /public/images/seed/.
+   * Individual vehicle photos are NEVER substituted with a shared fallback;
+   * vehicles without photos render CarImagePlaceholder ("Photos coming soon").
    */
   images: {
     hero: '/images/seed/car-front.webp', // TODO: Replace with high-res original hero vehicle photo
     aboutHero: '/images/seed/car-side.webp', // TODO: Replace with original About Us banner photo
     aboutStory: '/images/seed/car-interior.webp', // TODO: Replace with original fleet/team photo
-    carFallback: '/images/seed/car-front.webp', // Fallback when a car has no uploaded image
   },
 } as const;
 
@@ -128,6 +142,14 @@ export function getBrandName(lang: Locale): string {
 
 export function getWhatsAppHref(message?: string): string {
   const digits = siteConfig.contact.whatsappNumber.replace(/[^\d]/g, '');
+  if (!message) {
+    return `https://wa.me/${digits}`;
+  }
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function getWorkshopWhatsAppHref(message?: string): string {
+  const digits = siteConfig.contact.workshopWhatsappNumber.replace(/[^\d]/g, '');
   if (!message) {
     return `https://wa.me/${digits}`;
   }

@@ -1,6 +1,7 @@
-import type { Car, CarWithDetails, CarFilters, CarSort, CarPricing } from '@/core/domain';
+import type { Car, CarImage, CarWithDetails, CarFilters, CarSort, CarPricing } from '@/core/domain';
 import type { CarRepository } from '@/core/repositories';
 import prisma from '@/infrastructure/database/prisma';
+import { normalizeCarImagesForCar } from '@/lib/car-images';
 import type { Prisma } from '@prisma/client';
 
 function mapPricing(pricing: { dailyRate: Prisma.Decimal; weeklyRate: Prisma.Decimal; monthlyRate: Prisma.Decimal; securityDeposit: Prisma.Decimal } & Record<string, unknown>) {
@@ -13,20 +14,70 @@ function mapPricing(pricing: { dailyRate: Prisma.Decimal; weeklyRate: Prisma.Dec
   } as unknown as CarPricing;
 }
 
-function mapCarWithDetails(car: Record<string, unknown> & { pricing?: Record<string, unknown> | null }): CarWithDetails {
+function mapCarWithDetails(car: Record<string, unknown> & { id: string; pricing?: Record<string, unknown> | null; images?: CarImage[] }): CarWithDetails {
   const result = car as unknown as CarWithDetails;
   if (car.pricing) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     result.pricing = mapPricing(car.pricing as any);
   }
+  result.images = normalizeCarImagesForCar(car.id, result.images ?? []);
   return result;
 }
 
 const carInclude = {
   category: true,
-  images: { orderBy: { orderIndex: 'asc' as const } },
+  images: { orderBy: [{ sortOrder: 'asc' as const }, { isPrimary: 'desc' as const }] },
   pricing: true,
 };
+
+/**
+ * Fallback include when querying a database before the additive
+ * `source` / `license` / `blur_data_url` migration has been applied.
+ */
+const legacyCarInclude = {
+  category: true,
+  images: {
+    orderBy: [{ sortOrder: 'asc' as const }, { isPrimary: 'desc' as const }],
+    select: {
+      id: true,
+      carId: true,
+      url: true,
+      publicId: true,
+      altAr: true,
+      altEn: true,
+      angle: true,
+      isPrimary: true,
+      isIllustrative: true,
+      sortOrder: true,
+      createdAt: true,
+    },
+  },
+  pricing: true,
+};
+
+function isMissingColumnError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const err = error as { code?: string; message?: string };
+  return (
+    err.code === 'P2022' ||
+    (typeof err.message === 'string' &&
+      /column .* does not exist/i.test(err.message))
+  );
+}
+
+async function withLegacyCarImageFallback<T>(
+  primaryQuery: () => Promise<T>,
+  fallbackQuery: () => Promise<T>
+): Promise<T> {
+  try {
+    return await primaryQuery();
+  } catch (error) {
+    if (isMissingColumnError(error)) {
+      return await fallbackQuery();
+    }
+    throw error;
+  }
+}
 
 export class PrismaCarRepository implements CarRepository {
   async findAll(filters?: CarFilters, sort?: CarSort): Promise<CarWithDetails[]> {
@@ -84,37 +135,71 @@ export class PrismaCarRepository implements CarRepository {
       orderBy.createdAt = 'desc';
     }
 
-    const cars = await prisma.car.findMany({
-      where,
-      include: carInclude,
-      orderBy,
-    });
+    const cars = await withLegacyCarImageFallback(
+      () =>
+        prisma.car.findMany({
+          where,
+          include: carInclude,
+          orderBy,
+        }),
+      () =>
+        prisma.car.findMany({
+          where,
+          include: legacyCarInclude,
+          orderBy,
+        })
+    );
 
     return cars.map(mapCarWithDetails);
   }
 
   async findById(id: string): Promise<CarWithDetails | null> {
-    const car = await prisma.car.findUnique({
-      where: { id },
-      include: carInclude,
-    });
+    const car = await withLegacyCarImageFallback(
+      () =>
+        prisma.car.findUnique({
+          where: { id },
+          include: carInclude,
+        }),
+      () =>
+        prisma.car.findUnique({
+          where: { id },
+          include: legacyCarInclude,
+        })
+    );
     return car ? mapCarWithDetails(car) : null;
   }
 
   async findBySlug(slug: string): Promise<CarWithDetails | null> {
-    const car = await prisma.car.findUnique({
-      where: { slug },
-      include: carInclude,
-    });
+    const car = await withLegacyCarImageFallback(
+      () =>
+        prisma.car.findUnique({
+          where: { slug },
+          include: carInclude,
+        }),
+      () =>
+        prisma.car.findUnique({
+          where: { slug },
+          include: legacyCarInclude,
+        })
+    );
     return car ? mapCarWithDetails(car) : null;
   }
 
   async findFeatured(): Promise<CarWithDetails[]> {
-    const cars = await prisma.car.findMany({
-      where: { isFeatured: true, isAvailable: true },
-      include: carInclude,
-      orderBy: { createdAt: 'desc' },
-    });
+    const cars = await withLegacyCarImageFallback(
+      () =>
+        prisma.car.findMany({
+          where: { isFeatured: true, isAvailable: true },
+          include: carInclude,
+          orderBy: { createdAt: 'desc' },
+        }),
+      () =>
+        prisma.car.findMany({
+          where: { isFeatured: true, isAvailable: true },
+          include: legacyCarInclude,
+          orderBy: { createdAt: 'desc' },
+        })
+    );
     return cars.map(mapCarWithDetails);
   }
 

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Container } from './Container';
 import { Section } from './Section';
-import { getWhatsAppHref } from '@/config/site';
+import { buildWhatsAppUrl } from '@/lib/company-settings-validation';
 
 interface CTASectionProps {
   lang: Locale;
@@ -14,6 +14,7 @@ interface CTASectionProps {
   title?: string;
   description?: string;
   showWhatsApp?: boolean;
+  whatsappNumber?: string | null;
 }
 
 export function CTASection({
@@ -23,9 +24,11 @@ export function CTASection({
   title,
   description,
   showWhatsApp = false,
+  whatsappNumber,
 }: CTASectionProps) {
   const isRtl = lang === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
+  const whatsappHref = showWhatsApp ? buildWhatsAppUrl(whatsappNumber) : null;
 
   return (
     <Section spacing="md" tone="default">
@@ -71,7 +74,7 @@ export function CTASection({
                 <Link href={`/${lang}/contact`}>{dict.cta.contactUs}</Link>
               </Button>
 
-              {showWhatsApp && (
+              {whatsappHref && (
                 <Button
                   variant="ghost"
                   size="lg"
@@ -79,7 +82,7 @@ export function CTASection({
                   className="text-white hover:bg-white/15 hover:text-white"
                 >
                   <a
-                    href={getWhatsAppHref()}
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

@@ -16,6 +16,7 @@ export interface Car {
   features: string[];
   isFeatured: boolean;
   isAvailable: boolean;
+  isDemo?: boolean;
   categoryId: string;
   createdAt: Date;
   updatedAt: Date;
@@ -42,6 +43,16 @@ export interface Category {
   updatedAt: Date;
 }
 
+export type CarImageAngle = "FRONT" | "SIDE" | "REAR" | "INTERIOR" | "DETAIL";
+export type CarImageSource =
+  | "OWN"
+  | "WIKIMEDIA"
+  | "PEXELS"
+  | "UNSPLASH"
+  | "PIXABAY"
+  | "LICENSED"
+  | "AI_GENERATED";
+
 export interface CarImage {
   id: string;
   carId: string;
@@ -49,8 +60,16 @@ export interface CarImage {
   publicId: string | null;
   altAr: string | null;
   altEn: string | null;
+  angle: CarImageAngle;
   isPrimary: boolean;
-  orderIndex: number;
+  isIllustrative?: boolean;
+  source?: CarImageSource;
+  author?: string | null;
+  license?: string | null;
+  sourceUrl?: string | null;
+  attributionRequired?: boolean;
+  blurDataUrl?: string | null;
+  sortOrder: number;
   createdAt: Date;
 }
 

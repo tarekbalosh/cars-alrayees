@@ -1,18 +1,28 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
-import { CarService } from '@/core/services';
+import { getCachedSitemapCars } from '@/lib/cached-catalog';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let cars: any[] = [];
+  let cars: Array<{ slug: string; updatedAt: Date }> = [];
   try {
-    cars = await CarService.getCars();
+    cars = await getCachedSitemapCars();
   } catch (error) {
     console.warn('Failed to fetch cars for sitemap during build. Skipping dynamic car routes.', error);
   }
   const locales = ['en', 'ar'];
   
-  const routes = ['', '/cars', '/about', '/services', '/contact'].flatMap(route => 
-    locales.map(locale => ({
+  const routes = [
+    '',
+    '/cars',
+    '/about',
+    '/services',
+    '/contact',
+    '/refund-policy',
+    '/terms',
+    '/privacy',
+    '/photo-credits',
+  ].flatMap((route) =>
+    locales.map((locale) => ({
       url: `${SITE_URL}/${locale}${route}`,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,

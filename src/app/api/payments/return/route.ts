@@ -1,5 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { fiuuPaymentService } from '@/infrastructure/payments/fiuu';
 
+/**
+ * Fiuu Return URL handler (browser redirect only).
+ *
+ * SECURITY INVARIANT:
+ * This endpoint MUST NEVER mutate Payment or Booking status in the database.
+ * Only the server-to-server Fiuu Callback/Notification endpoint (/api/payments/webhook)
+ * is authorized to confirm or update payment and booking statuses after cryptographic
+ * skey verification.
+ */
 export async function POST(request: NextRequest) {
   return handleReturn(request);
 }
@@ -9,36 +19,50 @@ export async function GET(request: NextRequest) {
 }
 
 async function handleReturn(request: NextRequest) {
-  let payload: Record<string, string> = {};
+  const payload: Record<string, string> = {};
 
   if (request.method === 'POST') {
-    const formData = await request.formData();
-    formData.forEach((value, key) => {
-      payload[key] = value.toString();
-    });
+    try {
+      const formData = await request.formData();
+      formData.forEach((value, key) => {
+        payload[key] = typeof value === 'string' ? value : value.name;
+      });
+    } catch {
+      return NextResponse.redirect(
+        new URL('/en/payment/failed?reason=invalid_payload', request.url)
+      );
+    }
   } else {
     request.nextUrl.searchParams.forEach((value, key) => {
       payload[key] = value;
     });
   }
 
-  const { orderid, status } = payload;
-  
-  // Basic fallback if missing
+  const orderid = payload.orderid?.trim();
+  const status = payload.status?.trim();
+
   if (!orderid) {
-    return NextResponse.redirect(new URL('/en/payment/failed?reason=missing_order', request.url));
+    return NextResponse.redirect(
+      new URL('/en/payment/failed?reason=missing_order', request.url)
+    );
   }
 
-  // Determine redirection based on status
-  // 00 = Success, 11 = Failed, 22 = Pending
-  let resultPath = 'failed';
+  // Only show the success redirect page when the return payload itself carries a valid
+  // Fiuu signature; otherwise show "pending" so forged browser redirects cannot spoof success.
+  // Regardless of redirect target, database confirmation occurs exclusively via /api/payments/webhook.
+  let resultPath: 'success' | 'pending' | 'failed' = 'failed';
   if (status === '00') {
-    resultPath = 'success';
+    resultPath = fiuuPaymentService.verifyWebhookSignature(payload)
+      ? 'success'
+      : 'pending';
   } else if (status === '22') {
     resultPath = 'pending';
   }
 
-  // We redirect to the English version by default. 
-  // In a real multi-lang setup we might pass lang in state or infer from cookies.
-  return NextResponse.redirect(new URL(`/en/payment/${resultPath}?orderid=${orderid}`, request.url));
+  return NextResponse.redirect(
+    new URL(
+      `/en/payment/${resultPath}?orderid=${encodeURIComponent(orderid)}`,
+      request.url
+    )
+  );
 }

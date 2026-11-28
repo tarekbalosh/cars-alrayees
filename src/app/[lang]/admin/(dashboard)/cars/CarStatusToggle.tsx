@@ -4,7 +4,19 @@ import { useState } from 'react';
 import { Switch } from '@/components/ui/switch';
 import { toggleCarStatus } from './actions';
 
-export function CarStatusToggle({ carId, initialStatus }: { carId: string; initialStatus: boolean }) {
+interface CarStatusToggleProps {
+  carId: string;
+  initialStatus: boolean;
+  availableLabel: string;
+  unavailableLabel: string;
+}
+
+export function CarStatusToggle({
+  carId,
+  initialStatus,
+  availableLabel,
+  unavailableLabel,
+}: CarStatusToggleProps) {
   const [isAvailable, setIsAvailable] = useState(initialStatus);
   const [isPending, setIsPending] = useState(false);
 
@@ -15,22 +27,22 @@ export function CarStatusToggle({ carId, initialStatus }: { carId: string; initi
       await toggleCarStatus(carId, checked);
     } catch (error) {
       console.error(error);
-      setIsAvailable(!checked); // revert on error
+      setIsAvailable(!checked);
     } finally {
       setIsPending(false);
     }
   };
 
   return (
-    <div className="flex items-center space-x-2">
-      <Switch 
-        checked={isAvailable} 
-        onCheckedChange={handleToggle} 
+    <div className="flex items-center gap-2.5">
+      <Switch
+        checked={isAvailable}
+        onCheckedChange={handleToggle}
         disabled={isPending}
-        className={isAvailable ? "!bg-green-500" : ""}
+        className={isAvailable ? '!bg-emerald-500' : ''}
       />
-      <span className="text-sm font-medium w-20">
-        {isAvailable ? 'Available' : 'Unavailable'}
+      <span className="text-sm font-medium min-w-[4.5rem]">
+        {isAvailable ? availableLabel : unavailableLabel}
       </span>
     </div>
   );

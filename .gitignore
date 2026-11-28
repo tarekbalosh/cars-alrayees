@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw incoming car photos staging directory (never commit raw user photos)
+/incoming-car-photos/
