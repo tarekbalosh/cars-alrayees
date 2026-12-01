@@ -10,7 +10,6 @@ import {
   buildWhatsAppUrl,
   getActiveSocialLinks,
   getLocalizedAddress,
-  getLocalizedBrandName,
   getLocalizedShortDescription,
   type ActiveSocialLink,
   type CompanySettingsData,
@@ -67,8 +66,10 @@ function SocialIcon({ platform }: { platform: ActiveSocialLink['platform'] }) {
 }
 
 export function Footer({ lang, dict, company }: FooterProps) {
-  const siteName = getLocalizedBrandName(company, lang);
   const year = new Date().getFullYear();
+  const copyrightEntity = (
+    company.legalName?.trim() || 'AL RAYEES SDN. BHD.'
+  ).replace(/\.+$/, '');
   const description =
     getLocalizedShortDescription(company, lang) || dict.footer.description;
   const displayAddress = getLocalizedAddress(company, lang);
@@ -329,24 +330,16 @@ export function Footer({ lang, dict, company }: FooterProps) {
         {/* Bottom Legal Bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/65">
           <div className="space-y-1 text-center sm:text-start">
-            <p>
-              © {year} {siteName}. {dict.footer.rights}.
+            <p dir="ltr">
+              © {year} {copyrightEntity}. All rights reserved.
             </p>
-            {(company.legalName || company.ssmNumber) && (
+            {company.ssmNumber && (
               <p className="text-xs text-white/55">
-                {company.legalName && <span>{company.legalName}</span>}
-                {company.legalName && company.ssmNumber && (
-                  <span className="mx-1.5" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-                {company.ssmNumber && (
-                  <span dir="ltr">
-                    {lang === 'ar'
-                      ? `رقم تسجيل SSM: ${company.ssmNumber}`
-                      : `SSM Reg. No.: ${company.ssmNumber}`}
-                  </span>
-                )}
+                <span dir="ltr">
+                  {lang === 'ar'
+                    ? `رقم تسجيل SSM: ${company.ssmNumber}`
+                    : `SSM Reg. No.: ${company.ssmNumber}`}
+                </span>
               </p>
             )}
           </div>
