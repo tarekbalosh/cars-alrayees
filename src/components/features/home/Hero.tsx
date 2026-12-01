@@ -17,7 +17,7 @@ export function Hero({ dict, lang }: HeroProps) {
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-primary text-primary-foreground py-20 sm:py-28 lg:py-32">
+    <section className="relative isolate w-full overflow-hidden bg-brand-ink text-white py-20 sm:py-28 lg:py-32">
       {/* Background Image */}
       <div className="absolute inset-0 -z-20">
         <Image
@@ -26,21 +26,21 @@ export function Hero({ dict, lang }: HeroProps) {
           fill
           sizes="100vw"
           className="object-cover object-[center_62%] opacity-90"
-          priority
+          preload
         />
       </div>
 
-      {/* Directional Brand Navy Scrim (darker behind text for WCAG AA, clearer on vehicle side) */}
+      {/* Directional Charcoal Black Scrim (WCAG AA behind text, clearer on vehicle side) */}
       <div
         className={`absolute inset-0 -z-10 ${
           isRtl
-            ? 'bg-gradient-to-l from-primary-deep/92 via-primary-deep/78 to-primary-deep/62 lg:from-primary-deep/94 lg:via-primary-deep/75 lg:via-52% lg:to-primary-deep/15'
-            : 'bg-gradient-to-r from-primary-deep/92 via-primary-deep/78 to-primary-deep/62 lg:from-primary-deep/94 lg:via-primary-deep/75 lg:via-52% lg:to-primary-deep/15'
+            ? 'bg-gradient-to-l from-brand-ink/92 via-brand-ink/78 to-brand-ink/60 lg:from-brand-ink/95 lg:via-brand-ink/75 lg:via-52% lg:to-brand-ink/15'
+            : 'bg-gradient-to-r from-brand-ink/92 via-brand-ink/78 to-brand-ink/60 lg:from-brand-ink/95 lg:via-brand-ink/75 lg:via-52% lg:to-brand-ink/15'
         }`}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/55 via-transparent to-primary-deep/25"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-brand-ink/60 via-transparent to-brand-ink/30"
         aria-hidden="true"
       />
 
@@ -48,7 +48,7 @@ export function Hero({ dict, lang }: HeroProps) {
         <div className="flex flex-col items-start text-start max-w-2xl lg:max-w-3xl gap-5 sm:gap-6">
           <Badge
             variant="dark"
-            className={`px-3.5 py-1 text-xs border-white/20 bg-primary-deep/55 ${
+            className={`px-3.5 py-1 text-xs border-white/25 bg-brand-ink/65 text-white ${
               isRtl ? 'tracking-normal' : 'uppercase tracking-wider'
             }`}
           >
@@ -70,7 +70,7 @@ export function Hero({ dict, lang }: HeroProps) {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2 w-full sm:w-auto">
-            <Button variant="accent" size="lg" asChild>
+            <Button variant="default" size="lg" asChild>
               <Link href={`/${lang}/cars`}>
                 <span>{dict.hero.cta}</span>
                 <ArrowIcon className="size-4" aria-hidden="true" />
@@ -81,7 +81,7 @@ export function Hero({ dict, lang }: HeroProps) {
               variant="outline"
               size="lg"
               asChild
-              className="border-white/30 bg-primary-deep/45 backdrop-blur-xs text-white hover:bg-white/20 hover:border-white/45 hover:text-white"
+              className="border-white/30 bg-brand-ink/50 backdrop-blur-xs text-white hover:bg-white/20 hover:border-white/50 hover:text-white"
             >
               <Link href={`/${lang}/services`}>{dict.hero.ctaSecondary}</Link>
             </Button>

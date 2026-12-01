@@ -55,8 +55,8 @@ export function AdminSidebarNav({
             className={cn(
               'flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-sm font-semibold group',
               isActive
-                ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25'
-                : 'text-muted-foreground hover:bg-primary/10 hover:text-primary'
+                ? 'bg-brand-primary/35 text-white border-s-4 border-brand-primary-on-dark shadow-sm'
+                : 'text-white/75 hover:bg-white/10 hover:text-white'
             )}
           >
             <item.icon

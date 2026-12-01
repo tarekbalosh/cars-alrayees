@@ -208,7 +208,7 @@ export default async function AboutPage({
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
             <Card className="h-full border-border bg-card transition-shadow duration-200 hover:shadow-[var(--ds-shadow-card-hover)]">
               <CardContent className="flex flex-col h-full gap-4">
-                <div className="inline-flex size-12 items-center justify-center rounded-xl bg-primary text-brand-accent-on-dark">
+                <div className="inline-flex size-12 items-center justify-center rounded-xl bg-brand-ink text-brand-primary-on-dark">
                   <Target className="size-6" aria-hidden="true" />
                 </div>
                 <h3 className="font-heading text-2xl font-bold text-foreground">

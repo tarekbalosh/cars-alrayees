@@ -79,6 +79,7 @@ export function Footer({ lang, dict, company }: FooterProps) {
   const workshopWaHref = buildWhatsAppUrl(company.workshopWhatsappNumber);
   const socialLinks = getActiveSocialLinks(company);
   const logoSrc = company.logoDarkUrl?.trim() || siteConfig.brand.logo.onDarkSrc;
+  const isCustomDarkLogo = logoSrc !== siteConfig.brand.logo.onDarkSrc;
 
   // Show separate customer WhatsApp line in Footer when configured and different from phone (or when phone is empty)
   const showCustomerWhatsApp =
@@ -117,22 +118,36 @@ export function Footer({ lang, dict, company }: FooterProps) {
   ];
 
   return (
-    <footer className="mt-auto border-t border-white/10 bg-primary-deep text-white">
+    <footer className="mt-auto bg-brand-ink text-white">
+      <div className="h-[3px] w-full bg-brand-primary" aria-hidden="true" />
+      <div className="brand-silver-divider w-full" aria-hidden="true" />
       <Container className="py-14 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand & Social */}
           <div className="md:col-span-4 space-y-5">
             <Link
               href={`/${lang}`}
-              className="inline-flex items-center group focus-visible:rounded-lg"
+              className="inline-flex items-center group focus-visible:rounded-2xl"
             >
-              <Image
-                src={logoSrc}
-                alt={siteName}
-                width={siteConfig.brand.logo.onDarkWidth}
-                height={siteConfig.brand.logo.onDarkHeight}
-                className="h-20 sm:h-22 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
-              />
+              {isCustomDarkLogo ? (
+                <span className="inline-flex items-center rounded-2xl border border-brand-silver/50 bg-white px-5 py-3.5 shadow-sm">
+                  <Image
+                    src={logoSrc}
+                    alt={siteConfig.brand.logo.alt}
+                    width={siteConfig.brand.logo.width}
+                    height={siteConfig.brand.logo.height}
+                    className="h-20 sm:h-24 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
+                  />
+                </span>
+              ) : (
+                <Image
+                  src={logoSrc}
+                  alt={siteConfig.brand.logo.alt}
+                  width={siteConfig.brand.logo.onDarkWidth}
+                  height={siteConfig.brand.logo.onDarkHeight}
+                  className="h-20 sm:h-24 w-auto object-contain transition-opacity duration-200 group-hover:opacity-95"
+                />
+              )}
             </Link>
 
             {description && (

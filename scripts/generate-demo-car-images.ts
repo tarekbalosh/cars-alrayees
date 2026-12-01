@@ -171,22 +171,22 @@ function renderStudioBackdrop(palette: PaintPalette, horizonY = 785): string {
     <radialGradient id="topKeyLight" cx="50%" cy="14%" r="60%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="55%" stop-color="#ffffff" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#082a54" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d1012" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="navyGlowL" cx="10%" cy="16%" r="44%">
-      <stop offset="0%" stop-color="#082a54" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#082a54" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#0d1012" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0d1012" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="goldGlowR" cx="90%" cy="20%" r="38%">
-      <stop offset="0%" stop-color="#dfb167" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#dfb167" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#6c0f10" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6c0f10" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="horizonAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#082a54" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#082a54" stop-opacity="0.16"/>
-      <stop offset="50%" stop-color="#dfb167" stop-opacity="0.34"/>
-      <stop offset="80%" stop-color="#082a54" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#082a54" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#0d1012" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#0d1012" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#6c0f10" stop-opacity="0.28"/>
+      <stop offset="80%" stop-color="#0d1012" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d1012" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="paintBody" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${palette.highlight}"/>
@@ -254,7 +254,7 @@ function renderStudioBackdrop(palette: PaintPalette, horizonY = 785): string {
 
   <!-- Minimal overhead studio light bar -->
   <rect x="340" y="64" width="920" height="12" rx="6" fill="#ffffff" fill-opacity="0.54"/>
-  <rect x="480" y="86" width="640" height="3" rx="1.5" fill="#dfb167" fill-opacity="0.30"/>
+  <rect x="480" y="86" width="640" height="3" rx="1.5" fill="#6c0f10" fill-opacity="0.24"/>
 
   <!-- Subtle horizon line -->
   <rect x="0" y="${horizonY - 1}" width="1600" height="2" fill="url(#horizonAccent)"/>
@@ -296,7 +296,7 @@ function renderAlloyWheel(
     <circle cx="${cx}" cy="${cy}" r="${(r * 0.86).toFixed(1)}" fill="none" stroke="#334155" stroke-width="2" opacity="0.55"/>
     <circle cx="${cx}" cy="${cy}" r="${rimR.toFixed(1)}" fill="#0f172a" stroke="#cbd5e1" stroke-width="4.5"/>
     <circle cx="${cx}" cy="${cy}" r="${(rimR * 0.62).toFixed(1)}" fill="#334155" opacity="0.55"/>
-    <rect x="${(cx + rimR * 0.28).toFixed(1)}" y="${(cy - rimR * 0.34).toFixed(1)}" width="${(rimR * 0.24).toFixed(1)}" height="${(rimR * 0.36).toFixed(1)}" rx="3" fill="#dfb167" opacity="0.85"/>
+    <rect x="${(cx + rimR * 0.28).toFixed(1)}" y="${(cy - rimR * 0.34).toFixed(1)}" width="${(rimR * 0.24).toFixed(1)}" height="${(rimR * 0.36).toFixed(1)}" rx="3" fill="#6c0f10" opacity="0.88"/>
     ${spokes.join('\n    ')}
     <circle cx="${cx}" cy="${cy}" r="${hubR.toFixed(1)}" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
   </g>

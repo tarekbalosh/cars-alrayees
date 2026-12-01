@@ -4,7 +4,7 @@ import { Container, Section } from '@/components/design-system';
 export default function Loading() {
   return (
     <div className="flex flex-col flex-1">
-      <div className="bg-primary/90 py-14 md:py-20">
+      <div className="bg-brand-ink py-14 md:py-20">
         <Container className="space-y-4">
           <Skeleton className="h-6 w-28 rounded-full bg-white/15" />
           <Skeleton className="h-11 w-72 max-w-full bg-white/20" />

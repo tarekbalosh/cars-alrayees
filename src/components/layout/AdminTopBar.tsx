@@ -54,22 +54,24 @@ export function AdminTopBar({
           </SheetTrigger>
           <SheetContent
             side={isRtl ? 'right' : 'left'}
-            className="w-[82vw] max-w-xs p-0 flex flex-col"
+            className="w-[82vw] max-w-xs p-0 flex flex-col bg-brand-ink text-white border-white/10"
           >
-            <SheetHeader className="border-b border-border px-5 py-4 text-start">
-              <SheetTitle className="flex items-center gap-3">
-                <Image
-                  src={resolvedLogoSrc}
-                  alt={resolvedLogoAlt}
-                  width={siteConfig.brand.logo.navWidth}
-                  height={siteConfig.brand.logo.navHeight}
-                  className="h-10 w-auto object-contain"
-                />
+            <SheetHeader className="border-b border-white/10 px-5 py-4 text-start">
+              <SheetTitle className="flex flex-col items-start gap-2.5">
+                <span className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 shadow-xs">
+                  <Image
+                    src={resolvedLogoSrc}
+                    alt={resolvedLogoAlt}
+                    width={siteConfig.brand.logo.navWidth}
+                    height={siteConfig.brand.logo.navHeight}
+                    className="h-8 w-auto object-contain"
+                  />
+                </span>
                 <div className="min-w-0">
-                  <div className="text-base font-extrabold text-primary leading-tight">
+                  <div className="text-base font-extrabold text-white leading-tight">
                     {adminDict.panelTitle}
                   </div>
-                  <div className="text-xs font-medium text-muted-foreground truncate">
+                  <div className="text-xs font-medium text-white/65 truncate">
                     {adminDict.panelSubtitle}
                   </div>
                 </div>
@@ -82,7 +84,7 @@ export function AdminTopBar({
               onNavigate={() => setOpen(false)}
             />
 
-            <div className="border-t border-border p-4 space-y-2">
+            <div className="border-t border-white/10 p-4 space-y-2">
               <AdminLogoutButton
                 lang={lang}
                 label={adminDict.logout}
@@ -98,7 +100,7 @@ export function AdminTopBar({
             alt={resolvedLogoAlt}
             width={siteConfig.brand.logo.navWidth}
             height={siteConfig.brand.logo.navHeight}
-            className="h-9 w-auto object-contain"
+            className="h-8 w-auto object-contain"
           />
           <span className="text-sm font-bold text-primary">
             {adminDict.panelTitle}

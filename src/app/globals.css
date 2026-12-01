@@ -15,7 +15,19 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
 
-  /* Brand Identity: Deep Royal Navy + Metallic Gold (from Al Rayees Sdn Bhd logo) */
+  /* Brand Identity: Burgundy Red (#6C0F10) + Charcoal Ink (#0D1012) + Metallic Silver (#B6B7B7) */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-foreground: var(--brand-primary-foreground);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-primary-soft: var(--brand-primary-soft);
+  --color-brand-primary-soft-foreground: var(--brand-primary-soft-foreground);
+  --color-brand-primary-on-dark: var(--brand-primary-on-dark);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-foreground: var(--brand-ink-foreground);
+  --color-brand-ink-hover: var(--brand-ink-hover);
+  --color-brand-silver: var(--brand-silver);
+  --color-brand-silver-subtle: var(--brand-silver-subtle);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
@@ -50,6 +62,10 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-soft: var(--destructive-soft);
   --color-destructive-soft-foreground: var(--destructive-soft-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-foreground: var(--info-soft-foreground);
 
   /* Sidebar & Chart Tokens (Admin compatibility) */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -87,36 +103,50 @@
 }
 
 :root {
-  /* Neutrals */
+  /* Warm Neutrals */
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #0d1012;
   --surface: #ffffff;
-  --surface-subtle: #f4f6f9;
+  --surface-subtle: #f7f6f5;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0d1012;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0d1012;
 
-  /* Brand Identity: Deep Royal Navy + Metallic Gold (from Al Rayees Sdn Bhd logo) */
-  --primary: #082a54;
-  --primary-foreground: #ffffff;
-  --primary-hover: #0f3b70;
-  --primary-deep: #061d3a;
-  --brand-accent: #8c6022;
-  --brand-accent-foreground: #ffffff;
-  --brand-accent-soft: #faf3e4;
-  --brand-accent-soft-foreground: #78511a;
-  --brand-accent-on-dark: #dfb167;
+  /* Measured Brand Palette (from Al Rayees logo) */
+  --brand-primary: #6c0f10;
+  --brand-primary-foreground: #ffffff;
+  --brand-primary-hover: #841517;
+  --brand-primary-soft: #fbf2f2;
+  --brand-primary-soft-foreground: #6c0f10;
+  --brand-primary-on-dark: #f07d7f;
+  --brand-ink: #0d1012;
+  --brand-ink-foreground: #ffffff;
+  --brand-ink-hover: #1f2428;
+  --brand-silver: #b6b7b7;
+  --brand-silver-subtle: #e5e2e2;
+  --brand-silver-gradient: linear-gradient(90deg, transparent 0%, #8c8c8c 20%, #d8d8d8 50%, #8c8c8c 80%, transparent 100%);
+
+  /* Semantic Primary & Accent Roles (single source of truth) */
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --primary-hover: var(--brand-primary-hover);
+  --primary-deep: var(--brand-ink);
+  --brand-accent: var(--brand-primary);
+  --brand-accent-foreground: var(--brand-primary-foreground);
+  --brand-accent-soft: var(--brand-primary-soft);
+  --brand-accent-soft-foreground: var(--brand-primary-soft-foreground);
+  --brand-accent-on-dark: var(--brand-primary-on-dark);
 
   /* Secondary / Muted / Surface Accent */
-  --secondary: #eef2f6;
-  --secondary-foreground: #082a54;
-  --muted: #f4f6f9;
-  --muted-foreground: #475569;
-  --accent: #eef2f6;
-  --accent-foreground: #082a54;
+  --secondary: #f1efef;
+  --secondary-foreground: #0d1012;
+  --muted: #f4f2f2;
+  --muted-foreground: #525256;
+  --accent: #fbf2f2;
+  --accent-foreground: #6c0f10;
 
-  /* Status Colors (WCAG AA >= 4.5:1) */
+  /* Status Colors (WCAG AA >= 4.5:1, strictly distinct from Brand Burgundy) */
   --success: #15803d;
   --success-foreground: #ffffff;
   --success-soft: #dcfce7;
@@ -127,15 +157,20 @@
   --warning-soft: #fef3c7;
   --warning-soft-foreground: #92400e;
 
-  --destructive: #b91c1c;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --destructive-soft: #fee2e2;
-  --destructive-soft-foreground: #991b1b;
+  --destructive-soft-foreground: #b91c1c;
+
+  --info: #2563eb;
+  --info-foreground: #ffffff;
+  --info-soft: #dbeafe;
+  --info-soft-foreground: #1e40af;
 
   /* Borders & Focus Ring */
-  --border: #e2e8f0;
-  --input: #cbd5e1;
-  --ring: #082a54;
+  --border: #e5e2e2;
+  --input: #cfcaca;
+  --ring: #6c0f10;
 
   /* Layout, Spacing & Shape Tokens */
   --radius: 0.75rem;
@@ -145,28 +180,28 @@
   --section-py-lg: 6.5rem;
 
   /* Shadows */
-  --ds-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 4px 12px -2px rgb(15 23 42 / 0.04);
-  --ds-shadow-card-hover: 0 12px 28px -8px rgb(8 42 84 / 0.14), 0 4px 10px -4px rgb(8 42 84 / 0.06);
-  --ds-shadow-elevated: 0 20px 40px -15px rgb(8 42 84 / 0.22);
+  --ds-shadow-card: 0 1px 2px 0 rgb(13 16 18 / 0.05), 0 4px 12px -2px rgb(13 16 18 / 0.04);
+  --ds-shadow-card-hover: 0 12px 28px -8px rgb(13 16 18 / 0.14), 0 4px 10px -4px rgb(108 15 16 / 0.08);
+  --ds-shadow-elevated: 0 20px 40px -15px rgb(13 16 18 / 0.24);
 
   /* Language-aware Font Defaults (EN default) */
   --font-body: var(--font-en-sans), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-en-heading), var(--font-en-sans), system-ui, sans-serif;
 
-  /* Charts & Sidebar (Admin) */
-  --chart-1: #082a54;
-  --chart-2: #8c6022;
+  /* Charts & Sidebar (Admin Charcoal Ink + Burgundy Active) */
+  --chart-1: #6c0f10;
+  --chart-2: #0d1012;
   --chart-3: #2563eb;
   --chart-4: #15803d;
-  --chart-5: #64748b;
-  --sidebar: #f8fafc;
-  --sidebar-foreground: #0f172a;
-  --sidebar-primary: #082a54;
+  --chart-5: #78777c;
+  --sidebar: #0d1012;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #6c0f10;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef2f6;
-  --sidebar-accent-foreground: #082a54;
-  --sidebar-border: #e2e8f0;
-  --sidebar-ring: #082a54;
+  --sidebar-accent: #1c2024;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #f07d7f;
 }
 
 html[lang="ar"] {
@@ -175,52 +210,67 @@ html[lang="ar"] {
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #f8fafc;
-  --surface: #111b2e;
-  --surface-subtle: #162238;
-  --card: #111b2e;
-  --card-foreground: #f8fafc;
-  --popover: #111b2e;
-  --popover-foreground: #f8fafc;
-  --primary: #60a5fa;
-  --primary-foreground: #0b1220;
-  --primary-hover: #93c5fd;
-  --primary-deep: #061d3a;
-  --brand-accent: #dfb167;
-  --brand-accent-foreground: #0b1220;
-  --brand-accent-soft: #3a280e;
-  --brand-accent-soft-foreground: #f0d29c;
-  --brand-accent-on-dark: #dfb167;
-  --secondary: #1e293b;
-  --secondary-foreground: #f8fafc;
-  --muted: #1e293b;
-  --muted-foreground: #94a3b8;
-  --accent: #1e293b;
-  --accent-foreground: #f8fafc;
+  --background: #0d1012;
+  --foreground: #fafafa;
+  --surface: #15181b;
+  --surface-subtle: #1c2024;
+  --card: #15181b;
+  --card-foreground: #fafafa;
+  --popover: #15181b;
+  --popover-foreground: #fafafa;
+  --brand-primary: #e86a6c;
+  --brand-primary-foreground: #0d1012;
+  --brand-primary-hover: #f28b8d;
+  --brand-primary-soft: #2e1213;
+  --brand-primary-soft-foreground: #f8b4b5;
+  --brand-primary-on-dark: #f07d7f;
+  --brand-ink: #0d1012;
+  --brand-ink-foreground: #ffffff;
+  --brand-ink-hover: #1f2428;
+  --brand-silver: #b6b7b7;
+  --brand-silver-subtle: rgb(255 255 255 / 14%);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --primary-hover: var(--brand-primary-hover);
+  --primary-deep: #0d1012;
+  --brand-accent: var(--brand-primary);
+  --brand-accent-foreground: var(--brand-primary-foreground);
+  --brand-accent-soft: var(--brand-primary-soft);
+  --brand-accent-soft-foreground: var(--brand-primary-soft-foreground);
+  --brand-accent-on-dark: var(--brand-primary-on-dark);
+  --secondary: #1f2428;
+  --secondary-foreground: #fafafa;
+  --muted: #1f2428;
+  --muted-foreground: #a8a8ad;
+  --accent: #1f2428;
+  --accent-foreground: #fafafa;
   --success: #22c55e;
   --success-foreground: #052e16;
   --success-soft: #14532d;
   --success-soft-foreground: #bbf7d0;
   --warning: #f59e0b;
-  --warning-foreground: #0b1220;
+  --warning-foreground: #0d1012;
   --warning-soft: #451a03;
   --warning-soft-foreground: #fde68a;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --destructive-soft: #450a0a;
   --destructive-soft-foreground: #fecaca;
+  --info: #60a5fa;
+  --info-foreground: #0d1012;
+  --info-soft: #1e3a8a;
+  --info-soft-foreground: #dbeafe;
   --border: rgb(255 255 255 / 12%);
   --input: rgb(255 255 255 / 16%);
-  --ring: #60a5fa;
-  --sidebar: #111b2e;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #60a5fa;
-  --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f8fafc;
+  --ring: #f07d7f;
+  --sidebar: #0d1012;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #6c0f10;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c2024;
+  --sidebar-accent-foreground: #fafafa;
   --sidebar-border: rgb(255 255 255 / 12%);
-  --sidebar-ring: #60a5fa;
+  --sidebar-ring: #f07d7f;
 }
 
 @layer base {
@@ -248,6 +298,11 @@ html[lang="ar"] {
   select:focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
   }
+}
+
+.brand-silver-divider {
+  height: 1px;
+  background: var(--brand-silver-gradient);
 }
 
 @media (prefers-reduced-motion: reduce) {

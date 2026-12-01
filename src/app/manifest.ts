@@ -12,7 +12,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
-    theme_color: '#082a54',
+    theme_color: '#6c0f10',
     icons: [
       {
         src: '/images/brand/icon-192.png',
@@ -23,6 +23,12 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
         src: '/images/brand/icon-512.png',
         sizes: '512x512',
         type: 'image/png',
+      },
+      {
+        src: '/images/brand/icon-maskable-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
       },
     ],
   };

@@ -42,7 +42,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative isolate overflow-hidden bg-primary text-primary-foreground',
+        'relative isolate overflow-hidden bg-brand-ink text-white',
         compact ? 'py-10 md:py-14' : 'py-14 md:py-20',
         className
       )}
@@ -56,18 +56,22 @@ export function PageHero({
             fill
             sizes="100vw"
             className="object-cover object-center opacity-25"
-            priority
+            preload
           />
         </div>
       )}
 
-      {/* Brand Navy Gradient & Subtle Decorative Glow */}
+      {/* Brand Charcoal & Burgundy Gradient Scrim */}
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-br from-primary-deep/95 via-primary/90 to-primary-hover/85"
+        className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-ink/96 via-brand-ink/90 to-brand-primary/75"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-24 -end-24 -z-10 h-72 w-72 rounded-full bg-brand-accent-on-dark/15 blur-3xl"
+        className="pointer-events-none absolute -top-24 -end-24 -z-10 h-72 w-72 rounded-full bg-brand-primary/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="brand-silver-divider pointer-events-none absolute inset-x-0 bottom-0"
         aria-hidden="true"
       />
 

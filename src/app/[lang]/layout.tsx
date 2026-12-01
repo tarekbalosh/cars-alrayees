@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import {
-  Outfit,
+  Montserrat,
   Plus_Jakarta_Sans,
   Cairo,
   IBM_Plex_Sans_Arabic,
@@ -25,27 +25,30 @@ import { Footer } from '@/components/layout/Footer';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { getDictionary } from '@/i18n';
 
-const enHeading = Outfit({
+const enHeading = Montserrat({
   variable: '--font-en-heading',
   subsets: ['latin'],
+  weight: ['600', '700', '800'],
   display: 'swap',
 });
 
 const enSans = Plus_Jakarta_Sans({
   variable: '--font-en-sans',
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
 });
 
 const arHeading = Cairo({
   variable: '--font-ar-heading',
-  subsets: ['arabic', 'latin'],
+  subsets: ['arabic'],
+  weight: ['600', '700', '800'],
   display: 'swap',
 });
 
 const arSans = IBM_Plex_Sans_Arabic({
   variable: '--font-ar-sans',
-  subsets: ['arabic', 'latin'],
+  subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
 });

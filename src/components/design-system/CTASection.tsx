@@ -33,10 +33,10 @@ export function CTASection({
   return (
     <Section spacing="md" tone="default">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-3xl bg-primary px-6 py-12 sm:px-10 md:px-14 md:py-16 text-primary-foreground shadow-[var(--ds-shadow-elevated)]">
+        <div className="relative isolate overflow-hidden rounded-3xl bg-brand-ink px-6 py-12 sm:px-10 md:px-14 md:py-16 text-white shadow-[var(--ds-shadow-elevated)] border border-white/10">
           {/* Decorative glow */}
           <div
-            className="pointer-events-none absolute -top-20 -end-20 -z-10 h-64 w-64 rounded-full bg-brand-accent-on-dark/20 blur-3xl"
+            className="pointer-events-none absolute -top-20 -end-20 -z-10 h-64 w-64 rounded-full bg-brand-primary/35 blur-3xl"
             aria-hidden="true"
           />
           <div

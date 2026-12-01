@@ -9,7 +9,7 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 const toneClasses = {
   default: 'bg-background text-foreground',
   subtle: 'bg-surface-subtle text-foreground border-y border-border/60',
-  dark: 'bg-primary text-primary-foreground',
+  dark: 'bg-brand-ink text-white',
 } as const;
 
 const spacingClasses = {

@@ -30,7 +30,7 @@ export function AdminLogoutButton({
       variant="ghost"
       onClick={handleLogout}
       disabled={isSigningOut}
-      className="w-full justify-start gap-3 text-destructive hover:text-destructive hover:bg-destructive/10 rounded-xl font-semibold h-11 px-4"
+      className="w-full justify-start gap-3 text-red-300 hover:text-red-200 hover:bg-red-500/15 rounded-xl font-semibold h-11 px-4"
     >
       {isSigningOut ? (
         <Loader2 className="size-5 shrink-0 animate-spin" aria-hidden="true" />

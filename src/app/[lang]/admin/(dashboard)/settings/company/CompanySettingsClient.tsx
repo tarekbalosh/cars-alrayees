@@ -794,13 +794,13 @@ export function CompanySettingsClient({
                   ))}
                 </div>
                 {form.logoDarkUrl.startsWith('/') && (
-                  <div className="mt-2 rounded-lg border border-border bg-primary-deep p-2 inline-flex items-center justify-center">
+                  <div className="mt-2 rounded-lg border border-border bg-brand-ink p-2 inline-flex items-center justify-center">
                     <Image
                       src={form.logoDarkUrl}
                       alt={form.brandNameEn || 'Dark logo preview'}
                       width={120}
                       height={48}
-                      className="h-10 w-auto object-contain"
+                      className="h-12 w-auto object-contain"
                       unoptimized
                     />
                   </div>
@@ -1403,7 +1403,7 @@ export function CompanySettingsClient({
             {previewTab === 'footer' ? (
               <div
                 dir={previewLang === 'ar' ? 'rtl' : 'ltr'}
-                className="rounded-2xl bg-primary-deep text-white p-6 grid grid-cols-1 md:grid-cols-2 gap-6"
+                className="rounded-2xl bg-brand-ink text-white p-6 grid grid-cols-1 md:grid-cols-2 gap-6 border border-white/10"
               >
                 <div className="space-y-3">
                   <p className="font-heading text-lg font-bold">{previewBrand}</p>

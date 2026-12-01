@@ -13,6 +13,7 @@ import {
   Eye,
   EyeOff,
   Home,
+  AlertCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -111,14 +112,14 @@ export function AdminLoginForm({
           className="object-cover"
           preload
         />
-        <div className="absolute inset-0 bg-primary-deep/80 backdrop-blur-[2px]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/95 via-primary-deep/40 to-primary-deep/50" />
+        <div className="absolute inset-0 bg-brand-ink/82 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/96 via-brand-ink/45 to-brand-ink/55" />
       </div>
 
       {/* Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
-        <div className="absolute top-[-10%] start-[-10%] w-[40%] h-[40%] bg-primary/40 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] end-[-10%] w-[40%] h-[40%] bg-brand-accent-on-dark/20 rounded-full blur-[120px]" />
+        <div className="absolute top-[-10%] start-[-10%] w-[40%] h-[40%] bg-brand-primary/35 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] end-[-10%] w-[40%] h-[40%] bg-brand-primary-on-dark/15 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 w-full max-w-md animate-in fade-in zoom-in duration-500">
@@ -126,7 +127,7 @@ export function AdminLoginForm({
           <div className="flex flex-col items-center mb-8">
             <Link
               href={`/${lang}`}
-              className="mb-5 inline-flex items-center justify-center focus-visible:rounded-xl"
+              className="mb-5 inline-flex items-center justify-center focus-visible:rounded-2xl"
             >
               <Image
                 src={logo.onDarkSrc}
@@ -134,7 +135,7 @@ export function AdminLoginForm({
                 width={logo.onDarkWidth}
                 height={logo.onDarkHeight}
                 preload
-                className="h-20 sm:h-24 w-auto object-contain transition-opacity duration-200 hover:opacity-90"
+                className="h-20 sm:h-24 w-auto object-contain transition-opacity duration-200 hover:opacity-95"
               />
             </Link>
             <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2 text-center tracking-tight">
@@ -152,7 +153,7 @@ export function AdminLoginForm({
               </Label>
               <div className="relative">
                 <Lock
-                  className="absolute start-3.5 top-1/2 -translate-y-1/2 size-5 text-white/45 group-focus-within:text-brand-accent-on-dark transition-colors pointer-events-none"
+                  className="absolute start-3.5 top-1/2 -translate-y-1/2 size-5 text-white/45 group-focus-within:text-brand-primary-on-dark transition-colors pointer-events-none"
                   aria-hidden="true"
                 />
                 <Input
@@ -165,7 +166,7 @@ export function AdminLoginForm({
                   placeholder={copy.passwordPlaceholder}
                   required
                   disabled={isLoading}
-                  className="ps-11 pe-11 bg-black/40 border-white/15 text-white placeholder:text-white/40 focus-visible:ring-brand-accent-on-dark/50 focus-visible:border-brand-accent-on-dark/60 h-12 rounded-xl transition-all"
+                  className="ps-11 pe-11 bg-black/40 border-white/15 text-white placeholder:text-white/40 focus-visible:ring-brand-primary-on-dark/60 focus-visible:border-brand-primary-on-dark/60 h-12 rounded-xl transition-all"
                 />
                 <button
                   type="button"
@@ -185,21 +186,21 @@ export function AdminLoginForm({
             {error && (
               <div
                 role="alert"
-                className="text-sm text-red-100 font-medium bg-red-500/25 border border-red-400/40 p-3.5 rounded-xl flex items-center gap-2.5 animate-in slide-in-from-top-2"
+                className="text-sm text-red-100 font-medium bg-red-500/25 border border-red-400/50 p-3.5 rounded-xl flex items-center gap-2.5 animate-in slide-in-from-top-2"
               >
-                <div className="size-2 shrink-0 rounded-full bg-red-300" />
+                <AlertCircle className="size-4 shrink-0 text-red-300" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             )}
 
             <Button
               type="submit"
-              className="w-full h-12 rounded-xl bg-white text-slate-950 hover:bg-slate-100 active:scale-[0.99] transition-all duration-200 font-semibold text-base flex items-center justify-center gap-2"
+              className="w-full h-12 rounded-xl bg-brand-primary text-white hover:bg-brand-primary-hover active:scale-[0.99] transition-all duration-200 font-semibold text-base flex items-center justify-center gap-2 border border-white/15 shadow-lg"
               disabled={isLoading}
             >
               {isLoading ? (
                 <>
-                  <div className="size-5 border-2 border-slate-900/20 border-t-slate-900 rounded-full animate-spin" />
+                  <div className="size-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   <span>{copy.authenticating}</span>
                 </>
               ) : (

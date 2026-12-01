@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   AlertTriangle,
@@ -12,6 +13,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import type { Dictionary, Locale } from '@/i18n';
+import { siteConfig } from '@/config/site';
 import {
   assertOrWarnLegalConfig,
   getLegalRoutes,
@@ -254,10 +256,19 @@ export function LegalDocumentLayout({
               {/* Single-source Company & Contact Information Card */}
               <Card id="company-contact" className="scroll-mt-24">
                 <CardHeader className="border-b border-border pb-4">
-                  <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
-                    <Building2 className="size-5 text-primary" aria-hidden="true" />
-                    <span>{dict.legal.companyDetailsTitle}</span>
-                  </CardTitle>
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
+                      <Building2 className="size-5 text-primary" aria-hidden="true" />
+                      <span>{dict.legal.companyDetailsTitle}</span>
+                    </CardTitle>
+                    <Image
+                      src={siteConfig.brand.logo.src}
+                      alt={siteConfig.brand.logo.alt}
+                      width={siteConfig.brand.logo.width}
+                      height={siteConfig.brand.logo.height}
+                      className="h-14 w-auto object-contain print:h-16"
+                    />
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-2">
                   <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">

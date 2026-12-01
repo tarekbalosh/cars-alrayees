@@ -7,10 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Locale, Dictionary } from '@/i18n';
 import { siteConfig } from '@/config/site';
-import {
-  getLocalizedBrandName,
-  type CompanySettingsData,
-} from '@/lib/company-settings-validation';
+import { type CompanySettingsData } from '@/lib/company-settings-validation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -33,7 +30,7 @@ interface HeaderProps {
 export function Header({ lang, dict, company }: HeaderProps) {
   const { logo } = siteConfig.brand;
   const logoSrc = company?.logoUrl?.trim() || logo.navSrc;
-  const logoAlt = company ? getLocalizedBrandName(company, lang) : logo.alt;
+  const logoAlt = logo.alt;
   const pathname = usePathname();
   const isRtl = lang === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -82,7 +79,7 @@ export function Header({ lang, dict, company }: HeaderProps) {
               width={logo.navWidth}
               height={logo.navHeight}
               preload
-              className="h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-8.5 sm:h-9 md:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
             />
           </Link>
 
@@ -145,7 +142,7 @@ export function Header({ lang, dict, company }: HeaderProps) {
                       alt={logoAlt}
                       width={logo.navWidth}
                       height={logo.navHeight}
-                      className="h-11 w-auto object-contain"
+                      className="h-9 w-auto object-contain"
                     />
                   </SheetTitle>
                 </SheetHeader>

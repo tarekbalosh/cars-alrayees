@@ -11,7 +11,9 @@ const buttonVariants = cva(
         default:
           'bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover',
         accent:
-          'bg-brand-accent text-brand-accent-foreground shadow-xs hover:bg-brand-accent/90',
+          'bg-brand-primary text-brand-primary-foreground shadow-xs hover:bg-brand-primary-hover',
+        ink:
+          'bg-brand-ink text-brand-ink-foreground shadow-xs hover:bg-brand-ink-hover',
         outline:
           'border-border bg-background text-foreground shadow-2xs hover:bg-muted hover:border-primary/30',
         secondary:
