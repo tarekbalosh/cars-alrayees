@@ -81,10 +81,11 @@ export function Footer({ lang, dict, company }: FooterProps) {
   const logoSrc = company.logoDarkUrl?.trim() || siteConfig.brand.logo.onDarkSrc;
   const isCustomDarkLogo = logoSrc !== siteConfig.brand.logo.onDarkSrc;
 
-  // Show separate customer WhatsApp line in Footer when configured and different from phone (or when phone is empty)
-  const showCustomerWhatsApp =
-    Boolean(whatsappHref && company.whatsappNumber) &&
-    company.whatsappNumber !== company.phoneNumber;
+  // Show WhatsApp line in Footer whenever configured
+  const showCustomerWhatsApp = Boolean(whatsappHref && company.whatsappNumber);
+  const showSeparateWorkshopWhatsApp =
+    Boolean(workshopWaHref && company.workshopWhatsappNumber) &&
+    company.workshopWhatsappNumber !== company.whatsappNumber;
 
   const quickLinks = [
     { href: `/${lang}`, label: dict.nav.home },
@@ -261,7 +262,7 @@ export function Footer({ lang, dict, company }: FooterProps) {
                 </li>
               )}
 
-              {workshopWaHref && company.workshopWhatsappNumber && (
+              {showSeparateWorkshopWhatsApp && workshopWaHref && company.workshopWhatsappNumber && (
                 <li className="flex items-start gap-3">
                   <Wrench className="size-4 text-brand-accent-on-dark shrink-0 mt-1" aria-hidden="true" />
                   <div>
@@ -327,9 +328,28 @@ export function Footer({ lang, dict, company }: FooterProps) {
 
         {/* Bottom Legal Bar */}
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/65">
-          <p>
-            © {year} {siteName}. {dict.footer.rights}.
-          </p>
+          <div className="space-y-1 text-center sm:text-start">
+            <p>
+              © {year} {siteName}. {dict.footer.rights}.
+            </p>
+            {(company.legalName || company.ssmNumber) && (
+              <p className="text-xs text-white/55">
+                {company.legalName && <span>{company.legalName}</span>}
+                {company.legalName && company.ssmNumber && (
+                  <span className="mx-1.5" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                {company.ssmNumber && (
+                  <span dir="ltr">
+                    {lang === 'ar'
+                      ? `رقم تسجيل SSM: ${company.ssmNumber}`
+                      : `SSM Reg. No.: ${company.ssmNumber}`}
+                  </span>
+                )}
+              </p>
+            )}
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href={`/${lang}${siteConfig.legal.refundPolicyPath}`}

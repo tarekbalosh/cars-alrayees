@@ -15,7 +15,7 @@ export type OfficialExternalPhotoSource =
   | 'PIXABAY';
 
 export const WIKIMEDIA_USER_AGENT =
-  'AlRayeesMotorsCatalog/1.0 (https://alrayeesmotors.com; info@alrayeesmotors.com)';
+  'AlRayeesAutocareCatalog/1.0 (https://www.alrayeesautocare.com; info@alrayeesautocare.com)';
 
 export interface LicenseValidationResult {
   valid: boolean;
@@ -818,7 +818,7 @@ export async function searchUnsplashOfficial(
   return (data.results ?? [])
     .map((p): LicensedPhotoCandidate => {
       const baseHtml = p.links?.html ?? `https://unsplash.com/photos/${p.id}`;
-      const utmUrl = `${baseHtml}${baseHtml.includes('?') ? '&' : '?'}utm_source=alrayees_motors&utm_medium=referral`;
+      const utmUrl = `${baseHtml}${baseHtml.includes('?') ? '&' : '?'}utm_source=alrayees_autocare&utm_medium=referral`;
       const desc = p.alt_description || p.description || `Unsplash Photo ${p.id}`;
       const author = p.user?.name ?? '';
       return {

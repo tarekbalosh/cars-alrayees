@@ -66,6 +66,9 @@ export default async function BookPage({ params, searchParams }: BookPageProps) 
 
   const initialDays = clampRentalDays(days);
   const initialEstimate = calculateRentalPrice(car.pricing, initialDays);
+  const depositAmount = Math.max(0, Number(car.pricing.securityDeposit) || 0);
+  const initialTotalPayable =
+    Math.round((initialEstimate.rentalAmount + depositAmount) * 100) / 100;
   const initialBreakdown = initialEstimate.showBreakdown
     ? formatRentalBreakdown(initialEstimate, locale)
     : null;
@@ -164,10 +167,22 @@ export default async function BookPage({ params, searchParams }: BookPageProps) 
 
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-muted-foreground">
+                        {locale === 'ar'
+                          ? `قيمة الإيجار (${initialEstimate.requestedDays} ${initialEstimate.requestedDays === 1 ? 'يوم' : 'أيام'})`
+                          : `Rental (${initialEstimate.requestedDays} ${initialEstimate.requestedDays === 1 ? 'day' : 'days'})`}
+                      </span>
+                      <span className="font-semibold text-foreground tabular-nums">
+                        {initialEstimate.rentalAmount.toLocaleString()}{' '}
+                        {dict.common.currency}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">
                         {dict.booking.securityDeposit}
                       </span>
                       <span className="font-semibold text-foreground tabular-nums">
-                        {Number(car.pricing.securityDeposit).toLocaleString()}{' '}
+                        {depositAmount.toLocaleString()}{' '}
                         {dict.common.currency}
                       </span>
                     </div>
@@ -178,7 +193,7 @@ export default async function BookPage({ params, searchParams }: BookPageProps) 
                           {dict.booking.expectedTotal}
                         </span>
                         <span className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                          {initialEstimate.rentalAmount.toLocaleString()}{' '}
+                          {initialTotalPayable.toLocaleString()}{' '}
                           <span className="text-xs font-semibold text-muted-foreground">
                             {dict.common.currency}
                           </span>

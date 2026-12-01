@@ -160,14 +160,14 @@ export const COUNTRY_DIAL_OPTIONS: readonly CountryDialOption[] = [
 
 export const ALLOWED_BRAND_ASSETS = {
   logos: [
-    { value: '/images/brand/al-rayees-logo-nav.webp', label: 'Navigation Logo (Default)' },
-    { value: '/images/brand/al-rayees-logo.webp', label: 'Full Primary Logo' },
-    { value: '/images/brand/al-rayees-mark.webp', label: 'Brand Mark' },
+    { value: '/images/brand/al-rayees-sdn-logo-nav.webp', label: 'Navigation Logo (Default)' },
+    { value: '/images/brand/al-rayees-sdn-logo.webp', label: 'Full Primary Logo' },
+    { value: '/images/brand/al-rayees-sdn-mark.webp', label: 'Brand Mark' },
   ],
   darkLogos: [
-    { value: '/images/brand/al-rayees-logo-on-dark.webp', label: 'On-Dark Logo (Default)' },
-    { value: '/images/brand/al-rayees-logo.webp', label: 'Full Primary Logo' },
-    { value: '/images/brand/al-rayees-mark.webp', label: 'Brand Mark' },
+    { value: '/images/brand/al-rayees-sdn-logo-on-dark.webp', label: 'On-Dark Logo (Default)' },
+    { value: '/images/brand/al-rayees-sdn-logo.webp', label: 'Full Primary Logo' },
+    { value: '/images/brand/al-rayees-sdn-mark.webp', label: 'Brand Mark' },
   ],
   favicons: [
     { value: '/favicon.ico', label: 'Default Favicon (.ico)' },

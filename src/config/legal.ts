@@ -9,17 +9,17 @@ import type { Locale } from '@/i18n/config';
  * Bump POLICY_VERSION whenever any legal policy text changes meaningfully so
  * new bookings record the exact version accepted by the customer.
  */
-export const POLICY_VERSION = '2026-11-28-v1';
+export const POLICY_VERSION = '2026-12-01-v2';
 
 export const legalConfig = {
   version: POLICY_VERSION,
   lastUpdated: {
-    en: 'November 28, 2026',
-    ar: '28 نوفمبر 2026',
+    en: 'December 1, 2026',
+    ar: '1 ديسمبر 2026',
   },
 
   /**
-   * Company legal details — read from environment variables or siteConfig.
+   * Company legal details — read from environment variables or verified SSM certificate.
    * Any unresolved field stays explicitly marked with [TODO: ...] so missing
    * information is immediately visible and never silently fabricated.
    */
@@ -28,15 +28,17 @@ export const legalConfig = {
     brandNameAr: siteConfig.brand.nameAr,
     legalName:
       process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME?.trim() ||
-      '[TODO: Registered Company Legal Name (e.g. Sdn. Bhd. / Enterprise)]',
+      'AL RAYEES SDN. BHD.',
     ssmNumber:
       process.env.NEXT_PUBLIC_COMPANY_SSM_NO?.trim() ||
-      '[TODO: SSM Business Registration Number]',
+      '202401023963 (1569812-A)',
     addressEn:
       process.env.NEXT_PUBLIC_COMPANY_ADDRESS_EN?.trim() ||
+      siteConfig.contact.address.fullEn ||
       '[TODO: Verified Registered Business Address in Malaysia]',
     addressAr:
       process.env.NEXT_PUBLIC_COMPANY_ADDRESS_AR?.trim() ||
+      siteConfig.contact.address.fullAr ||
       '[TODO: العنوان التجاري المسجل المعتمد في ماليزيا]',
     email: process.env.NEXT_PUBLIC_COMPANY_EMAIL?.trim() || siteConfig.contact.email,
     dpoEmail:

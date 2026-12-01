@@ -83,18 +83,26 @@ export function getFallbackCompanySettings(): CompanySettingsData {
     process.env.NEXT_PUBLIC_COMPANY_EMAIL?.trim() || siteConfig.contact.email;
   const rawDpo = process.env.NEXT_PUBLIC_DPO_EMAIL?.trim() || null;
 
-  const legalAddressEn = cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_EN);
-  const legalAddressAr = cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_AR);
+  const legalAddressEn =
+    cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_EN) ??
+    cleanSeedLegalValue(siteConfig.contact.address.fullEn);
+  const legalAddressAr =
+    cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_ADDRESS_AR) ??
+    cleanSeedLegalValue(siteConfig.contact.address.fullAr);
 
   return {
     brandNameEn: siteConfig.brand.nameEn,
     brandNameAr: siteConfig.brand.nameAr,
-    legalName: cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME),
-    ssmNumber: cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_SSM_NO),
+    legalName:
+      cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME) ??
+      cleanSeedLegalValue(legalConfig.company.legalName),
+    ssmNumber:
+      cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_SSM_NO) ??
+      cleanSeedLegalValue(legalConfig.company.ssmNumber),
     shortDescriptionEn:
-      'Al Rayees Motors is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
+      'Al Rayees Autocare is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
     shortDescriptionAr:
-      'الريس موتورز هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
+      'الريس أوتو كير هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
     whatsappNumber: rawWhatsapp ? normalizePhoneToE164(rawWhatsapp, '+60') : null,
     workshopWhatsappNumber: rawWorkshopWhatsapp
       ? normalizePhoneToE164(rawWorkshopWhatsapp, '+60')
@@ -102,12 +110,13 @@ export function getFallbackCompanySettings(): CompanySettingsData {
     phoneNumber: rawPhone ? normalizePhoneToE164(rawPhone, '+60') : null,
     email: rawEmail || null,
     dpoEmail: rawDpo,
-    addressEn: legalAddressEn ?? siteConfig.contact.address.fullEn,
-    addressAr: legalAddressAr ?? siteConfig.contact.address.fullAr,
+    addressEn: legalAddressEn,
+    addressAr: legalAddressAr,
     city: 'Kuala Lumpur',
-    state: null,
+    state: 'Wilayah Persekutuan Kuala Lumpur',
     country: legalConfig.company.countryEn,
-    googleMapsUrl: null,
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=373+Jalan+Ampang+Batu+4+50450+Kuala+Lumpur+Malaysia',
     latitude: null,
     longitude: null,
     businessHoursEn: siteConfig.contact.businessHours.en.join('\n'),
@@ -126,7 +135,38 @@ export function getFallbackCompanySettings(): CompanySettingsData {
   };
 }
 
+const LEGACY_LOGO_URL_MAP: Record<string, string> = {
+  '/images/brand/al-rayees-logo-nav.webp': '/images/brand/al-rayees-sdn-logo-nav.webp',
+  '/images/brand/al-rayees-logo.webp': '/images/brand/al-rayees-sdn-logo.webp',
+  '/images/brand/al-rayees-logo-on-dark.webp': '/images/brand/al-rayees-sdn-logo-on-dark.webp',
+  '/images/brand/al-rayees-mark.webp': '/images/brand/al-rayees-sdn-mark.webp',
+};
+
+function upgradeLegacyLogoPath(val: string | null | undefined): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  return LEGACY_LOGO_URL_MAP[trimmed] ?? trimmed;
+}
+
+function upgradeLegacyPhone(val: string | null | undefined): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  if (trimmed === '+601169397149' || trimmed === '601169397149') {
+    return '+601168206810';
+  }
+  return trimmed;
+}
+
 function mapRowToSettings(row: CompanySettings): CompanySettingsData {
+  const whatsappNumber = upgradeLegacyPhone(row.whatsappNumber);
+  const phoneNumber = upgradeLegacyPhone(row.phoneNumber);
+  const rawWorkshop = upgradeLegacyPhone(row.workshopWhatsappNumber);
+  // Deduplicate separate workshop line when identical to main WhatsApp number
+  const workshopWhatsappNumber =
+    rawWorkshop && rawWorkshop === whatsappNumber ? null : rawWorkshop;
+
   return {
     brandNameEn: row.brandNameEn,
     brandNameAr: row.brandNameAr,
@@ -134,9 +174,9 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     ssmNumber: row.ssmNumber ?? null,
     shortDescriptionEn: row.shortDescriptionEn ?? null,
     shortDescriptionAr: row.shortDescriptionAr ?? null,
-    whatsappNumber: row.whatsappNumber ?? null,
-    workshopWhatsappNumber: row.workshopWhatsappNumber ?? null,
-    phoneNumber: row.phoneNumber ?? null,
+    whatsappNumber,
+    workshopWhatsappNumber,
+    phoneNumber,
     email: row.email ?? null,
     dpoEmail: row.dpoEmail ?? null,
     addressEn: row.addressEn ?? null,
@@ -154,8 +194,8 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     twitterUrl: row.twitterUrl ?? null,
     tiktokUrl: row.tiktokUrl ?? null,
     youtubeUrl: row.youtubeUrl ?? null,
-    logoUrl: row.logoUrl ?? null,
-    logoDarkUrl: row.logoDarkUrl ?? null,
+    logoUrl: upgradeLegacyLogoPath(row.logoUrl),
+    logoDarkUrl: upgradeLegacyLogoPath(row.logoDarkUrl),
     faviconUrl: row.faviconUrl ?? null,
     policyVersion: row.policyVersion?.trim() || POLICY_VERSION,
     updatedAt: row.updatedAt ? row.updatedAt.toISOString() : null,
@@ -190,6 +230,113 @@ export async function queryCompanySettingsDirect(
     });
 
     if (existing) {
+      // Auto-upgrade legacy untouched `system-seed` rows (e.g. old Al Rayees Motors / placeholder address)
+      if (existing.updatedBy === 'system-seed') {
+        const seed = getFallbackCompanySettings();
+        const patch: Record<string, unknown> = {};
+
+        if (existing.brandNameEn === 'Al Rayees Motors') {
+          patch.brandNameEn = seed.brandNameEn;
+        }
+        if (existing.brandNameAr === 'الريس موتورز') {
+          patch.brandNameAr = seed.brandNameAr;
+        }
+        if (!existing.legalName && seed.legalName) {
+          patch.legalName = seed.legalName;
+        }
+        if (!existing.ssmNumber && seed.ssmNumber) {
+          patch.ssmNumber = seed.ssmNumber;
+        }
+        if (existing.phoneNumber === '+601169397149' || !existing.phoneNumber) {
+          patch.phoneNumber = seed.phoneNumber;
+        }
+        if (existing.whatsappNumber === '+601169397149' || !existing.whatsappNumber) {
+          patch.whatsappNumber = seed.whatsappNumber;
+        }
+        if (existing.workshopWhatsappNumber === '+601168206810') {
+          patch.workshopWhatsappNumber = null;
+        }
+        if (existing.email === 'info@alrayeesmotors.com') {
+          patch.email = seed.email;
+        }
+        if (
+          !existing.addressEn ||
+          existing.addressEn ===
+            '123 Business Avenue, KLCC, 50450 Kuala Lumpur, Malaysia'
+        ) {
+          patch.addressEn = seed.addressEn;
+        }
+        if (
+          !existing.addressAr ||
+          existing.addressAr ===
+            '123 شارع الأعمال، KLCC، 50450 كوالالمبور، ماليزيا'
+        ) {
+          patch.addressAr = seed.addressAr;
+        }
+        if (!existing.state && seed.state) {
+          patch.state = seed.state;
+        }
+        if (!existing.googleMapsUrl && seed.googleMapsUrl) {
+          patch.googleMapsUrl = seed.googleMapsUrl;
+        }
+        if (existing.shortDescriptionEn?.includes('Al Rayees Motors')) {
+          patch.shortDescriptionEn = seed.shortDescriptionEn;
+        }
+        if (existing.shortDescriptionAr?.includes('الريس موتورز')) {
+          patch.shortDescriptionAr = seed.shortDescriptionAr;
+        }
+
+        if (existing.logoUrl && LEGACY_LOGO_URL_MAP[existing.logoUrl]) {
+          patch.logoUrl = LEGACY_LOGO_URL_MAP[existing.logoUrl];
+        }
+        if (existing.logoDarkUrl && LEGACY_LOGO_URL_MAP[existing.logoDarkUrl]) {
+          patch.logoDarkUrl = LEGACY_LOGO_URL_MAP[existing.logoDarkUrl];
+        }
+
+        if (Object.keys(patch).length > 0) {
+          patch.policyVersion = POLICY_VERSION;
+          const refreshed = await db.companySettings.upsert({
+            where: { id: COMPANY_SETTINGS_ROW_ID },
+            update: patch,
+            create: {
+              id: COMPANY_SETTINGS_ROW_ID,
+              brandNameEn: seed.brandNameEn,
+              brandNameAr: seed.brandNameAr,
+              legalName: seed.legalName,
+              ssmNumber: seed.ssmNumber,
+              shortDescriptionEn: seed.shortDescriptionEn,
+              shortDescriptionAr: seed.shortDescriptionAr,
+              whatsappNumber: seed.whatsappNumber,
+              workshopWhatsappNumber: seed.workshopWhatsappNumber,
+              phoneNumber: seed.phoneNumber,
+              email: seed.email,
+              dpoEmail: seed.dpoEmail,
+              addressEn: seed.addressEn,
+              addressAr: seed.addressAr,
+              city: seed.city,
+              state: seed.state,
+              country: seed.country,
+              googleMapsUrl: seed.googleMapsUrl,
+              latitude: seed.latitude,
+              longitude: seed.longitude,
+              businessHoursEn: seed.businessHoursEn,
+              businessHoursAr: seed.businessHoursAr,
+              facebookUrl: seed.facebookUrl,
+              instagramUrl: seed.instagramUrl,
+              twitterUrl: seed.twitterUrl,
+              tiktokUrl: seed.tiktokUrl,
+              youtubeUrl: seed.youtubeUrl,
+              logoUrl: seed.logoUrl,
+              logoDarkUrl: seed.logoDarkUrl,
+              faviconUrl: seed.faviconUrl,
+              policyVersion: seed.policyVersion,
+              updatedBy: 'system-seed',
+            },
+          });
+          return mapRowToSettings(refreshed);
+        }
+      }
+
       return mapRowToSettings(existing);
     }
 
@@ -248,7 +395,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings'],
+  ['public-company-settings-v3'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,

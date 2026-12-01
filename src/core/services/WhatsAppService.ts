@@ -2,7 +2,7 @@ import type { CarWithDetails, RentalPeriod } from '@/core/domain';
 
 class WhatsAppServiceImpl {
   private getWhatsAppNumber(): string {
-    return process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '';
+    return process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '601168206810';
   }
 
   generateBookingMessage(

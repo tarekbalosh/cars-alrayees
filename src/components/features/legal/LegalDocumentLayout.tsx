@@ -8,6 +8,7 @@ import {
   FileText,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   ShieldCheck,
   Wrench,
@@ -82,7 +83,11 @@ export function LegalDocumentLayout({
   const address =
     lang === 'ar' ? company.addressAr : company.addressEn;
   const emailHref = buildMailtoHref(company.email);
+  const whatsappHref = buildWhatsAppUrl(company.whatsappDisplay);
   const workshopHref = buildWhatsAppUrl(company.workshopWhatsappNumber);
+  const showSeparateWorkshop =
+    Boolean(workshopHref && company.workshopWhatsappDisplay) &&
+    company.workshopWhatsappDisplay !== company.whatsappDisplay;
 
   const policyLinks = [
     {
@@ -352,7 +357,27 @@ export function LegalDocumentLayout({
                       </div>
                     )}
 
-                    {workshopHref && company.workshopWhatsappDisplay && (
+                    {whatsappHref && company.whatsappDisplay && (
+                      <div className="space-y-1">
+                        <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                          <MessageCircle className="size-3.5 text-brand-accent" aria-hidden="true" />
+                          <span>{dict.cta.whatsapp}</span>
+                        </dt>
+                        <dd>
+                          <a
+                            href={whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            className="font-medium text-primary hover:text-brand-accent transition-colors"
+                          >
+                            {company.whatsappDisplay}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+
+                    {showSeparateWorkshop && workshopHref && company.workshopWhatsappDisplay && (
                       <div className="space-y-1 sm:col-span-2">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                           <Wrench className="size-3.5 text-brand-accent" aria-hidden="true" />

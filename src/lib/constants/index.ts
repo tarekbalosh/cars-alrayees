@@ -1,7 +1,11 @@
-export const SITE_NAME = 'Al Rayees Motors';
-export const SITE_NAME_AR = 'الريس موتورز';
+export const SITE_NAME = 'Al Rayees Autocare';
+export const SITE_NAME_AR = 'الريس أوتو كير';
 export const DEFAULT_CURRENCY = 'MYR';
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://alrayeesmotors.com';
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  'https://www.alrayeesautocare.com'
+).replace(/\/+$/, '');
 
 export const TRANSMISSION_LABELS = {
   ar: { AUTOMATIC: 'أوتوماتيك', MANUAL: 'يدوي' },

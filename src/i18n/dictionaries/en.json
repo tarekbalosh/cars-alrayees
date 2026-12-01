@@ -11,7 +11,7 @@
     "menuTitle": "Navigation"
   },
   "hero": {
-    "eyebrow": "Al Rayees Motors · Malaysia",
+    "eyebrow": "Al Rayees Autocare · Malaysia",
     "title": "Car Rental & Maintenance in One Place",
     "subtitle": "We rent cars to individuals and businesses on short- and long-term plans, and handle their servicing and repairs in our own workshop.",
     "cta": "Browse Cars",
@@ -100,7 +100,7 @@
   "services": {
     "eyebrow": "Full-Service Automotive Hub",
     "title": "Our Services",
-    "subtitle": "From flexible daily rentals and corporate leasing to certified mechanical, electrical, and preventive workshop care—Al Rayees Motors keeps you moving.",
+    "subtitle": "From flexible daily rentals and corporate leasing to certified mechanical, electrical, and preventive workshop care—Al Rayees Autocare keeps you moving.",
     "viewAll": "View All Services",
     "rentalCategoryBadge": "Car Rental & Leasing",
     "rentalCategoryTitle": "Car Rental & Leasing Services",
@@ -147,18 +147,18 @@
     "requestLease": "Inquire Leasing",
     "bookService": "Book Service",
     "inquireService": "Inquire Now",
-    "workshopWhatsappTemplate": "Hello Al Rayees Motors, I would like to book or inquire about: {service}. Please share available slots and details.",
+    "workshopWhatsappTemplate": "Hello Al Rayees Autocare, I would like to book or inquire about: {service}. Please share available slots and details.",
     "workshopBannerEyebrow": "Direct Workshop Desk",
     "workshopBannerTitle": "Need diagnostics, servicing, or an urgent repair?",
     "workshopBannerDesc": "Connect directly with our workshop team on WhatsApp for fast appointment booking and transparent service estimates.",
     "workshopBannerCta": "WhatsApp Workshop"
   },
   "about": {
-    "eyebrow": "About Al Rayees Motors",
+    "eyebrow": "About Al Rayees Autocare",
     "title": "About Us",
     "subtitle": "Your full-service automotive hub for car rental, leasing, and certified workshop care in Malaysia.",
     "storyTitle": "A Full-Service Automotive Hub Built Around Reliability",
-    "description": "Al Rayees Motors is a full-service automotive hub in Malaysia, combining reliable short-term and long-term car rental and corporate leasing with a certified motor vehicle repair, inspection, and maintenance workshop.",
+    "description": "Al Rayees Autocare is a full-service automotive hub in Malaysia, combining reliable short-term and long-term car rental and corporate leasing with a certified motor vehicle repair, inspection, and maintenance workshop.",
     "storyExtra": "Whether you need a well-maintained vehicle for a daily trip, a cost-effective monthly lease for your business, or expert mechanical, electrical, and periodic servicing for your own vehicle, our team delivers transparent pricing, certified workmanship, and dependable support under one roof.",
     "learnMore": "Learn More About Us",
     "highlights": [
@@ -176,7 +176,7 @@
     "missionDesc": "To deliver dependable car rental, flexible leasing, and certified repair and maintenance services that unite fair pricing, technical excellence, and responsive customer support across Malaysia.",
     "visionTitle": "Our Vision",
     "visionDesc": "To be Malaysia's most trusted full-service automotive hub—recognized for transparent online booking, a meticulously maintained fleet, and high-standard mechanical, electrical, and inspection workshop care.",
-    "whyUsEyebrow": "Why Choose Al Rayees Motors",
+    "whyUsEyebrow": "Why Choose Al Rayees Autocare",
     "whyUsSubtitle": "Built around practical standards that keep both our rental fleet and your personal vehicle dependable."
   },
   "whyUs": {
@@ -196,7 +196,7 @@
     "title": "Contact Us",
     "subtitle": "Have a question about car rentals, corporate leasing, or booking a workshop service? Our team is ready to help.",
     "infoTitle": "Contact Information",
-    "infoSubtitle": "Reach Al Rayees Motors directly through any of the channels below.",
+    "infoSubtitle": "Reach Al Rayees Autocare directly through any of the channels below.",
     "location": "Location",
     "businessHours": "Business Hours",
     "workshopWhatsapp": "Workshop Service WhatsApp",
@@ -268,13 +268,13 @@
   "cta": {
     "eyebrow": "Drive With Confidence",
     "title": "Rent a Vehicle or Book Certified Workshop Care",
-    "description": "Explore our available rental and leasing fleet online, or contact Al Rayees Motors for expert mechanical, electrical, inspection, and maintenance services.",
+    "description": "Explore our available rental and leasing fleet online, or contact Al Rayees Autocare for expert mechanical, electrical, inspection, and maintenance services.",
     "browseVehicles": "Browse Cars",
     "contactUs": "Contact Us",
     "whatsapp": "WhatsApp"
   },
   "footer": {
-    "description": "Al Rayees Motors is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.",
+    "description": "Al Rayees Autocare is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.",
     "quickLinks": "Quick Links",
     "servicesLinks": "Our Services",
     "contactInfo": "Contact Info",
@@ -298,7 +298,7 @@
     "colLicense": "License",
     "colSource": "Source",
     "emptyTitle": "No Third-Party Photographs Published Yet",
-    "emptyBody": "All vehicles currently displayed use internal studio illustrations or Al Rayees Motors own fleet photography. As approved Wikimedia Commons or official stock photographs are published, their full author credits and license links appear automatically on this page."
+    "emptyBody": "All vehicles currently displayed use internal studio illustrations or Al Rayees Autocare own fleet photography. As approved Wikimedia Commons or official stock photographs are published, their full author credits and license links appear automatically on this page."
   },
   "legal": {
     "eyebrow": "Legal & Compliance",
@@ -318,11 +318,11 @@
     "workshopLabel": "Workshop WhatsApp",
     "currencyLabel": "Transaction Currency",
     "refundTitle": "Refund & Return Policy",
-    "refundSubtitle": "Clear cancellation, refund, security deposit, and workshop service terms for Al Rayees Motors customers in Malaysia.",
+    "refundSubtitle": "Clear cancellation, refund, security deposit, and workshop service terms for Al Rayees Autocare customers in Malaysia.",
     "termsTitle": "Terms & Conditions",
     "termsSubtitle": "Terms governing car rental bookings, long-term leasing, workshop maintenance services, and online payments via Fiuu.",
     "privacyTitle": "Privacy Policy",
-    "privacySubtitle": "How Al Rayees Motors collects, uses, protects, and manages personal data in compliance with Malaysia's Personal Data Protection Act 2010 (PDPA)."
+    "privacySubtitle": "How Al Rayees Autocare collects, uses, protects, and manages personal data in compliance with Malaysia's Personal Data Protection Act 2010 (PDPA)."
   },
   "admin": {
     "panelTitle": "Admin Panel",
@@ -727,7 +727,7 @@
         "hints": {
           "whatsappCustomer": "Shown to visitors and used for wa.me chat buttons only. Does not change automated notification settings (OWNER_WHATSAPP_NUMBER).",
           "whatsappWorkshop": "Used for workshop service inquiries. Leave empty to hide the separate workshop line.",
-          "phoneFormat": "International E.164 format (e.g. +601169397149). Spaces and symbols are cleaned automatically.",
+          "phoneFormat": "International E.164 format (e.g. +601168206810). Spaces and symbols are cleaned automatically.",
           "assetStorage": "Choose an existing stored asset or enter a valid /images/... or Cloudinary HTTPS path.",
           "hoursMultiline": "Enter one line per day/range (e.g. Monday - Friday: 9:00 AM - 6:00 PM).",
           "coordinates": "Optional. If provided, both latitude and longitude are required to render a lightweight map embed and directions link.",
@@ -764,7 +764,7 @@
           "REQUIRED": "This field is required.",
           "TOO_LONG": "Exceeds the maximum allowed character length.",
           "HTML_NOT_ALLOWED": "HTML tags or scripts are not allowed — plain text only.",
-          "INVALID_PHONE": "Invalid international phone number. Use E.164 format (e.g. +601169397149).",
+          "INVALID_PHONE": "Invalid international phone number. Use E.164 format (e.g. +601168206810).",
           "INVALID_EMAIL": "Please enter a valid email address.",
           "INVALID_HTTPS_URL": "Must be a valid HTTPS URL (starting with https://).",
           "INVALID_PLATFORM_DOMAIN": "URL domain does not match the selected platform.",

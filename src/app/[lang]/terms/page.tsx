@@ -83,6 +83,19 @@ function getTermsSections(
         bullets: [
           `لا تقوم ${brand} بتخزين أرقام البطاقات البنكية أو رموز الأمان (CVV)، إذ تتم معالجة بيانات الدفع مباشرة عبر صفحة Fiuu المشفرة.`,
           'في حال فشل العملية أو انتهاء الجلسة دون تأكيد الدفع، لا يتم تأكيد الحجز ويمكنك إعادة المحاولة أو التواصل مع فريق الدعم.',
+          `تعمل Fiuu كمزود تقني لبوابة الدفع فقط؛ ولذلك يجب توجيه أي استفسارات أو شكاوى أو طلبات إلغاء أو منازعات متعلقة بالحجز أو الخدمة مباشرةً إلى فريق خدمة عملاء ${brand} أولاً.`,
+        ],
+      },
+      {
+        id: 'service-fulfillment',
+        heading: 'تنفيذ الخدمة وتسليم واستلام المركبة (سياسة التسليم)',
+        paragraphs: [
+          'نظراً لطبيعة خدماتنا المتمثلة في تأجير السيارات وخدمات صيانة المركبات (دون شحن بضائع بريدية)، يتم تنفيذ الطلب وتسليم الخدمة إلكترونياً وحضورياً وفق الجدول المؤكد:',
+        ],
+        bullets: [
+          'تأكيد الحجز الفوري: فور إتمام الدفع بنجاح عبر بوابة Fiuu، يصدر تأكيد الحجز الإلكتروني متضمناً الرقم المرجعي فوراً، ويتواصل معك فريقنا عبر البريد الإلكتروني أو واتساب لتأكيد ترتيبات التسليم.',
+          'تسليم واستلام المركبة: يتم تسليم المركبة في فرعنا في كوالالمبور في التاريخ والوقت المحددين بالحجز، أو توصيلها إلى الموقع المتفق عليه مسبقاً (داخل كوالالمبور وسيلانغور أو المطار) وفق التنسيق المسبق.',
+          'تنفيذ خدمات الورشة: تُنفّذ مواعيد الفحص والصيانة والإصلاح حضورياً في مقر الورشة خلال الموعد المجدول مع العميل.',
         ],
       },
       {
@@ -171,6 +184,19 @@ function getTermsSections(
       bullets: [
         `${brand} does not collect or store your payment card numbers, expiry dates, or CVV codes; payment credentials are entered directly on Fiuu’s encrypted checkout page.`,
         'Bookings remain pending until payment confirmation is received. Unpaid or failed payment sessions do not reserve a vehicle.',
+        `Fiuu acts strictly as the payment gateway operator; any booking inquiries, service complaints, cancellation requests, or billing disputes must be raised directly with ${brand} customer support in the first instance.`,
+      ],
+    },
+    {
+      id: 'service-fulfillment',
+      heading: 'Service Fulfillment, Delivery & Vehicle Handover',
+      paragraphs: [
+        'Because our online transactions cover vehicle hire, leasing, and automotive workshop services rather than physical postal shipping, fulfillment is completed digitally and in person according to your confirmed schedule:',
+      ],
+      bullets: [
+        'Instant Booking Confirmation: Immediately upon successful payment confirmation via Fiuu, an online booking confirmation and unique booking reference number are issued, followed by team coordination via email or WhatsApp.',
+        'Vehicle Pickup & Delivery: Vehicles are handed over at our Kuala Lumpur branch on the confirmed pickup date and time, or delivered to an agreed location (such as Klang Valley locations or KLIA) where arranged in advance.',
+        'Workshop Service Fulfillment: Diagnostic, periodic servicing, and repair appointments are fulfilled in person at our workshop facility at the scheduled appointment time.',
       ],
     },
     {

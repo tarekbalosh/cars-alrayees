@@ -73,6 +73,9 @@ export default async function ContactPage({
   const emailHref = buildMailtoHref(company.email);
   const customerWaHref = buildWhatsAppUrl(company.whatsappNumber);
   const workshopWaHref = buildWhatsAppUrl(company.workshopWhatsappNumber);
+  const showSeparateWorkshopWa =
+    Boolean(workshopWaHref && company.workshopWhatsappNumber) &&
+    company.workshopWhatsappNumber !== company.whatsappNumber;
   const mapsHref = buildGoogleMapsHref(company);
   const mapsEmbedUrl = buildGoogleMapsEmbedUrl(company);
 
@@ -177,7 +180,7 @@ export default async function ContactPage({
                     </div>
                   )}
 
-                  {workshopWaHref && company.workshopWhatsappNumber && (
+                  {showSeparateWorkshopWa && workshopWaHref && company.workshopWhatsappNumber && (
                     <div className="flex items-start gap-4">
                       <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-accent-soft-foreground">
                         <Wrench className="size-5" aria-hidden="true" />

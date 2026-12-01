@@ -1,6 +1,6 @@
 # Al Rayees Autocare Brand Identity & Design System (`docs/brand.md`)
 
-هذا المستند هو المرجع الموحّد للهوية البصرية وأصول الشعار ومتغيرات التصميم لمشروع **Al Rayees Autocare**، والمشتق مباشرةً من الشعار الرسمي [alrayeesautocare.jpeg](file:///Users/mmohammed/Desktop/my-folder/alrayees/alrayees-cars/public/images/brand/alrayeesautocare.jpeg).
+هذا المستند هو المرجع الموحّد للهوية البصرية وأصول الشعار ومتغيرات التصميم لمشروع **Al Rayees Autocare (AL RAYEES SDN. BHD.)**، والمشتق مباشرةً من الشعار الرسمي [Al Rayees logo SDN .jpeg](file:///Users/mmohammed/Desktop/my-folder/alrayees/alrayees-cars/public/images/brand/Al%20Rayees%20logo%20SDN%20.jpeg).
 
 ---
 
@@ -93,10 +93,10 @@
 
 | الملف | الأبعاد | الصيغة والحجم | الاستخدام |
 |---|---|---|---|
-| `public/images/brand/al-rayees-logo.webp` | `900×425` | WebP (`50.6 KB`) | الـ Lockup الكامل (`ALRAYEESAUTOCARE` — المستندات القانونية، الطباعة، البطاقات الفاتحة) |
-| `public/images/brand/al-rayees-logo-nav.webp` | `360×96` | WebP (`16.5 KB`) | الـ Navbar والشريط العلوي للأدمن (الدرع + `ALRAYEES / AUTOCARE` مدمج بلا عبارة سفلية) |
-| `public/images/brand/al-rayees-logo-on-dark.webp` | `560×292` | WebP (`15.6 KB`) | الـ Footer وشاشة دخول الأدمن (بطاقة بيضاء ناعمة للخلفيات الداكنة) |
-| `public/images/brand/al-rayees-mark.webp` | `256×256` | WebP (`20.6 KB`) | رمز الدرع فقط للأفاتار والأحجام المتوسطة (`>= 48px`) |
+| `public/images/brand/al-rayees-sdn-logo.webp` | `900×425` | WebP | الـ Lockup الكامل (`AL RAYEES SDN BHD` — المستندات القانونية، الطباعة، البطاقات الفاتحة) |
+| `public/images/brand/al-rayees-sdn-logo-nav.webp` | `360×96` | WebP | الـ Navbar والشريط العلوي للأدمن (الدرع + `AL RAYEES / SDN BHD` مدمج بلا عبارة سفلية) |
+| `public/images/brand/al-rayees-sdn-logo-on-dark.webp` | `560×292` | WebP (`15.6 KB`) | الـ Footer وشاشة دخول الأدمن (بطاقة بيضاء ناعمة للخلفيات الداكنة) |
+| `public/images/brand/al-rayees-sdn-mark.webp` | `256×256` | WebP (`20.6 KB`) | رمز الدرع فقط للأفاتار والأحجام المتوسطة (`>= 48px`) |
 | `public/images/brand/icon-192.png` | `192×192` | PNG (`24.6 KB`) | أيقونة PWA (`manifest.ts`) |
 | `public/images/brand/icon-512.png` | `512×512` | PNG (`132.4 KB`) | أيقونة PWA عالية الدقة (`manifest.ts`) |
 | `public/images/brand/icon-maskable-512.png` | `512×512` | PNG (`92.2 KB`) | أيقونة PWA قابلة للقناع (`purpose: 'maskable'`) بهامش أمان 20% |

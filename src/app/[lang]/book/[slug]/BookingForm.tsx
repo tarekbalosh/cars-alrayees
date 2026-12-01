@@ -145,10 +145,14 @@ export function BookingForm({
     liveDays < RENTAL_PRICING_CONFIG.minDays ||
     liveDays > RENTAL_PRICING_CONFIG.maxDays;
 
+  const depositAmount = Math.max(0, Number(pricing.securityDeposit) || 0);
   const liveEstimate =
     !durationOutOfRange && liveDays !== null
       ? calculateRentalPrice(pricing, liveDays)
       : null;
+  const liveTotalPayable = liveEstimate
+    ? Math.round((liveEstimate.rentalAmount + depositAmount) * 100) / 100
+    : null;
   const liveBreakdown =
     liveEstimate && liveEstimate.showBreakdown
       ? formatRentalBreakdown(liveEstimate, lang)
@@ -293,22 +297,39 @@ export function BookingForm({
           </div>
         </div>
         <div className="rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-sm">
-          {liveEstimate ? (
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="space-y-0.5">
-                <span className="font-semibold text-primary block">
-                  {dict.booking.expectedTotal} ({liveEstimate.requestedDays}{' '}
-                  {lang === 'ar' ? 'يوم' : liveEstimate.requestedDays === 1 ? 'day' : 'days'})
+          {liveEstimate && liveTotalPayable !== null ? (
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  {lang === 'ar'
+                    ? `الإيجار (${liveEstimate.requestedDays} يوم)`
+                    : `Rental (${liveEstimate.requestedDays} ${liveEstimate.requestedDays === 1 ? 'day' : 'days'})`}
                 </span>
-                {liveBreakdown && (
-                  <span className="text-xs text-muted-foreground block">
-                    {liveBreakdown}
-                  </span>
-                )}
+                <span className="font-medium text-foreground tabular-nums">
+                  {liveEstimate.rentalAmount.toLocaleString()} {dict.common.currency}
+                </span>
               </div>
-              <span className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                {liveEstimate.rentalAmount.toLocaleString()} {dict.common.currency}
-              </span>
+              <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>{dict.booking.securityDeposit}</span>
+                <span className="font-medium text-foreground tabular-nums">
+                  {depositAmount.toLocaleString()} {dict.common.currency}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-primary/15 pt-2">
+                <div className="space-y-0.5">
+                  <span className="font-semibold text-primary block">
+                    {dict.booking.expectedTotal}
+                  </span>
+                  {liveBreakdown && (
+                    <span className="text-xs text-muted-foreground block">
+                      {liveBreakdown}
+                    </span>
+                  )}
+                </div>
+                <span className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                  {liveTotalPayable.toLocaleString()} {dict.common.currency}
+                </span>
+              </div>
             </div>
           ) : (
             <p className="text-xs font-medium text-destructive">

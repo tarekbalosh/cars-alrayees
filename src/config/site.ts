@@ -8,17 +8,17 @@ import type { Locale } from '@/i18n/config';
  */
 export const siteConfig = {
   brand: {
-    nameEn: 'Al Rayees Motors',
-    nameAr: 'الريس موتورز',
+    nameEn: 'Al Rayees Autocare',
+    nameAr: 'الريس أوتو كير',
     shortEn: 'AR',
     shortAr: 'ر',
     logo: {
-      src: '/images/brand/al-rayees-logo.webp',
-      navSrc: '/images/brand/al-rayees-logo-nav.webp',
-      onDarkSrc: '/images/brand/al-rayees-logo-on-dark.webp',
-      markSrc: '/images/brand/al-rayees-mark.webp',
-      ogImage: '/images/brand/og-image.png',
-      alt: 'Al Rayees Autocare',
+      src: '/images/brand/al-rayees-sdn-logo.webp',
+      navSrc: '/images/brand/al-rayees-sdn-logo-nav.webp',
+      onDarkSrc: '/images/brand/al-rayees-sdn-logo-on-dark.webp',
+      markSrc: '/images/brand/al-rayees-sdn-mark.webp',
+      ogImage: '/images/brand/og-sdn-image.png',
+      alt: 'Al Rayees Sdn. Bhd.',
       width: 900,
       height: 425,
       navWidth: 360,
@@ -33,18 +33,18 @@ export const siteConfig = {
    * TODO: Replace placeholder contact details with official company info before publishing.
    */
   contact: {
-    phoneDisplay: '+601169397149', // TODO: Confirm official phone number
-    phoneHref: 'tel:+601169397149',
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '601169397149', // TODO: Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env
-    workshopWhatsappDisplay: '+601168206810',
-    workshopWhatsappNumber: '601168206810',
-    email: 'info@alrayeesmotors.com', // TODO: Confirm official company email
-    emailHref: 'mailto:info@alrayeesmotors.com',
+    phoneDisplay: '+601168206810',
+    phoneHref: 'tel:+601168206810',
+    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '601168206810',
+    workshopWhatsappDisplay: '',
+    workshopWhatsappNumber: '',
+    email: 'info@alrayeesautocare.com',
+    emailHref: 'mailto:info@alrayeesautocare.com',
     address: {
-      shortEn: 'Kuala Lumpur, Malaysia', // TODO: Confirm office city/address
-      shortAr: 'كوالالمبور، ماليزيا',
-      fullEn: '123 Business Avenue, KLCC, 50450 Kuala Lumpur, Malaysia', // TODO: Replace with actual street address
-      fullAr: '123 شارع الأعمال، KLCC، 50450 كوالالمبور، ماليزيا',
+      shortEn: 'Jalan Ampang, Kuala Lumpur, Malaysia',
+      shortAr: 'جالان أمبانغ، كوالالمبور، ماليزيا',
+      fullEn: '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia',
+      fullAr: '373، جالان أمبانغ، باتو 4، 50450 كوالالمبور، ماليزيا',
     },
     businessHours: {
       en: [
@@ -150,7 +150,9 @@ export function getWhatsAppHref(message?: string): string {
 }
 
 export function getWorkshopWhatsAppHref(message?: string): string {
-  const digits = siteConfig.contact.workshopWhatsappNumber.replace(/[^\d]/g, '');
+  const source =
+    siteConfig.contact.workshopWhatsappNumber || siteConfig.contact.whatsappNumber;
+  const digits = source.replace(/[^\d]/g, '');
   if (!message) {
     return `https://wa.me/${digits}`;
   }

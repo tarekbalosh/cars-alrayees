@@ -46,9 +46,9 @@ function createMockCompanyDb(initialRow?: Partial<CompanySettings> | null) {
         ssmNumber: null,
         shortDescriptionEn: 'Car rental hub',
         shortDescriptionAr: 'مركز سيارات',
-        whatsappNumber: '+601169397149',
+        whatsappNumber: '+601168206810',
         workshopWhatsappNumber: '+601168206810',
-        phoneNumber: '+601169397149',
+        phoneNumber: '+601168206810',
         email: 'info@alrayeesmotors.com',
         dpoEmail: null,
         addressEn: '123 Business Avenue, KLCC, 50450 Kuala Lumpur, Malaysia',
@@ -207,12 +207,12 @@ function createMockCompanyDb(initialRow?: Partial<CompanySettings> | null) {
 
 describe('Company Settings — Phone, URL, Coordinate & XSS validation', () => {
   it('cleans and normalizes E.164 phone/WhatsApp numbers and rejects invalid ones', () => {
-    assert.equal(normalizePhoneToE164(' +60 11-6939 (7149) '), '+601169397149');
-    assert.equal(normalizePhoneToE164('0060 11 6939 7149'), '+601169397149');
-    assert.equal(normalizePhoneToE164('011-6939 7149', '+60'), '+601169397149');
-    assert.equal(isValidE164Phone('+601169397149'), true);
+    assert.equal(normalizePhoneToE164(' +60 11-6820 (6810) '), '+601168206810');
+    assert.equal(normalizePhoneToE164('0060 11 6820 6810'), '+601168206810');
+    assert.equal(normalizePhoneToE164('011-6820 6810', '+60'), '+601168206810');
+    assert.equal(isValidE164Phone('+601168206810'), true);
     assert.equal(isValidE164Phone('+6012'), false);
-    assert.equal(isValidE164Phone('601169397149'), false);
+    assert.equal(isValidE164Phone('601168206810'), false);
 
     const invalid = validateCompanySettingsInput({
       brandNameEn: 'Al Rayees Motors',
@@ -307,7 +307,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
         brandNameEn: 'Al Rayees Motors',
         brandNameAr: 'الريس موتورز',
         whatsappNumber: '+60 12-345 6789',
-        phoneNumber: '+601169397149',
+        phoneNumber: '+601168206810',
         email: 'support@alrayeesmotors.com',
         legalName: 'Al Rayees Motors Sdn. Bhd.',
         ssmNumber: '202401012345 (1551234-A)',
@@ -340,7 +340,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
       const legalLogs = result.auditLogs.filter((l) => l.isLegalChange);
       assert.ok(legalLogs.length >= 2);
       const waLog = result.auditLogs.find((l) => l.field === 'whatsappNumber');
-      assert.equal(waLog?.oldValue, '+601169397149');
+      assert.equal(waLog?.oldValue, '+601168206810');
       assert.equal(waLog?.newValue, '+60123456789');
       assert.equal(waLog?.changedBy, 'admin');
     }
@@ -349,13 +349,29 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
   it('seeds from static defaults when table is empty and falls back gracefully on DB failure', async () => {
     const emptyDb = createMockCompanyDb(null);
     const seeded = await queryCompanySettingsDirect(emptyDb);
-    assert.equal(seeded.brandNameEn, 'Al Rayees Motors');
-    assert.equal(seeded.brandNameAr, 'الريس موتورز');
+    assert.equal(seeded.brandNameEn, 'Al Rayees Autocare');
+    assert.equal(seeded.brandNameAr, 'الريس أوتو كير');
+    assert.equal(seeded.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(seeded.ssmNumber, '202401023963 (1569812-A)');
+    assert.equal(seeded.email, 'info@alrayeesautocare.com');
     // Placeholder '#' social links are NEVER seeded as fake values
     assert.equal(seeded.facebookUrl, null);
     assert.equal(seeded.instagramUrl, null);
     assert.equal(seeded.twitterUrl, null);
     assert.ok(emptyDb.getRow() !== null);
+
+    // Legacy untouched `system-seed` row upgrades automatically to Al Rayees Autocare + SSM
+    const legacySeedDb = createMockCompanyDb({});
+    const upgraded = await queryCompanySettingsDirect(legacySeedDb);
+    assert.equal(upgraded.brandNameEn, 'Al Rayees Autocare');
+    assert.equal(upgraded.brandNameAr, 'الريس أوتو كير');
+    assert.equal(upgraded.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(upgraded.ssmNumber, '202401023963 (1569812-A)');
+    assert.equal(upgraded.email, 'info@alrayeesautocare.com');
+    assert.equal(
+      upgraded.addressEn,
+      '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia'
+    );
 
     // Simulate DB connection outage
     const brokenDb = {
@@ -376,22 +392,31 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
 
   it('reads DB legal settings in getUnresolvedLegalTodos and STRICT_LEGAL_CONFIG', () => {
     const fallback = getFallbackCompanySettings();
-    // legalName and ssmNumber are null in fallback -> still flagged as unresolved TODOs
+    // All mandatory legal fields (legalName, ssmNumber, addressEn, addressAr) are populated from verified company records
     const todosBefore = getUnresolvedLegalTodos(fallback);
-    assert.ok(todosBefore.some((t) => t.field === 'company.legalName'));
-    assert.ok(todosBefore.some((t) => t.field === 'company.ssmNumber'));
+    assert.equal(todosBefore.length, 0);
 
-    const completed = {
+    assert.equal(validateCompanySettingsInput(fallback).valid, true);
+
+    const missingFields = getUnresolvedLegalTodos({
       ...fallback,
-      legalName: 'Al Rayees Motors Sdn. Bhd.',
-      ssmNumber: '202401012345',
-      addressEn: '88 Jalan Ampang, Kuala Lumpur, Malaysia',
-      addressAr: '88 جالان أمبانغ، كوالالمبور، ماليزيا',
-    };
-    assert.equal(getUnresolvedLegalTodos(completed).length, 0);
+      legalName: '[TODO: Missing]',
+      ssmNumber: '[TODO: Missing]',
+      addressEn: '[TODO: Missing]',
+      addressAr: '[TODO: Missing]',
+    });
+    assert.equal(missingFields.length, 4);
+    assert.ok(missingFields.some((t) => t.field === 'company.legalName'));
+    assert.ok(missingFields.some((t) => t.field === 'company.ssmNumber'));
+    assert.ok(missingFields.some((t) => t.field === 'company.addressEn'));
+    assert.ok(missingFields.some((t) => t.field === 'company.addressAr'));
 
-    const legalView = resolveLegalCompanyFromSettings(completed);
-    assert.equal(legalView.legalName, 'Al Rayees Motors Sdn. Bhd.');
+    const legalView = resolveLegalCompanyFromSettings(fallback);
+    assert.equal(legalView.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(
+      legalView.addressEn,
+      '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia'
+    );
     assert.equal(assertOrWarnLegalConfig(legalView).length, 0);
   });
 });
@@ -421,9 +446,9 @@ describe('Company Settings — Empty field hiding & API security (401 / CSRF)', 
     assert.equal(socials[0]?.platform, 'instagram');
 
     assert.equal(buildWhatsAppUrl(null), null);
-    assert.equal(buildWhatsAppUrl('+601169397149'), 'https://wa.me/601169397149');
+    assert.equal(buildWhatsAppUrl('+601168206810'), 'https://wa.me/601168206810');
     assert.equal(buildTelHref(''), null);
-    assert.equal(buildTelHref('+601169397149'), 'tel:+601169397149');
+    assert.equal(buildTelHref('+601168206810'), 'tel:+601168206810');
     assert.equal(buildMailtoHref(null), null);
     assert.equal(buildMailtoHref('info@alrayeesmotors.com'), 'mailto:info@alrayeesmotors.com');
     assert.equal(buildGoogleMapsHref(emptySettings), null);

@@ -240,7 +240,7 @@ function PhoneE164Input({
           onChange={(e) => handleRawChange(e.target.value)}
           onBlur={handleBlur}
           disabled={disabled}
-          placeholder={`${dialCode}1169397149`}
+          placeholder={`${dialCode}1168206810`}
           aria-invalid={Boolean(error || looksInvalid)}
           className="h-10 flex-1 min-w-[160px] font-mono text-sm"
         />
@@ -282,8 +282,8 @@ function PhoneE164Input({
       ) : looksInvalid ? (
         <p role="status" className="text-xs font-medium text-amber-700 dark:text-amber-400">
           {lang === 'ar'
-            ? 'تحذير: يبدو الرقم غير صالح بصيغة E.164 (مثال: +601169397149).'
-            : 'Warning: Number does not look like a valid E.164 phone number (e.g. +601169397149).'}
+            ? 'تحذير: يبدو الرقم غير صالح بصيغة E.164 (مثال: +601168206810).'
+            : 'Warning: Number does not look like a valid E.164 phone number (e.g. +601168206810).'}
         </p>
       ) : null}
 
@@ -725,7 +725,7 @@ export function CompanySettingsClient({
                   value={form.logoUrl}
                   onChange={(e) => setField('logoUrl', e.target.value)}
                   disabled={isSaving}
-                  placeholder="/images/brand/al-rayees-logo-nav.webp"
+                  placeholder="/images/brand/al-rayees-sdn-logo-nav.webp"
                   className="font-mono text-xs"
                 />
                 <div className="flex flex-wrap gap-1.5">
@@ -774,7 +774,7 @@ export function CompanySettingsClient({
                   value={form.logoDarkUrl}
                   onChange={(e) => setField('logoDarkUrl', e.target.value)}
                   disabled={isSaving}
-                  placeholder="/images/brand/al-rayees-logo-on-dark.webp"
+                  placeholder="/images/brand/al-rayees-sdn-logo-on-dark.webp"
                   className="font-mono text-xs"
                 />
                 <div className="flex flex-wrap gap-1.5">
@@ -935,7 +935,7 @@ export function CompanySettingsClient({
                     value={form.email}
                     onChange={(e) => setField('email', e.target.value)}
                     disabled={isSaving}
-                    placeholder="info@alrayeesmotors.com"
+                    placeholder="info@alrayeesautocare.com"
                     aria-invalid={Boolean(fieldErrors.email)}
                     className="h-10"
                   />
@@ -957,7 +957,7 @@ export function CompanySettingsClient({
                     value={form.dpoEmail}
                     onChange={(e) => setField('dpoEmail', e.target.value)}
                     disabled={isSaving}
-                    placeholder="privacy@alrayeesmotors.com"
+                    placeholder="privacy@alrayeesautocare.com"
                     aria-invalid={Boolean(fieldErrors.dpoEmail)}
                     className="h-10"
                   />
@@ -1200,11 +1200,11 @@ export function CompanySettingsClient({
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {(
                 [
-                  ['facebookUrl', 'https://facebook.com/alrayeesmotors'],
-                  ['instagramUrl', 'https://instagram.com/alrayeesmotors'],
-                  ['twitterUrl', 'https://x.com/alrayeesmotors'],
-                  ['tiktokUrl', 'https://tiktok.com/@alrayeesmotors'],
-                  ['youtubeUrl', 'https://youtube.com/@alrayeesmotors'],
+                  ['facebookUrl', 'https://facebook.com/alrayeesautocare'],
+                  ['instagramUrl', 'https://instagram.com/alrayeesautocare'],
+                  ['twitterUrl', 'https://x.com/alrayeesautocare'],
+                  ['tiktokUrl', 'https://tiktok.com/@alrayeesautocare'],
+                  ['youtubeUrl', 'https://youtube.com/@alrayeesautocare'],
                 ] as const
               ).map(([key, placeholder]) => (
                 <div key={key} className="space-y-2">
@@ -1301,7 +1301,7 @@ export function CompanySettingsClient({
                   value={form.legalName}
                   onChange={(e) => setField('legalName', e.target.value)}
                   disabled={isSaving}
-                  placeholder="Al Rayees Motors Sdn. Bhd."
+                  placeholder="AL RAYEES SDN. BHD."
                   aria-invalid={Boolean(fieldErrors.legalName)}
                 />
                 {fieldErrors.legalName && (
