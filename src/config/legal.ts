@@ -9,13 +9,13 @@ import type { Locale } from '@/i18n/config';
  * Bump POLICY_VERSION whenever any legal policy text changes meaningfully so
  * new bookings record the exact version accepted by the customer.
  */
-export const POLICY_VERSION = '2026-12-01-v2';
+export const POLICY_VERSION = '2026-12-02-v4';
 
 export const legalConfig = {
   version: POLICY_VERSION,
   lastUpdated: {
-    en: 'December 1, 2026',
-    ar: '1 ديسمبر 2026',
+    en: 'December 2, 2026',
+    ar: '2 ديسمبر 2026',
   },
 
   /**
@@ -78,8 +78,18 @@ export const legalConfig = {
     refundProcessingBusinessDays: '7–14',
     /** [REVIEW] Business days to release security deposit after clean vehicle return */
     depositReleaseBusinessDays: '7–14',
-    /** [REVIEW] Years to retain booking, payment, and tax records under Malaysian law */
+    /** Years to retain booking, vehicle sales, invoice, payment, and tax records under Malaysian Income Tax Act 1967 & Companies Act 2016 */
     dataRetentionYears: 7,
+    /** Minimum years to retain internal personal data breach & security incident registers under JPDP guidelines */
+    breachLogRetentionYears: 2,
+    /** Maximum months to retain general non-transactional inquiries and unconfirmed quotes under PDPA Retention Principle */
+    inquiryRetentionMonths: 12,
+    /** Statutory calendar days to respond to verified PDPA data subject requests */
+    pdpaResponseDays: 21,
+    /** Maximum hours from becoming aware of a notifiable breach to notify the JPDP Commissioner (PDPA s.12B) */
+    breachCommissionerHours: 72,
+    /** Maximum days after Commissioner notification to notify affected individuals where significant harm is likely */
+    breachSubjectDays: 7,
   },
 } as const;
 

@@ -8,17 +8,17 @@ import type { Locale } from '@/i18n/config';
  */
 export const siteConfig = {
   brand: {
-    nameEn: 'Al Rayees Autocare',
-    nameAr: 'الريس أوتو كير',
+    nameEn: 'AL RAYEES SDN. BHD.',
+    nameAr: 'AL RAYEES SDN. BHD.',
     shortEn: 'AR',
-    shortAr: 'ر',
+    shortAr: 'AR',
     logo: {
       src: '/images/brand/al-rayees-sdn-logo.webp',
       navSrc: '/images/brand/al-rayees-sdn-logo-nav.webp',
       onDarkSrc: '/images/brand/al-rayees-sdn-logo-on-dark.webp',
       markSrc: '/images/brand/al-rayees-sdn-mark.webp',
       ogImage: '/images/brand/og-sdn-image.png',
-      alt: 'Al Rayees Sdn. Bhd.',
+      alt: 'AL RAYEES SDN. BHD.',
       width: 900,
       height: 425,
       navWidth: 360,

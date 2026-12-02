@@ -39,6 +39,14 @@ function getTermsSections(
 ): LegalSectionItem[] {
   const { terms } = legalConfig;
   const brand = locale === 'ar' ? company.brandNameAr : company.brandNameEn;
+  const isSameEntity =
+    brand.trim().toLowerCase() === company.legalName.trim().toLowerCase();
+  const entityWithRegAr = isSameEntity
+    ? `${company.legalName} (رقم التسجيل: ${company.ssmNumber})`
+    : `${brand} (${company.legalName}، رقم التسجيل: ${company.ssmNumber})`;
+  const entityWithRegEn = isSameEntity
+    ? `${company.legalName} (Registration No.: ${company.ssmNumber})`
+    : `${brand} (${company.legalName}, Registration No.: ${company.ssmNumber})`;
 
   if (locale === 'ar') {
     return [
@@ -46,7 +54,7 @@ function getTermsSections(
         id: 'introduction',
         heading: 'مقدمة وتعريف مقدم الخدمة',
         paragraphs: [
-          `تحكم هذه الشروط والأحكام استخدامك للموقع الإلكتروني ${company.websiteUrl} وجميع خدمات تأجير السيارات قصير وطويل الأجل وخدمات ورشة إصلاح وصيانة المركبات المقدمة من ${brand} (${company.legalName}، رقم التسجيل: ${company.ssmNumber}) في ${company.countryAr}.`,
+          `تحكم هذه الشروط والأحكام استخدامك للموقع الإلكتروني ${company.websiteUrl} وجميع خدمات تأجير السيارات قصير وطويل الأجل وخدمات ورشة إصلاح وصيانة المركبات المقدمة من ${entityWithRegAr} في ${company.countryAr}.`,
           'بإتمامك أي حجز إلكتروني أو تأكيد الموافقة في صفحة الدفع، فإنك تقر بقراءتك وفهمك وموافقتك الكاملة على هذه الشروط والأحكام، وعلى سياسة الإلغاء والاسترداد وسياسة الخصوصية.',
         ],
       },
@@ -147,7 +155,7 @@ function getTermsSections(
       id: 'introduction',
       heading: 'Introduction & Company Identity',
       paragraphs: [
-        `These Terms & Conditions govern your access to ${company.websiteUrl} and your use of all short-term vehicle hire, long-term vehicle leasing, and motor vehicle repair and maintenance workshop services provided by ${brand} (${company.legalName}, Registration No.: ${company.ssmNumber}) in ${company.countryEn}.`,
+        `These Terms & Conditions govern your access to ${company.websiteUrl} and your use of all short-term vehicle hire, long-term vehicle leasing, and motor vehicle repair and maintenance workshop services provided by ${entityWithRegEn} in ${company.countryEn}.`,
         'By placing a booking online or ticking the consent checkbox at checkout, you confirm that you have read, understood, and agreed to be bound by these Terms & Conditions, our Refund & Return Policy, and our Privacy Policy.',
       ],
     },

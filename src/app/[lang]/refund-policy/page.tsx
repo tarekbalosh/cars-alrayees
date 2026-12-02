@@ -39,6 +39,14 @@ function getRefundSections(
 ): LegalSectionItem[] {
   const { terms } = legalConfig;
   const brand = locale === 'ar' ? company.brandNameAr : company.brandNameEn;
+  const isSameEntity =
+    brand.trim().toLowerCase() === company.legalName.trim().toLowerCase();
+  const entityWithRegAr = isSameEntity
+    ? `${company.legalName} (رقم التسجيل: ${company.ssmNumber})`
+    : `${brand} (${company.legalName}، رقم التسجيل: ${company.ssmNumber})`;
+  const entityWithRegEn = isSameEntity
+    ? `${company.legalName} (Registration No.: ${company.ssmNumber})`
+    : `${brand} (${company.legalName}, Registration No.: ${company.ssmNumber})`;
   const supportChannelsAr = [
     company.email ? `البريد الإلكتروني (${company.email})` : null,
     company.phoneDisplay ? `الهاتف (${company.phoneDisplay})` : null,
@@ -58,7 +66,7 @@ function getRefundSections(
         id: 'scope',
         heading: 'نطاق السياسة',
         paragraphs: [
-          `توضح هذه السياسة شروط الإلغاء، واسترداد المبالغ، وإعادة مبلغ التأمين لدى ${brand} (${company.legalName}، رقم التسجيل: ${company.ssmNumber}) لجميع حجوزات تأجير السيارات عبر الإنترنت، وعقود التأجير طويل الأجل، وخدمات ورشة إصلاح وصيانة المركبات داخل ${company.countryAr}.`,
+          `توضح هذه السياسة شروط الإلغاء، واسترداد المبالغ، وإعادة مبلغ التأمين لدى ${entityWithRegAr} لجميع حجوزات تأجير السيارات عبر الإنترنت، وعقود التأجير طويل الأجل، وخدمات ورشة إصلاح وصيانة المركبات داخل ${company.countryAr}.`,
           `تُحتسب جميع المدفوعات والاستردادات عبر الموقع بعملة ${company.currency}.`,
         ],
       },
@@ -140,7 +148,7 @@ function getRefundSections(
       id: 'scope',
       heading: 'Scope of Policy',
       paragraphs: [
-        `This Refund & Return Policy sets out the cancellation, refund, security deposit release, and workshop service terms for ${brand} (${company.legalName}, Registration No.: ${company.ssmNumber}) covering online car rental bookings, long-term vehicle leasing, and motor vehicle repair and maintenance workshop services in ${company.countryEn}.`,
+        `This Refund & Return Policy sets out the cancellation, refund, security deposit release, and workshop service terms for ${entityWithRegEn} covering online car rental bookings, long-term vehicle leasing, and motor vehicle repair and maintenance workshop services in ${company.countryEn}.`,
         `All online payments and refunds processed through our website are denominated in ${company.currency}.`,
       ],
     },

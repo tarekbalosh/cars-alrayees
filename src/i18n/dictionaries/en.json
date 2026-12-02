@@ -11,7 +11,7 @@
     "menuTitle": "Navigation"
   },
   "hero": {
-    "eyebrow": "Al Rayees Autocare · Malaysia",
+    "eyebrow": "AL RAYEES SDN. BHD. · Malaysia",
     "title": "Car Rental & Maintenance in One Place",
     "subtitle": "We rent cars to individuals and businesses on short- and long-term plans, and handle their servicing and repairs in our own workshop.",
     "cta": "Browse Cars",
@@ -100,7 +100,7 @@
   "services": {
     "eyebrow": "Full-Service Automotive Hub",
     "title": "Our Services",
-    "subtitle": "From flexible daily rentals and corporate leasing to certified mechanical, electrical, and preventive workshop care—Al Rayees Autocare keeps you moving.",
+    "subtitle": "From flexible daily rentals and corporate leasing to certified mechanical, electrical, and preventive workshop care—AL RAYEES SDN. BHD. keeps you moving.",
     "viewAll": "View All Services",
     "rentalCategoryBadge": "Car Rental & Leasing",
     "rentalCategoryTitle": "Car Rental & Leasing Services",
@@ -149,18 +149,18 @@
     "bookService": "Book Service",
     "inquireService": "Inquire Now",
     "learnMore": "Learn More",
-    "workshopWhatsappTemplate": "Hello Al Rayees Autocare, I would like to book or inquire about: {service}. Please share available slots and details.",
+    "workshopWhatsappTemplate": "Hello AL RAYEES SDN. BHD., I would like to book or inquire about: {service}. Please share available slots and details.",
     "workshopBannerEyebrow": "Direct Workshop Desk",
     "workshopBannerTitle": "Need diagnostics, servicing, or an urgent repair?",
     "workshopBannerDesc": "Connect directly with our workshop team on WhatsApp for fast appointment booking and transparent service estimates.",
     "workshopBannerCta": "WhatsApp Workshop"
   },
   "about": {
-    "eyebrow": "About Al Rayees Autocare",
+    "eyebrow": "About AL RAYEES SDN. BHD.",
     "title": "About Us",
     "subtitle": "Your full-service automotive hub for car rental, leasing, and certified workshop care in Malaysia.",
     "storyTitle": "A Full-Service Automotive Hub Built Around Reliability",
-    "description": "Al Rayees Autocare is a full-service automotive hub in Malaysia, combining reliable short-term and long-term car rental and corporate leasing with a certified motor vehicle repair, inspection, and maintenance workshop.",
+    "description": "AL RAYEES SDN. BHD. is a full-service automotive hub in Malaysia, combining reliable short-term and long-term car rental and corporate leasing with a certified motor vehicle repair, inspection, and maintenance workshop.",
     "storyExtra": "Whether you need a well-maintained vehicle for a daily trip, a cost-effective monthly lease for your business, or expert mechanical, electrical, and periodic servicing for your own vehicle, our team delivers transparent pricing, certified workmanship, and dependable support under one roof.",
     "learnMore": "Learn More About Us",
     "highlights": [
@@ -178,7 +178,7 @@
     "missionDesc": "To deliver dependable car rental, flexible leasing, and certified repair and maintenance services that unite fair pricing, technical excellence, and responsive customer support across Malaysia.",
     "visionTitle": "Our Vision",
     "visionDesc": "To be Malaysia's most trusted full-service automotive hub—recognized for transparent online booking, a meticulously maintained fleet, and high-standard mechanical, electrical, and inspection workshop care.",
-    "whyUsEyebrow": "Why Choose Al Rayees Autocare",
+    "whyUsEyebrow": "Why Choose AL RAYEES SDN. BHD.",
     "whyUsSubtitle": "Built around practical standards that keep both our rental fleet and your personal vehicle dependable."
   },
   "whyUs": {
@@ -198,7 +198,7 @@
     "title": "Contact Us",
     "subtitle": "Have a question about car rentals, corporate leasing, or booking a workshop service? Our team is ready to help.",
     "infoTitle": "Contact Information",
-    "infoSubtitle": "Reach Al Rayees Autocare directly through any of the channels below.",
+    "infoSubtitle": "Reach AL RAYEES SDN. BHD. directly through any of the channels below.",
     "location": "Location",
     "businessHours": "Business Hours",
     "workshopWhatsapp": "Workshop Service WhatsApp",
@@ -270,13 +270,13 @@
   "cta": {
     "eyebrow": "Drive With Confidence",
     "title": "Rent a Vehicle or Book Certified Workshop Care",
-    "description": "Explore our available rental and leasing fleet online, or contact Al Rayees Autocare for expert mechanical, electrical, inspection, and maintenance services.",
+    "description": "Explore our available rental and leasing fleet online, or contact AL RAYEES SDN. BHD. for expert mechanical, electrical, inspection, and maintenance services.",
     "browseVehicles": "Browse Cars",
     "contactUs": "Contact Us",
     "whatsapp": "WhatsApp"
   },
   "footer": {
-    "description": "Al Rayees Autocare is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.",
+    "description": "AL RAYEES SDN. BHD. is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.",
     "quickLinks": "Quick Links",
     "servicesLinks": "Our Services",
     "contactInfo": "Contact Info",
@@ -300,7 +300,7 @@
     "colLicense": "License",
     "colSource": "Source",
     "emptyTitle": "No Third-Party Photographs Published Yet",
-    "emptyBody": "All vehicles currently displayed use internal studio illustrations or Al Rayees Autocare own fleet photography. As approved Wikimedia Commons or official stock photographs are published, their full author credits and license links appear automatically on this page."
+    "emptyBody": "All vehicles currently displayed use internal studio illustrations or AL RAYEES SDN. BHD. own fleet photography. As approved Wikimedia Commons or official stock photographs are published, their full author credits and license links appear automatically on this page."
   },
   "legal": {
     "eyebrow": "Legal & Compliance",
@@ -320,11 +320,11 @@
     "workshopLabel": "Workshop WhatsApp",
     "currencyLabel": "Transaction Currency",
     "refundTitle": "Refund & Return Policy",
-    "refundSubtitle": "Clear cancellation, refund, security deposit, and workshop service terms for Al Rayees Autocare customers in Malaysia.",
+    "refundSubtitle": "Clear cancellation, refund, security deposit, and workshop service terms for AL RAYEES SDN. BHD. customers in Malaysia.",
     "termsTitle": "Terms & Conditions",
     "termsSubtitle": "Terms governing car rental bookings, long-term leasing, workshop maintenance services, and online payments via Fiuu.",
     "privacyTitle": "Privacy Policy",
-    "privacySubtitle": "How Al Rayees Autocare collects, uses, protects, and manages personal data in compliance with Malaysia's Personal Data Protection Act 2010 (PDPA)."
+    "privacySubtitle": "How AL RAYEES SDN. BHD. collects, uses, protects, and manages personal data in compliance with Malaysia's Personal Data Protection Act 2010 and its 2024 Amendments (PDPA)."
   },
   "admin": {
     "panelTitle": "Admin Panel",
@@ -359,14 +359,14 @@
     },
     "login": {
       "title": "Admin Portal",
-      "subtitle": "Secure password-protected access for Al Rayees Management",
+      "subtitle": "Secure password-protected access for AL RAYEES SDN. BHD.",
       "passwordLabel": "Admin Password",
       "passwordPlaceholder": "Enter your admin password",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "submit": "Sign In to Dashboard",
       "authenticating": "Authenticating...",
-      "footerBadge": "Al Rayees Fleet Management",
+      "footerBadge": "AL RAYEES SDN. BHD. Fleet Management",
       "backToWebsite": "Return to Website",
       "errors": {
         "PASSWORD_REQUIRED": "Please enter the admin password.",
@@ -707,7 +707,7 @@
           "workshopWhatsappNumber": "Workshop WhatsApp Number (optional)",
           "phoneNumber": "Public Phone Number",
           "email": "General Contact Email",
-          "dpoEmail": "Data Protection Officer (DPO) Email (optional)",
+          "dpoEmail": "Privacy / DPO Contact Email (optional)",
           "addressEn": "Full Address (English)",
           "addressAr": "Full Address (Arabic)",
           "city": "City",

@@ -100,9 +100,9 @@ export function getFallbackCompanySettings(): CompanySettingsData {
       cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_SSM_NO) ??
       cleanSeedLegalValue(legalConfig.company.ssmNumber),
     shortDescriptionEn:
-      'Al Rayees Autocare is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
+      'AL RAYEES SDN. BHD. is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
     shortDescriptionAr:
-      'الريس أوتو كير هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
+      'AL RAYEES SDN. BHD. هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
     whatsappNumber: rawWhatsapp ? normalizePhoneToE164(rawWhatsapp, '+60') : null,
     workshopWhatsappNumber: rawWorkshopWhatsapp
       ? normalizePhoneToE164(rawWorkshopWhatsapp, '+60')
@@ -159,6 +159,21 @@ function upgradeLegacyPhone(val: string | null | undefined): string | null {
   return trimmed;
 }
 
+function upgradeLegacyBrandName(val: string): string {
+  const trimmed = val.trim();
+  if (trimmed === 'Al Rayees Autocare' || trimmed === 'الريس أوتو كير') {
+    return siteConfig.brand.nameEn;
+  }
+  return val;
+}
+
+function upgradeLegacyShortDescription(val: string | null | undefined): string | null {
+  if (!val) return null;
+  return val
+    .replace(/Al Rayees Autocare/g, siteConfig.brand.nameEn)
+    .replace(/الريس أوتو كير/g, siteConfig.brand.nameAr);
+}
+
 function mapRowToSettings(row: CompanySettings): CompanySettingsData {
   const whatsappNumber = upgradeLegacyPhone(row.whatsappNumber);
   const phoneNumber = upgradeLegacyPhone(row.phoneNumber);
@@ -168,12 +183,12 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     rawWorkshop && rawWorkshop === whatsappNumber ? null : rawWorkshop;
 
   return {
-    brandNameEn: row.brandNameEn,
-    brandNameAr: row.brandNameAr,
+    brandNameEn: upgradeLegacyBrandName(row.brandNameEn),
+    brandNameAr: upgradeLegacyBrandName(row.brandNameAr),
     legalName: row.legalName ?? null,
     ssmNumber: row.ssmNumber ?? null,
-    shortDescriptionEn: row.shortDescriptionEn ?? null,
-    shortDescriptionAr: row.shortDescriptionAr ?? null,
+    shortDescriptionEn: upgradeLegacyShortDescription(row.shortDescriptionEn),
+    shortDescriptionAr: upgradeLegacyShortDescription(row.shortDescriptionAr),
     whatsappNumber,
     workshopWhatsappNumber,
     phoneNumber,
@@ -235,10 +250,16 @@ export async function queryCompanySettingsDirect(
         const seed = getFallbackCompanySettings();
         const patch: Record<string, unknown> = {};
 
-        if (existing.brandNameEn === 'Al Rayees Motors') {
+        if (
+          existing.brandNameEn === 'Al Rayees Motors' ||
+          existing.brandNameEn === 'Al Rayees Autocare'
+        ) {
           patch.brandNameEn = seed.brandNameEn;
         }
-        if (existing.brandNameAr === 'الريس موتورز') {
+        if (
+          existing.brandNameAr === 'الريس موتورز' ||
+          existing.brandNameAr === 'الريس أوتو كير'
+        ) {
           patch.brandNameAr = seed.brandNameAr;
         }
         if (!existing.legalName && seed.legalName) {
@@ -279,10 +300,16 @@ export async function queryCompanySettingsDirect(
         if (!existing.googleMapsUrl && seed.googleMapsUrl) {
           patch.googleMapsUrl = seed.googleMapsUrl;
         }
-        if (existing.shortDescriptionEn?.includes('Al Rayees Motors')) {
+        if (
+          existing.shortDescriptionEn?.includes('Al Rayees Motors') ||
+          existing.shortDescriptionEn?.includes('Al Rayees Autocare')
+        ) {
           patch.shortDescriptionEn = seed.shortDescriptionEn;
         }
-        if (existing.shortDescriptionAr?.includes('الريس موتورز')) {
+        if (
+          existing.shortDescriptionAr?.includes('الريس موتورز') ||
+          existing.shortDescriptionAr?.includes('الريس أوتو كير')
+        ) {
           patch.shortDescriptionAr = seed.shortDescriptionAr;
         }
 
@@ -291,6 +318,9 @@ export async function queryCompanySettingsDirect(
         }
         if (existing.logoDarkUrl && LEGACY_LOGO_URL_MAP[existing.logoDarkUrl]) {
           patch.logoDarkUrl = LEGACY_LOGO_URL_MAP[existing.logoDarkUrl];
+        }
+        if (existing.policyVersion !== POLICY_VERSION) {
+          patch.policyVersion = POLICY_VERSION;
         }
 
         if (Object.keys(patch).length > 0) {
@@ -395,7 +425,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v3'],
+  ['public-company-settings-v4'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,

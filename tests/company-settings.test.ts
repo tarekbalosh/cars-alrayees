@@ -349,8 +349,8 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
   it('seeds from static defaults when table is empty and falls back gracefully on DB failure', async () => {
     const emptyDb = createMockCompanyDb(null);
     const seeded = await queryCompanySettingsDirect(emptyDb);
-    assert.equal(seeded.brandNameEn, 'Al Rayees Autocare');
-    assert.equal(seeded.brandNameAr, 'الريس أوتو كير');
+    assert.equal(seeded.brandNameEn, 'AL RAYEES SDN. BHD.');
+    assert.equal(seeded.brandNameAr, 'AL RAYEES SDN. BHD.');
     assert.equal(seeded.legalName, 'AL RAYEES SDN. BHD.');
     assert.equal(seeded.ssmNumber, '202401023963 (1569812-A)');
     assert.equal(seeded.email, 'info@alrayeesautocare.com');
@@ -360,11 +360,11 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.equal(seeded.twitterUrl, null);
     assert.ok(emptyDb.getRow() !== null);
 
-    // Legacy untouched `system-seed` row upgrades automatically to Al Rayees Autocare + SSM
+    // Legacy untouched `system-seed` row upgrades automatically to AL RAYEES SDN. BHD. + SSM
     const legacySeedDb = createMockCompanyDb({});
     const upgraded = await queryCompanySettingsDirect(legacySeedDb);
-    assert.equal(upgraded.brandNameEn, 'Al Rayees Autocare');
-    assert.equal(upgraded.brandNameAr, 'الريس أوتو كير');
+    assert.equal(upgraded.brandNameEn, 'AL RAYEES SDN. BHD.');
+    assert.equal(upgraded.brandNameAr, 'AL RAYEES SDN. BHD.');
     assert.equal(upgraded.legalName, 'AL RAYEES SDN. BHD.');
     assert.equal(upgraded.ssmNumber, '202401023963 (1569812-A)');
     assert.equal(upgraded.email, 'info@alrayeesautocare.com');

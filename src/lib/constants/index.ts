@@ -1,5 +1,5 @@
-export const SITE_NAME = 'Al Rayees Autocare';
-export const SITE_NAME_AR = 'الريس أوتو كير';
+export const SITE_NAME = 'AL RAYEES SDN. BHD.';
+export const SITE_NAME_AR = 'AL RAYEES SDN. BHD.';
 export const DEFAULT_CURRENCY = 'MYR';
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ||
