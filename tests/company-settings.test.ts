@@ -353,7 +353,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.equal(seeded.brandNameAr, 'AL RAYEES SDN. BHD.');
     assert.equal(seeded.legalName, 'AL RAYEES SDN. BHD.');
     assert.equal(seeded.ssmNumber, '202401023963 (1569812-A)');
-    assert.equal(seeded.email, 'info@alrayeesautocare.com');
+    assert.equal(seeded.email, 'info@alrayeesmy.com');
     // Placeholder '#' social links are NEVER seeded as fake values
     assert.equal(seeded.facebookUrl, null);
     assert.equal(seeded.instagramUrl, null);
@@ -367,7 +367,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.equal(upgraded.brandNameAr, 'AL RAYEES SDN. BHD.');
     assert.equal(upgraded.legalName, 'AL RAYEES SDN. BHD.');
     assert.equal(upgraded.ssmNumber, '202401023963 (1569812-A)');
-    assert.equal(upgraded.email, 'info@alrayeesautocare.com');
+    assert.equal(upgraded.email, 'info@alrayeesmy.com');
     assert.equal(
       upgraded.addressEn,
       '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia'

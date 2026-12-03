@@ -935,7 +935,7 @@ export function CompanySettingsClient({
                     value={form.email}
                     onChange={(e) => setField('email', e.target.value)}
                     disabled={isSaving}
-                    placeholder="info@alrayeesautocare.com"
+                    placeholder="info@alrayeesmy.com"
                     aria-invalid={Boolean(fieldErrors.email)}
                     className="h-10"
                   />
@@ -957,7 +957,7 @@ export function CompanySettingsClient({
                     value={form.dpoEmail}
                     onChange={(e) => setField('dpoEmail', e.target.value)}
                     disabled={isSaving}
-                    placeholder="privacy@alrayeesautocare.com"
+                    placeholder="info@alrayeesmy.com"
                     aria-invalid={Boolean(fieldErrors.dpoEmail)}
                     className="h-10"
                   />

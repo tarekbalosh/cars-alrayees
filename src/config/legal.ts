@@ -9,13 +9,13 @@ import type { Locale } from '@/i18n/config';
  * Bump POLICY_VERSION whenever any legal policy text changes meaningfully so
  * new bookings record the exact version accepted by the customer.
  */
-export const POLICY_VERSION = '2026-12-02-v4';
+export const POLICY_VERSION = '2026-12-03-v1';
 
 export const legalConfig = {
   version: POLICY_VERSION,
   lastUpdated: {
-    en: 'December 2, 2026',
-    ar: '2 ديسمبر 2026',
+    en: 'December 3, 2026',
+    ar: '3 ديسمبر 2026',
   },
 
   /**

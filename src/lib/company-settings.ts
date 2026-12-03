@@ -174,6 +174,20 @@ function upgradeLegacyShortDescription(val: string | null | undefined): string |
     .replace(/الريس أوتو كير/g, siteConfig.brand.nameAr);
 }
 
+function upgradeLegacyEmail(val: string | null | undefined): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  const lower = trimmed.toLowerCase();
+  if (
+    lower === 'info@alrayeesmotors.com' ||
+    lower === 'info@alrayeesautocare.com'
+  ) {
+    return siteConfig.contact.email;
+  }
+  return trimmed;
+}
+
 function mapRowToSettings(row: CompanySettings): CompanySettingsData {
   const whatsappNumber = upgradeLegacyPhone(row.whatsappNumber);
   const phoneNumber = upgradeLegacyPhone(row.phoneNumber);
@@ -192,8 +206,8 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     whatsappNumber,
     workshopWhatsappNumber,
     phoneNumber,
-    email: row.email ?? null,
-    dpoEmail: row.dpoEmail ?? null,
+    email: upgradeLegacyEmail(row.email),
+    dpoEmail: upgradeLegacyEmail(row.dpoEmail),
     addressEn: row.addressEn ?? null,
     addressAr: row.addressAr ?? null,
     city: row.city ?? null,
@@ -277,7 +291,11 @@ export async function queryCompanySettingsDirect(
         if (existing.workshopWhatsappNumber === '+601168206810') {
           patch.workshopWhatsappNumber = null;
         }
-        if (existing.email === 'info@alrayeesmotors.com') {
+        if (
+          !existing.email ||
+          existing.email === 'info@alrayeesmotors.com' ||
+          existing.email === 'info@alrayeesautocare.com'
+        ) {
           patch.email = seed.email;
         }
         if (
@@ -425,7 +443,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v4'],
+  ['public-company-settings-v5'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,
