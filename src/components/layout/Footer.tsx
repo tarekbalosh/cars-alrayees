@@ -1,6 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Wrench, MessageCircle } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Wrench,
+} from 'lucide-react';
 import type { Locale, Dictionary } from '@/i18n';
 import { siteConfig } from '@/config/site';
 import {
@@ -372,6 +379,28 @@ export function Footer({ lang, dict, company }: FooterProps) {
               {dict.footer.photoCredits}
             </Link>
           </div>
+        </div>
+
+        {/* Developer Signature */}
+        <div className="mt-5 pt-4 border-t border-white/[0.05] flex items-center justify-center">
+          <p
+            dir="ltr"
+            className="inline-flex items-center gap-1 text-[11px] tracking-wide text-white/40"
+          >
+            <span>Designed &amp; Developed by</span>
+            <a
+              href="https://www.corelogic-system.my/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-0.5 font-medium text-white/60 hover:text-white/90 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent-on-dark rounded-xs"
+            >
+              <span>CoreLogic Systems</span>
+              <ArrowUpRight
+                className="size-2.75 opacity-60 transition-all duration-200 group-hover:opacity-100 group-hover:text-brand-accent-on-dark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:transform-none"
+                aria-hidden="true"
+              />
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

@@ -320,6 +320,8 @@ const PLATFORM_DOMAIN_ALLOWLIST: Record<SocialPlatform, readonly string[]> = {
     'google.com',
     'maps.app.goo.gl',
     'goo.gl',
+    'share.google',
+    'g.page',
   ],
 };
 
@@ -360,6 +362,15 @@ export function validatePlatformUrl(
     (hostname === 'www.google.com' || hostname === 'google.com' || hostname === 'goo.gl')
   ) {
     if (!parsed.pathname.toLowerCase().startsWith('/maps')) {
+      return { valid: false, errorCode: 'INVALID_PLATFORM_DOMAIN' };
+    }
+  }
+
+  if (
+    platform === 'googleMaps' &&
+    (hostname === 'share.google' || hostname === 'g.page' || hostname === 'maps.app.goo.gl')
+  ) {
+    if (!parsed.pathname || parsed.pathname === '/') {
       return { valid: false, errorCode: 'INVALID_PLATFORM_DOMAIN' };
     }
   }

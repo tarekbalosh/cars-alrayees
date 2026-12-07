@@ -197,6 +197,7 @@ const LEGACY_ADDRESSES = new Set([
 
 const LEGACY_GOOGLE_MAPS_URLS = new Set([
   'https://www.google.com/maps/search/?api=1&query=373+Jalan+Ampang+Batu+4+50450+Kuala+Lumpur+Malaysia',
+  'https://www.google.com/maps/search/?api=1&query=373%2C+Jln+Ampang%2C+Desa+Pahlawan%2C+55000+Kuala+Lumpur%2C+Wilayah+Persekutuan+Kuala+Lumpur',
 ]);
 
 function upgradeLegacyAddress(
@@ -214,10 +215,17 @@ function upgradeLegacyAddress(
   return trimmed;
 }
 
-function upgradeLegacyGoogleMapsUrl(val: string | null | undefined): string | null {
-  if (!val) return null;
-  const trimmed = val.trim();
-  if (!trimmed) return null;
+function upgradeLegacyGoogleMapsUrl(
+  val: string | null | undefined,
+  resolvedAddressEn: string | null
+): string | null {
+  const trimmed = val?.trim() || '';
+  if (!trimmed) {
+    if (resolvedAddressEn === siteConfig.contact.address.fullEn) {
+      return siteConfig.contact.googleMapsUrl;
+    }
+    return null;
+  }
   if (LEGACY_GOOGLE_MAPS_URLS.has(trimmed)) {
     return siteConfig.contact.googleMapsUrl;
   }
@@ -231,6 +239,8 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
   // Deduplicate separate workshop line when identical to main WhatsApp number
   const workshopWhatsappNumber =
     rawWorkshop && rawWorkshop === whatsappNumber ? null : rawWorkshop;
+  const addressEn = upgradeLegacyAddress(row.addressEn, 'en');
+  const addressAr = upgradeLegacyAddress(row.addressAr, 'ar');
 
   return {
     brandNameEn: upgradeLegacyBrandName(row.brandNameEn),
@@ -244,12 +254,12 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     phoneNumber,
     email: upgradeLegacyEmail(row.email),
     dpoEmail: upgradeLegacyEmail(row.dpoEmail),
-    addressEn: upgradeLegacyAddress(row.addressEn, 'en'),
-    addressAr: upgradeLegacyAddress(row.addressAr, 'ar'),
+    addressEn,
+    addressAr,
     city: row.city ?? null,
     state: row.state ?? null,
     country: row.country ?? null,
-    googleMapsUrl: upgradeLegacyGoogleMapsUrl(row.googleMapsUrl),
+    googleMapsUrl: upgradeLegacyGoogleMapsUrl(row.googleMapsUrl, addressEn),
     latitude: row.latitude ?? null,
     longitude: row.longitude ?? null,
     businessHoursEn: row.businessHoursEn ?? null,
@@ -475,7 +485,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v6'],
+  ['public-company-settings-v7'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,

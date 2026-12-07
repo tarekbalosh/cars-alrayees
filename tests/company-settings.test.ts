@@ -243,6 +243,10 @@ describe('Company Settings — Phone, URL, Coordinate & XSS validation', () => {
       validatePlatformUrl('https://www.google.com/maps/place/KLCC', 'googleMaps').valid,
       true
     );
+    assert.equal(
+      validatePlatformUrl('https://share.google/DHNEYYZU9Mkj6DkKp', 'googleMaps').valid,
+      true
+    );
 
     // Reject http:// (non-HTTPS)
     const httpUrl = validatePlatformUrl('http://instagram.com/alrayees', 'instagram');
@@ -377,9 +381,9 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
       upgraded.addressAr,
       '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
     );
-    assert.ok(
-      upgraded.googleMapsUrl?.includes('373%2C+Jln+Ampang%2C+Desa+Pahlawan'),
-      'googleMapsUrl should point to 373, Jln Ampang, Desa Pahlawan'
+    assert.equal(
+      upgraded.googleMapsUrl,
+      'https://share.google/DHNEYYZU9Mkj6DkKp'
     );
 
     // Simulate DB connection outage
@@ -435,9 +439,9 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
       legalView.addressEn,
       '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
     );
-    assert.ok(
-      legalView.googleMapsHref?.startsWith('https://www.google.com/maps/'),
-      'Legal company view should resolve a valid Google Maps link'
+    assert.equal(
+      legalView.googleMapsHref,
+      'https://share.google/DHNEYYZU9Mkj6DkKp'
     );
     assert.equal(assertOrWarnLegalConfig(legalView).length, 0);
   });

@@ -48,8 +48,7 @@ export const siteConfig = {
       fullAr:
         '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
     },
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=373%2C+Jln+Ampang%2C+Desa+Pahlawan%2C+55000+Kuala+Lumpur%2C+Wilayah+Persekutuan+Kuala+Lumpur',
+    googleMapsUrl: 'https://share.google/DHNEYYZU9Mkj6DkKp',
     businessHours: {
       en: [
         'Monday - Friday: 9:00 AM - 6:00 PM', // TODO: Confirm working hours
