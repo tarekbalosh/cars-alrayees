@@ -112,7 +112,7 @@ describe('Privacy Policy Checklist Compliance (PDPA 2010 + 2024 Amendment)', () 
   });
 
   it('Section 06, 07, 08: includes tiered retention, Data Portability (s.43A), and 72h / 7d Data Breach Notification (s.12B)', () => {
-    assert.equal(POLICY_VERSION, '2026-12-03-v1');
+    assert.equal(POLICY_VERSION, '2026-12-07-v1');
     assert.equal(legalConfig.terms.dataRetentionYears, 7);
     assert.equal(legalConfig.terms.breachLogRetentionYears, 2);
     assert.equal(legalConfig.terms.inquiryRetentionMonths, 12);

@@ -41,11 +41,15 @@ export const siteConfig = {
     email: 'info@alrayeesmy.com',
     emailHref: 'mailto:info@alrayeesmy.com',
     address: {
-      shortEn: 'Jalan Ampang, Kuala Lumpur, Malaysia',
-      shortAr: 'جالان أمبانغ، كوالالمبور، ماليزيا',
-      fullEn: '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia',
-      fullAr: '373، جالان أمبانغ، باتو 4، 50450 كوالالمبور، ماليزيا',
+      shortEn: '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur',
+      shortAr: '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur',
+      fullEn:
+        '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
+      fullAr:
+        '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
     },
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=373%2C+Jln+Ampang%2C+Desa+Pahlawan%2C+55000+Kuala+Lumpur%2C+Wilayah+Persekutuan+Kuala+Lumpur',
     businessHours: {
       en: [
         'Monday - Friday: 9:00 AM - 6:00 PM', // TODO: Confirm working hours

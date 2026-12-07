@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   Building2,
   Calendar,
+  ExternalLink,
   FileCheck2,
   FileText,
   Mail,
@@ -317,7 +318,20 @@ export function LegalDocumentLayout({
                         <span>{dict.legal.addressLabel}</span>
                       </dt>
                       <dd className="font-medium text-foreground leading-relaxed">
-                        <ConfigValue value={address} />
+                        {!isTodoValue(address) && company.googleMapsHref ? (
+                          <a
+                            href={company.googleMapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            className="inline-flex items-center gap-1.5 font-medium text-primary hover:text-brand-accent underline-offset-4 hover:underline transition-colors"
+                          >
+                            <span>{address}</span>
+                            <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <ConfigValue value={address} dir="ltr" />
+                        )}
                       </dd>
                     </div>
 

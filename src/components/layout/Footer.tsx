@@ -313,12 +313,15 @@ export function Footer({ lang, dict, company }: FooterProps) {
                         href={mapsHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/90 hover:text-brand-accent-on-dark transition-colors underline-offset-4 hover:underline"
+                        dir="ltr"
+                        className="inline-block text-white/90 hover:text-brand-accent-on-dark transition-colors underline-offset-4 hover:underline"
                       >
                         {displayAddress}
                       </a>
                     ) : (
-                      <span className="text-white/90">{displayAddress}</span>
+                      <span dir="ltr" className="inline-block text-white/90">
+                        {displayAddress}
+                      </span>
                     )}
                   </div>
                 </li>

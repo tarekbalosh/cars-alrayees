@@ -30,6 +30,7 @@ import {
   getUnresolvedLegalTodos,
   POLICY_VERSION,
 } from '../src/config/legal';
+import { resolveCanonicalSiteUrl } from '../src/lib/constants';
 import { verifyAdminCsrf } from '../src/lib/admin-security';
 import {
   GET as getCompanySettingsApi,
@@ -370,7 +371,15 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.equal(upgraded.email, 'info@alrayeesmy.com');
     assert.equal(
       upgraded.addressEn,
-      '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia'
+      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+    );
+    assert.equal(
+      upgraded.addressAr,
+      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+    );
+    assert.ok(
+      upgraded.googleMapsUrl?.includes('373%2C+Jln+Ampang%2C+Desa+Pahlawan'),
+      'googleMapsUrl should point to 373, Jln Ampang, Desa Pahlawan'
     );
 
     // Simulate DB connection outage
@@ -413,9 +422,22 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
 
     const legalView = resolveLegalCompanyFromSettings(fallback);
     assert.equal(legalView.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(legalView.websiteUrl, 'https://www.alrayeesautocare.com');
+    assert.equal(
+      resolveCanonicalSiteUrl('http://localhost:3000', 'http://127.0.0.1:3000'),
+      'https://www.alrayeesautocare.com'
+    );
+    assert.equal(
+      resolveCanonicalSiteUrl('https://www.alrayeesautocare.com/'),
+      'https://www.alrayeesautocare.com'
+    );
     assert.equal(
       legalView.addressEn,
-      '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia'
+      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+    );
+    assert.ok(
+      legalView.googleMapsHref?.startsWith('https://www.google.com/maps/'),
+      'Legal company view should resolve a valid Google Maps link'
     );
     assert.equal(assertOrWarnLegalConfig(legalView).length, 0);
   });

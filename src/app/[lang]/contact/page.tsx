@@ -116,9 +116,21 @@ export default async function ContactPage({
                         <h3 className="font-heading text-sm font-bold text-foreground">
                           {dict.contact.location}
                         </h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">
-                          {address}
-                        </p>
+                        {mapsHref ? (
+                          <a
+                            href={mapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            className="block text-sm leading-relaxed text-muted-foreground hover:text-primary underline-offset-4 hover:underline transition-colors"
+                          >
+                            {address}
+                          </a>
+                        ) : (
+                          <p dir="ltr" className="text-sm leading-relaxed text-muted-foreground">
+                            {address}
+                          </p>
+                        )}
                         {mapsHref && (
                           <a
                             href={mapsHref}

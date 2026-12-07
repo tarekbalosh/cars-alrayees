@@ -10,6 +10,7 @@ import type {
   WebhookProcessResult,
 } from '@/core/services/PaymentService';
 import prisma from '@/infrastructure/database/prisma';
+import { SITE_URL } from '@/lib/constants';
 
 export interface FiuuConfig {
   merchantId?: string;
@@ -124,6 +125,12 @@ export class FiuuPaymentService implements PaymentService {
       });
     }
 
+    const appBaseUrl = (
+      process.env.NODE_ENV === 'production'
+        ? SITE_URL
+        : process.env.NEXT_PUBLIC_APP_URL?.trim() || SITE_URL
+    ).replace(/\/+$/, '');
+
     const parameters: Record<string, string> = {
       merchantID: merchantId,
       orderid: orderId,
@@ -133,8 +140,8 @@ export class FiuuPaymentService implements PaymentService {
       bill_name: booking.customer.fullName || booking.customer.firstName,
       bill_email: booking.customer.email,
       bill_mobile: booking.customer.phone,
-      returnurl: `${process.env.NEXT_PUBLIC_APP_URL}/api/payments/return`,
-      callbackurl: `${process.env.NEXT_PUBLIC_APP_URL}/api/payments/webhook`,
+      returnurl: `${appBaseUrl}/api/payments/return`,
+      callbackurl: `${appBaseUrl}/api/payments/webhook`,
     };
 
     return {

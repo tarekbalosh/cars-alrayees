@@ -1456,7 +1456,19 @@ export function CompanySettingsClient({
                   {previewAddress && (
                     <div className="flex items-start gap-2">
                       <MapPin className="size-4 text-brand-accent-on-dark shrink-0 mt-0.5" />
-                      <span>{previewAddress}</span>
+                      {previewMapsHref ? (
+                        <a
+                          href={previewMapsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          dir="ltr"
+                          className="hover:text-brand-accent-on-dark underline-offset-4 hover:underline transition-colors"
+                        >
+                          {previewAddress}
+                        </a>
+                      ) : (
+                        <span dir="ltr">{previewAddress}</span>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1482,11 +1494,30 @@ export function CompanySettingsClient({
                         <p className="text-xs font-bold text-foreground">
                           {previewLang === 'ar' ? 'العنوان' : 'Location'}
                         </p>
-                        <p className="text-xs text-muted-foreground">{previewAddress}</p>
+                        {previewMapsHref ? (
+                          <a
+                            href={previewMapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            dir="ltr"
+                            className="block text-xs text-muted-foreground hover:text-primary underline-offset-4 hover:underline transition-colors"
+                          >
+                            {previewAddress}
+                          </a>
+                        ) : (
+                          <p dir="ltr" className="text-xs text-muted-foreground">
+                            {previewAddress}
+                          </p>
+                        )}
                         {previewMapsHref && (
-                          <span className="text-[11px] text-primary underline">
+                          <a
+                            href={previewMapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-primary underline"
+                          >
                             {previewLang === 'ar' ? 'فتح في خرائط Google' : 'Open in Google Maps'}
-                          </span>
+                          </a>
                         )}
                       </div>
                     </div>

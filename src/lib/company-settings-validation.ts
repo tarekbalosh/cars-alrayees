@@ -766,11 +766,17 @@ export function buildMailtoHref(email: string | null | undefined): string | null
 }
 
 /**
- * Resolves a public Google Maps link from either the stored `googleMapsUrl`
- * or stored `latitude`/`longitude` coordinates. Returns null if neither exists.
+ * Resolves a public Google Maps link from `googleMapsUrl`, `latitude`/`longitude`,
+ * or a configured street address (`addressEn` / `addressAr`). Returns null if none exists.
  */
 export function buildGoogleMapsHref(
-  settings: Pick<CompanySettingsData, 'googleMapsUrl' | 'latitude' | 'longitude'>
+  settings: Pick<
+    CompanySettingsData,
+    'googleMapsUrl' | 'latitude' | 'longitude'
+  > & {
+    addressEn?: string | null;
+    addressAr?: string | null;
+  }
 ): string | null {
   if (settings.googleMapsUrl?.trim()) {
     return settings.googleMapsUrl.trim();
@@ -782,6 +788,13 @@ export function buildGoogleMapsHref(
     Number.isFinite(settings.longitude)
   ) {
     return `https://www.google.com/maps?q=${settings.latitude},${settings.longitude}`;
+  }
+  const fallbackAddress =
+    settings.addressEn?.trim() || settings.addressAr?.trim() || '';
+  if (fallbackAddress && !fallbackAddress.includes('[TODO')) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      fallbackAddress
+    )}`;
   }
   return null;
 }

@@ -10,6 +10,7 @@ import {
   invalidateCompanySettingsCache,
 } from '@/lib/cache';
 import {
+  buildGoogleMapsHref,
   buildTelHref,
   bumpPolicyVersion,
   LEGAL_SENSITIVE_FIELDS,
@@ -115,8 +116,7 @@ export function getFallbackCompanySettings(): CompanySettingsData {
     city: 'Kuala Lumpur',
     state: 'Wilayah Persekutuan Kuala Lumpur',
     country: legalConfig.company.countryEn,
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=373+Jalan+Ampang+Batu+4+50450+Kuala+Lumpur+Malaysia',
+    googleMapsUrl: siteConfig.contact.googleMapsUrl,
     latitude: null,
     longitude: null,
     businessHoursEn: siteConfig.contact.businessHours.en.join('\n'),
@@ -188,6 +188,42 @@ function upgradeLegacyEmail(val: string | null | undefined): string | null {
   return trimmed;
 }
 
+const LEGACY_ADDRESSES = new Set([
+  '123 Business Avenue, KLCC, 50450 Kuala Lumpur, Malaysia',
+  '123 شارع الأعمال، KLCC، 50450 كوالالمبور، ماليزيا',
+  '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia',
+  '373، جالان أمبانغ، باتو 4، 50450 كوالالمبور، ماليزيا',
+]);
+
+const LEGACY_GOOGLE_MAPS_URLS = new Set([
+  'https://www.google.com/maps/search/?api=1&query=373+Jalan+Ampang+Batu+4+50450+Kuala+Lumpur+Malaysia',
+]);
+
+function upgradeLegacyAddress(
+  val: string | null | undefined,
+  locale: 'en' | 'ar'
+): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  if (LEGACY_ADDRESSES.has(trimmed)) {
+    return locale === 'ar'
+      ? siteConfig.contact.address.fullAr
+      : siteConfig.contact.address.fullEn;
+  }
+  return trimmed;
+}
+
+function upgradeLegacyGoogleMapsUrl(val: string | null | undefined): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  if (LEGACY_GOOGLE_MAPS_URLS.has(trimmed)) {
+    return siteConfig.contact.googleMapsUrl;
+  }
+  return trimmed;
+}
+
 function mapRowToSettings(row: CompanySettings): CompanySettingsData {
   const whatsappNumber = upgradeLegacyPhone(row.whatsappNumber);
   const phoneNumber = upgradeLegacyPhone(row.phoneNumber);
@@ -208,12 +244,12 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
     phoneNumber,
     email: upgradeLegacyEmail(row.email),
     dpoEmail: upgradeLegacyEmail(row.dpoEmail),
-    addressEn: row.addressEn ?? null,
-    addressAr: row.addressAr ?? null,
+    addressEn: upgradeLegacyAddress(row.addressEn, 'en'),
+    addressAr: upgradeLegacyAddress(row.addressAr, 'ar'),
     city: row.city ?? null,
     state: row.state ?? null,
     country: row.country ?? null,
-    googleMapsUrl: row.googleMapsUrl ?? null,
+    googleMapsUrl: upgradeLegacyGoogleMapsUrl(row.googleMapsUrl),
     latitude: row.latitude ?? null,
     longitude: row.longitude ?? null,
     businessHoursEn: row.businessHoursEn ?? null,
@@ -298,24 +334,20 @@ export async function queryCompanySettingsDirect(
         ) {
           patch.email = seed.email;
         }
-        if (
-          !existing.addressEn ||
-          existing.addressEn ===
-            '123 Business Avenue, KLCC, 50450 Kuala Lumpur, Malaysia'
-        ) {
+        if (!existing.addressEn || LEGACY_ADDRESSES.has(existing.addressEn.trim())) {
           patch.addressEn = seed.addressEn;
         }
-        if (
-          !existing.addressAr ||
-          existing.addressAr ===
-            '123 شارع الأعمال، KLCC، 50450 كوالالمبور، ماليزيا'
-        ) {
+        if (!existing.addressAr || LEGACY_ADDRESSES.has(existing.addressAr.trim())) {
           patch.addressAr = seed.addressAr;
         }
         if (!existing.state && seed.state) {
           patch.state = seed.state;
         }
-        if (!existing.googleMapsUrl && seed.googleMapsUrl) {
+        if (
+          (!existing.googleMapsUrl ||
+            LEGACY_GOOGLE_MAPS_URLS.has(existing.googleMapsUrl.trim())) &&
+          seed.googleMapsUrl
+        ) {
           patch.googleMapsUrl = seed.googleMapsUrl;
         }
         if (
@@ -443,7 +475,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v5'],
+  ['public-company-settings-v6'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,
@@ -637,6 +669,7 @@ export interface ResolvedLegalCompany {
   ssmNumber: string;
   addressEn: string;
   addressAr: string;
+  googleMapsHref: string | null;
   email: string | null;
   dpoEmail: string | null;
   phoneDisplay: string | null;
@@ -664,13 +697,23 @@ export function resolveLegalCompanyFromSettings(
   const phoneDisplay = settings.phoneNumber?.trim() || null;
   const workshopDisplay = settings.workshopWhatsappNumber?.trim() || null;
 
+  const addressEn = settings.addressEn?.trim() || legalConfig.company.addressEn;
+  const addressAr = settings.addressAr?.trim() || legalConfig.company.addressAr;
+
   return {
     brandNameEn: settings.brandNameEn || siteConfig.brand.nameEn,
     brandNameAr: settings.brandNameAr || siteConfig.brand.nameAr,
     legalName: settings.legalName?.trim() || legalConfig.company.legalName,
     ssmNumber: settings.ssmNumber?.trim() || legalConfig.company.ssmNumber,
-    addressEn: settings.addressEn?.trim() || legalConfig.company.addressEn,
-    addressAr: settings.addressAr?.trim() || legalConfig.company.addressAr,
+    addressEn,
+    addressAr,
+    googleMapsHref: buildGoogleMapsHref({
+      googleMapsUrl: settings.googleMapsUrl,
+      latitude: settings.latitude,
+      longitude: settings.longitude,
+      addressEn,
+      addressAr,
+    }),
     email,
     dpoEmail,
     phoneDisplay,
