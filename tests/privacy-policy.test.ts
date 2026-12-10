@@ -38,8 +38,12 @@ describe('Privacy Policy Checklist Compliance (PDPA 2010 + 2024 Amendment)', () 
   it('Section 01 & 10: verifies SSM registration, PDPA 2024 Amendment, s.14 Data Controller status, and DPO thresholds', () => {
     const ar01 = arSections[0].paragraphs?.join(' ') ?? '';
     const en01 = enSections[0].paragraphs?.join(' ') ?? '';
-    assert.match(ar01, /AL RAYEES SDN\. BHD\./);
-    assert.match(ar01, /202401023963/);
+    assert.ok(
+      ar01.includes('Al Rayees SDN BHD (SSM Reg. No. 202401023963 (1569812-A))')
+    );
+    assert.ok(
+      en01.includes('Al Rayees SDN BHD (SSM Reg. No. 202401023963 (1569812-A))')
+    );
     assert.match(ar01, /2024/);
     assert.match(en01, /Act A1727/);
     assert.match(en01, /Section 14/);
@@ -112,7 +116,7 @@ describe('Privacy Policy Checklist Compliance (PDPA 2010 + 2024 Amendment)', () 
   });
 
   it('Section 06, 07, 08: includes tiered retention, Data Portability (s.43A), and 72h / 7d Data Breach Notification (s.12B)', () => {
-    assert.equal(POLICY_VERSION, '2026-12-07-v1');
+    assert.equal(POLICY_VERSION, '2026-12-11-v1');
     assert.equal(legalConfig.terms.dataRetentionYears, 7);
     assert.equal(legalConfig.terms.breachLogRetentionYears, 2);
     assert.equal(legalConfig.terms.inquiryRetentionMonths, 12);

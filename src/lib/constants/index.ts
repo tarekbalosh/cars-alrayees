@@ -1,5 +1,5 @@
-export const SITE_NAME = 'AL RAYEES SDN. BHD.';
-export const SITE_NAME_AR = 'AL RAYEES SDN. BHD.';
+export const SITE_NAME = 'Al Rayees SDN BHD';
+export const SITE_NAME_AR = 'Al Rayees SDN BHD';
 export const DEFAULT_CURRENCY = 'MYR';
 export const CANONICAL_SITE_URL = 'https://www.alrayeesautocare.com';
 

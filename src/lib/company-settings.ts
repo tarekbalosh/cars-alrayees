@@ -101,9 +101,9 @@ export function getFallbackCompanySettings(): CompanySettingsData {
       cleanSeedLegalValue(process.env.NEXT_PUBLIC_COMPANY_SSM_NO) ??
       cleanSeedLegalValue(legalConfig.company.ssmNumber),
     shortDescriptionEn:
-      'AL RAYEES SDN. BHD. is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
+      'Al Rayees SDN BHD is your full-service automotive hub in Malaysia—offering reliable short-term and long-term car rental, corporate leasing, and certified repair & maintenance workshop services.',
     shortDescriptionAr:
-      'AL RAYEES SDN. BHD. هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
+      'Al Rayees SDN BHD هي مركزك المتكامل للسيارات في ماليزيا — نقدم تأجير السيارات قصير وطويل الأجل وتأجير الشركات، إلى جانب ورشة معتمدة للإصلاح والصيانة.',
     whatsappNumber: rawWhatsapp ? normalizePhoneToE164(rawWhatsapp, '+60') : null,
     workshopWhatsappNumber: rawWorkshopWhatsapp
       ? normalizePhoneToE164(rawWorkshopWhatsapp, '+60')
@@ -161,15 +161,35 @@ function upgradeLegacyPhone(val: string | null | undefined): string | null {
 
 function upgradeLegacyBrandName(val: string): string {
   const trimmed = val.trim();
-  if (trimmed === 'Al Rayees Autocare' || trimmed === 'الريس أوتو كير') {
+  if (
+    trimmed === 'Al Rayees Autocare' ||
+    trimmed === 'الريس أوتو كير' ||
+    trimmed === 'AL RAYEES SDN. BHD.' ||
+    trimmed === 'AL RAYEES SDN BHD'
+  ) {
     return siteConfig.brand.nameEn;
   }
   return val;
 }
 
+function upgradeLegacyLegalName(val: string | null | undefined): string | null {
+  if (!val) return null;
+  const trimmed = val.trim();
+  if (!trimmed) return null;
+  if (
+    trimmed === 'AL RAYEES SDN. BHD.' ||
+    trimmed === 'AL RAYEES SDN BHD' ||
+    trimmed === 'Al Rayees Sdn. Bhd.'
+  ) {
+    return legalConfig.company.legalName;
+  }
+  return trimmed;
+}
+
 function upgradeLegacyShortDescription(val: string | null | undefined): string | null {
   if (!val) return null;
   return val
+    .replace(/AL RAYEES SDN\. BHD\./g, siteConfig.brand.nameEn)
     .replace(/Al Rayees Autocare/g, siteConfig.brand.nameEn)
     .replace(/الريس أوتو كير/g, siteConfig.brand.nameAr);
 }
@@ -193,6 +213,7 @@ const LEGACY_ADDRESSES = new Set([
   '123 شارع الأعمال، KLCC، 50450 كوالالمبور، ماليزيا',
   '373, Jalan Ampang, Batu 4, 50450 Kuala Lumpur, Malaysia',
   '373، جالان أمبانغ، باتو 4، 50450 كوالالمبور، ماليزيا',
+  '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
 ]);
 
 const LEGACY_GOOGLE_MAPS_URLS = new Set([
@@ -245,7 +266,7 @@ function mapRowToSettings(row: CompanySettings): CompanySettingsData {
   return {
     brandNameEn: upgradeLegacyBrandName(row.brandNameEn),
     brandNameAr: upgradeLegacyBrandName(row.brandNameAr),
-    legalName: row.legalName ?? null,
+    legalName: upgradeLegacyLegalName(row.legalName),
     ssmNumber: row.ssmNumber ?? null,
     shortDescriptionEn: upgradeLegacyShortDescription(row.shortDescriptionEn),
     shortDescriptionAr: upgradeLegacyShortDescription(row.shortDescriptionAr),
@@ -312,17 +333,22 @@ export async function queryCompanySettingsDirect(
 
         if (
           existing.brandNameEn === 'Al Rayees Motors' ||
-          existing.brandNameEn === 'Al Rayees Autocare'
+          existing.brandNameEn === 'Al Rayees Autocare' ||
+          existing.brandNameEn === 'AL RAYEES SDN. BHD.'
         ) {
           patch.brandNameEn = seed.brandNameEn;
         }
         if (
           existing.brandNameAr === 'الريس موتورز' ||
-          existing.brandNameAr === 'الريس أوتو كير'
+          existing.brandNameAr === 'الريس أوتو كير' ||
+          existing.brandNameAr === 'AL RAYEES SDN. BHD.'
         ) {
           patch.brandNameAr = seed.brandNameAr;
         }
-        if (!existing.legalName && seed.legalName) {
+        if (
+          (!existing.legalName || existing.legalName === 'AL RAYEES SDN. BHD.') &&
+          seed.legalName
+        ) {
           patch.legalName = seed.legalName;
         }
         if (!existing.ssmNumber && seed.ssmNumber) {
@@ -362,13 +388,15 @@ export async function queryCompanySettingsDirect(
         }
         if (
           existing.shortDescriptionEn?.includes('Al Rayees Motors') ||
-          existing.shortDescriptionEn?.includes('Al Rayees Autocare')
+          existing.shortDescriptionEn?.includes('Al Rayees Autocare') ||
+          existing.shortDescriptionEn?.includes('AL RAYEES SDN. BHD.')
         ) {
           patch.shortDescriptionEn = seed.shortDescriptionEn;
         }
         if (
           existing.shortDescriptionAr?.includes('الريس موتورز') ||
-          existing.shortDescriptionAr?.includes('الريس أوتو كير')
+          existing.shortDescriptionAr?.includes('الريس أوتو كير') ||
+          existing.shortDescriptionAr?.includes('AL RAYEES SDN. BHD.')
         ) {
           patch.shortDescriptionAr = seed.shortDescriptionAr;
         }
@@ -485,7 +513,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v7'],
+  ['public-company-settings-v9'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,

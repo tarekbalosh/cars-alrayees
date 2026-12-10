@@ -1,6 +1,6 @@
-# AL RAYEES SDN. BHD. Brand Identity & Design System (`docs/brand.md`)
+# Al Rayees SDN BHD Brand Identity & Design System (`docs/brand.md`)
 
-هذا المستند هو المرجع الموحّد للهوية البصرية وأصول الشعار ومتغيرات التصميم لمشروع **AL RAYEES SDN. BHD.**، والمشتق مباشرةً من الشعار الرسمي [Al Rayees logo SDN .jpeg](file:///Users/mmohammed/Desktop/my-folder/alrayees/alrayees-cars/public/images/brand/Al%20Rayees%20logo%20SDN%20.jpeg).
+هذا المستند هو المرجع الموحّد للهوية البصرية وأصول الشعار ومتغيرات التصميم لمشروع **Al Rayees SDN BHD**، والمشتق مباشرةً من الشعار الرسمي [Al Rayees logo SDN .jpeg](file:///Users/mmohammed/Desktop/my-folder/alrayees/alrayees-cars/public/images/brand/Al%20Rayees%20logo%20SDN%20.jpeg).
 
 ---
 

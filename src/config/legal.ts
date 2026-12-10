@@ -9,13 +9,13 @@ import type { Locale } from '@/i18n/config';
  * Bump POLICY_VERSION whenever any legal policy text changes meaningfully so
  * new bookings record the exact version accepted by the customer.
  */
-export const POLICY_VERSION = '2026-12-07-v1';
+export const POLICY_VERSION = '2026-12-11-v1';
 
 export const legalConfig = {
   version: POLICY_VERSION,
   lastUpdated: {
-    en: 'December 7, 2026',
-    ar: '7 ديسمبر 2026',
+    en: 'December 11, 2026',
+    ar: '11 ديسمبر 2026',
   },
 
   /**
@@ -28,7 +28,7 @@ export const legalConfig = {
     brandNameAr: siteConfig.brand.nameAr,
     legalName:
       process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME?.trim() ||
-      'AL RAYEES SDN. BHD.',
+      'Al Rayees SDN BHD',
     ssmNumber:
       process.env.NEXT_PUBLIC_COMPANY_SSM_NO?.trim() ||
       '202401023963 (1569812-A)',

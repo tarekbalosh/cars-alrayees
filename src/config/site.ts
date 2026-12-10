@@ -8,8 +8,8 @@ import type { Locale } from '@/i18n/config';
  */
 export const siteConfig = {
   brand: {
-    nameEn: 'AL RAYEES SDN. BHD.',
-    nameAr: 'AL RAYEES SDN. BHD.',
+    nameEn: 'Al Rayees SDN BHD',
+    nameAr: 'Al Rayees SDN BHD',
     shortEn: 'AR',
     shortAr: 'AR',
     logo: {
@@ -18,7 +18,7 @@ export const siteConfig = {
       onDarkSrc: '/images/brand/al-rayees-sdn-logo-on-dark.webp',
       markSrc: '/images/brand/al-rayees-sdn-mark.webp',
       ogImage: '/images/brand/og-sdn-image.png',
-      alt: 'AL RAYEES SDN. BHD.',
+      alt: 'Al Rayees SDN BHD',
       width: 900,
       height: 425,
       navWidth: 360,
@@ -41,12 +41,12 @@ export const siteConfig = {
     email: 'info@alrayeesmy.com',
     emailHref: 'mailto:info@alrayeesmy.com',
     address: {
-      shortEn: '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur',
-      shortAr: '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur',
+      shortEn: '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur',
+      shortAr: '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur',
       fullEn:
-        '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
+        '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
       fullAr:
-        '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
+        '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
     },
     googleMapsUrl: 'https://share.google/DHNEYYZU9Mkj6DkKp',
     businessHours: {

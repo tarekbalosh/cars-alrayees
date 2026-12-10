@@ -1301,7 +1301,7 @@ export function CompanySettingsClient({
                   value={form.legalName}
                   onChange={(e) => setField('legalName', e.target.value)}
                   disabled={isSaving}
-                  placeholder="AL RAYEES SDN. BHD."
+                  placeholder="Al Rayees SDN BHD"
                   aria-invalid={Boolean(fieldErrors.legalName)}
                 />
                 {fieldErrors.legalName && (

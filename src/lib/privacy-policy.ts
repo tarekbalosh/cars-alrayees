@@ -34,8 +34,8 @@ export function getPrivacySections(
         heading: 'الالتزام بقانون حماية البيانات الشخصية الماليزي (PDPA) وتسجيل الشركة',
         paragraphs: [
           isSameEntity
-            ? `تعمل شركة ${company.legalName} (رقم التسجيل لدى هيئة الشركات الماليزية SSM: ${company.ssmNumber})، وهي شركة مسجلة في ماليزيا وفق قانون الشركات لعام 2016، بصفتها «متحكماً في البيانات» (Data Controller) وفق أحكام قانون حماية البيانات الشخصية الماليزي لعام 2010 (Act 709) وتعديلاته بموجب قانون تعديل حماية البيانات الشخصية لعام 2024 (Act A1727).`
-            : `تُدار منصة ${brand} بواسطة شركة ${company.legalName} (رقم التسجيل لدى هيئة الشركات الماليزية SSM: ${company.ssmNumber})، وهي شركة مسجلة في ماليزيا وفق قانون الشركات لعام 2016 وتعمل بصفتها «متحكماً في البيانات» (Data Controller) وفق أحكام قانون حماية البيانات الشخصية الماليزي لعام 2010 (Act 709) وتعديلاته بموجب قانون تعديل حماية البيانات الشخصية لعام 2024 (Act A1727).`,
+            ? `تعمل شركة ${company.legalName} (SSM Reg. No. ${company.ssmNumber})، وهي شركة مسجلة في ماليزيا وفق قانون الشركات لعام 2016، بصفتها «متحكماً في البيانات» (Data Controller) وفق أحكام قانون حماية البيانات الشخصية الماليزي لعام 2010 (Act 709) وتعديلاته بموجب قانون تعديل حماية البيانات الشخصية لعام 2024 (Act A1727).`
+            : `تُدار منصة ${brand} بواسطة شركة ${company.legalName} (SSM Reg. No. ${company.ssmNumber})، وهي شركة مسجلة في ماليزيا وفق قانون الشركات لعام 2016 وتعمل بصفتها «متحكماً في البيانات» (Data Controller) وفق أحكام قانون حماية البيانات الشخصية الماليزي لعام 2010 (Act 709) وتعديلاته بموجب قانون تعديل حماية البيانات الشخصية لعام 2024 (Act A1727).`,
           'بموجب المادة 14 من قانون PDPA (أمر فئات مستخدمي/متحكمي البيانات)، لا تندرج أنشطة تأجير وتجارة السيارات وورش الصيانة ضمن الفئات الملزمة باستخراج شهادة تسجيل خاصة لمتحكم البيانات لدى إدارة حماية البيانات الشخصية (JPDP)، مع التزامنا الكامل بجميع مبادئ وضوابط القانون وإرشاداته التنفيذية.',
         ],
       },
@@ -156,8 +156,8 @@ export function getPrivacySections(
       heading: 'Compliance with Malaysia PDPA & Company Registration',
       paragraphs: [
         isSameEntity
-          ? `${company.legalName} (Suruhanjaya Syarikat Malaysia — SSM Registration No.: ${company.ssmNumber}), a private limited company incorporated in Malaysia under the Companies Act 2016, acts as the Data Controller under Malaysia’s Personal Data Protection Act 2010 (Act 709), as amended by the Personal Data Protection (Amendment) Act 2024 (Act A1727) (“PDPA”).`
-          : `${brand} is operated by ${company.legalName} (Suruhanjaya Syarikat Malaysia — SSM Registration No.: ${company.ssmNumber}), a private limited company incorporated in Malaysia under the Companies Act 2016 acting as the Data Controller under Malaysia’s Personal Data Protection Act 2010 (Act 709), as amended by the Personal Data Protection (Amendment) Act 2024 (Act A1727) (“PDPA”).`,
+          ? `${company.legalName} (SSM Reg. No. ${company.ssmNumber}), a private limited company incorporated in Malaysia under the Companies Act 2016, acts as the Data Controller under Malaysia’s Personal Data Protection Act 2010 (Act 709), as amended by the Personal Data Protection (Amendment) Act 2024 (Act A1727) (“PDPA”).`
+          : `${brand} is operated by ${company.legalName} (SSM Reg. No. ${company.ssmNumber}), a private limited company incorporated in Malaysia under the Companies Act 2016 acting as the Data Controller under Malaysia’s Personal Data Protection Act 2010 (Act 709), as amended by the Personal Data Protection (Amendment) Act 2024 (Act A1727) (“PDPA”).`,
         'Under Section 14 of the PDPA (Personal Data Protection (Class of Data Users) Order), automotive rental, vehicle trading, and repair workshop operators do not fall within the prescribed classes required to hold a statutory JPDP Data Controller registration certificate; nevertheless, we adhere strictly to all PDPA data protection principles and regulatory guidelines.',
       ],
     },

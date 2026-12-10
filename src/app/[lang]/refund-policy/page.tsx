@@ -42,11 +42,11 @@ function getRefundSections(
   const isSameEntity =
     brand.trim().toLowerCase() === company.legalName.trim().toLowerCase();
   const entityWithRegAr = isSameEntity
-    ? `${company.legalName} (رقم التسجيل: ${company.ssmNumber})`
-    : `${brand} (${company.legalName}، رقم التسجيل: ${company.ssmNumber})`;
+    ? `${company.legalName} (SSM Reg. No. ${company.ssmNumber})`
+    : `${brand} — ${company.legalName} (SSM Reg. No. ${company.ssmNumber})`;
   const entityWithRegEn = isSameEntity
-    ? `${company.legalName} (Registration No.: ${company.ssmNumber})`
-    : `${brand} (${company.legalName}, Registration No.: ${company.ssmNumber})`;
+    ? `${company.legalName} (SSM Reg. No. ${company.ssmNumber})`
+    : `${brand} — ${company.legalName} (SSM Reg. No. ${company.ssmNumber})`;
   const supportChannelsAr = [
     company.email ? `البريد الإلكتروني (${company.email})` : null,
     company.phoneDisplay ? `الهاتف (${company.phoneDisplay})` : null,

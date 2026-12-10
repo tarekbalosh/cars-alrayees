@@ -354,9 +354,9 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
   it('seeds from static defaults when table is empty and falls back gracefully on DB failure', async () => {
     const emptyDb = createMockCompanyDb(null);
     const seeded = await queryCompanySettingsDirect(emptyDb);
-    assert.equal(seeded.brandNameEn, 'AL RAYEES SDN. BHD.');
-    assert.equal(seeded.brandNameAr, 'AL RAYEES SDN. BHD.');
-    assert.equal(seeded.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(seeded.brandNameEn, 'Al Rayees SDN BHD');
+    assert.equal(seeded.brandNameAr, 'Al Rayees SDN BHD');
+    assert.equal(seeded.legalName, 'Al Rayees SDN BHD');
     assert.equal(seeded.ssmNumber, '202401023963 (1569812-A)');
     assert.equal(seeded.email, 'info@alrayeesmy.com');
     // Placeholder '#' social links are NEVER seeded as fake values
@@ -365,21 +365,21 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.equal(seeded.twitterUrl, null);
     assert.ok(emptyDb.getRow() !== null);
 
-    // Legacy untouched `system-seed` row upgrades automatically to AL RAYEES SDN. BHD. + SSM
+    // Legacy untouched `system-seed` row upgrades automatically to Al Rayees SDN BHD + SSM
     const legacySeedDb = createMockCompanyDb({});
     const upgraded = await queryCompanySettingsDirect(legacySeedDb);
-    assert.equal(upgraded.brandNameEn, 'AL RAYEES SDN. BHD.');
-    assert.equal(upgraded.brandNameAr, 'AL RAYEES SDN. BHD.');
-    assert.equal(upgraded.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(upgraded.brandNameEn, 'Al Rayees SDN BHD');
+    assert.equal(upgraded.brandNameAr, 'Al Rayees SDN BHD');
+    assert.equal(upgraded.legalName, 'Al Rayees SDN BHD');
     assert.equal(upgraded.ssmNumber, '202401023963 (1569812-A)');
     assert.equal(upgraded.email, 'info@alrayeesmy.com');
     assert.equal(
       upgraded.addressEn,
-      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+      '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
     );
     assert.equal(
       upgraded.addressAr,
-      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+      '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
     );
     assert.equal(
       upgraded.googleMapsUrl,
@@ -425,7 +425,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     assert.ok(missingFields.some((t) => t.field === 'company.addressAr'));
 
     const legalView = resolveLegalCompanyFromSettings(fallback);
-    assert.equal(legalView.legalName, 'AL RAYEES SDN. BHD.');
+    assert.equal(legalView.legalName, 'Al Rayees SDN BHD');
     assert.equal(legalView.websiteUrl, 'https://www.alrayeesautocare.com');
     assert.equal(
       resolveCanonicalSiteUrl('http://localhost:3000', 'http://127.0.0.1:3000'),
@@ -437,7 +437,7 @@ describe('Company Settings — Save, Cache Invalidation, Audit Log & Legal Polic
     );
     assert.equal(
       legalView.addressEn,
-      '373, Jln Ampang, Desa Pahlawan, 55000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
+      '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur'
     );
     assert.equal(
       legalView.googleMapsHref,

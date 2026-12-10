@@ -75,7 +75,7 @@ function SocialIcon({ platform }: { platform: ActiveSocialLink['platform'] }) {
 export function Footer({ lang, dict, company }: FooterProps) {
   const year = new Date().getFullYear();
   const copyrightEntity = (
-    company.legalName?.trim() || 'AL RAYEES SDN. BHD.'
+    company.legalName?.trim() || 'Al Rayees SDN BHD'
   ).replace(/\.+$/, '');
   const description =
     getLocalizedShortDescription(company, lang) || dict.footer.description;
@@ -341,17 +341,12 @@ export function Footer({ lang, dict, company }: FooterProps) {
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/65">
           <div className="space-y-1 text-center sm:text-start">
             <p dir="ltr">
-              © {year} {copyrightEntity}. All rights reserved.
+              © {year}{' '}
+              {company.ssmNumber
+                ? `${copyrightEntity} (SSM Reg. No. ${company.ssmNumber})`
+                : copyrightEntity}
+              . All rights reserved.
             </p>
-            {company.ssmNumber && (
-              <p className="text-xs text-white/55">
-                <span dir="ltr">
-                  {lang === 'ar'
-                    ? `رقم تسجيل SSM: ${company.ssmNumber}`
-                    : `SSM Reg. No.: ${company.ssmNumber}`}
-                </span>
-              </p>
-            )}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
