@@ -15,7 +15,7 @@ export type OfficialExternalPhotoSource =
   | 'PIXABAY';
 
 export const WIKIMEDIA_USER_AGENT =
-  'AlRayeesCatalog/1.0 (https://www.alrayeesautocare.com; info@alrayeesmy.com)';
+  'AlRayeesCatalog/1.0 (https://www.alrayeesautocare.com; info@alrayeesautocare.com)';
 
 export interface LicenseValidationResult {
   valid: boolean;

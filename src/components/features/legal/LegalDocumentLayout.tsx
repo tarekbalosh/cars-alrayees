@@ -49,6 +49,27 @@ interface LegalDocumentLayoutProps {
   sections: LegalSectionItem[];
 }
 
+const INLINE_EMAIL_REGEX = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+
+function renderTextWithMailtoLinks(text: string) {
+  const parts = text.split(INLINE_EMAIL_REGEX);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <a
+        key={idx}
+        href={`mailto:${part}`}
+        dir="ltr"
+        className="font-medium text-primary hover:text-brand-accent underline-offset-4 hover:underline transition-colors"
+      >
+        {part}
+      </a>
+    ) : (
+      part
+    )
+  );
+}
+
 function ConfigValue({
   value,
   dir,
@@ -237,21 +258,21 @@ export function LegalDocumentLayout({
                           key={pIndex}
                           className="text-sm sm:text-base leading-relaxed text-foreground/85"
                         >
-                          {paragraph}
+                          {renderTextWithMailtoLinks(paragraph)}
                         </p>
                       ))}
 
                       {section.bullets && section.bullets.length > 0 && (
                         <ul className="space-y-2.5 ps-5 list-disc marker:text-brand-accent text-sm sm:text-base leading-relaxed text-foreground/85">
                           {section.bullets.map((bullet, bIndex) => (
-                            <li key={bIndex}>{bullet}</li>
+                            <li key={bIndex}>{renderTextWithMailtoLinks(bullet)}</li>
                           ))}
                         </ul>
                       )}
 
                       {section.note && (
                         <div className="rounded-xl border border-primary/15 bg-surface-subtle px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                          {section.note}
+                          {renderTextWithMailtoLinks(section.note)}
                         </div>
                       )}
                     </section>

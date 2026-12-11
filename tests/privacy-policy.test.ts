@@ -53,11 +53,11 @@ describe('Privacy Policy Checklist Compliance (PDPA 2010 + 2024 Amendment)', () 
     assert.match(ar10, /20,000/);
     assert.match(ar10, /10,000/);
     assert.match(ar10, /مسؤول التواصل لشؤون الخصوصية/);
-    assert.match(ar10, /info@alrayeesmy\.com/);
+    assert.match(ar10, /info@alrayeesautocare\.com/);
     assert.match(en10, /20,000/);
     assert.match(en10, /10,000/);
     assert.match(en10, /Privacy & Data Protection Contact/);
-    assert.match(en10, /info@alrayeesmy\.com/);
+    assert.match(en10, /info@alrayeesautocare\.com/);
   });
 
   it('Section 02: explicitly states no online upload of NRIC/passport or driving license', () => {
@@ -116,7 +116,7 @@ describe('Privacy Policy Checklist Compliance (PDPA 2010 + 2024 Amendment)', () 
   });
 
   it('Section 06, 07, 08: includes tiered retention, Data Portability (s.43A), and 72h / 7d Data Breach Notification (s.12B)', () => {
-    assert.equal(POLICY_VERSION, '2026-12-11-v1');
+    assert.equal(POLICY_VERSION, '2026-12-11-v2');
     assert.equal(legalConfig.terms.dataRetentionYears, 7);
     assert.equal(legalConfig.terms.breachLogRetentionYears, 2);
     assert.equal(legalConfig.terms.inquiryRetentionMonths, 12);

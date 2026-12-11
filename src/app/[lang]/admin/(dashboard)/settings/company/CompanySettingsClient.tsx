@@ -935,7 +935,7 @@ export function CompanySettingsClient({
                     value={form.email}
                     onChange={(e) => setField('email', e.target.value)}
                     disabled={isSaving}
-                    placeholder="info@alrayeesmy.com"
+                    placeholder="info@alrayeesautocare.com"
                     aria-invalid={Boolean(fieldErrors.email)}
                     className="h-10"
                   />
@@ -957,7 +957,7 @@ export function CompanySettingsClient({
                     value={form.dpoEmail}
                     onChange={(e) => setField('dpoEmail', e.target.value)}
                     disabled={isSaving}
-                    placeholder="info@alrayeesmy.com"
+                    placeholder="info@alrayeesautocare.com"
                     aria-invalid={Boolean(fieldErrors.dpoEmail)}
                     className="h-10"
                   />
@@ -1448,9 +1448,13 @@ export function CompanySettingsClient({
                   {previewEmailHref && previewSettings.email && (
                     <div className="flex items-center gap-2">
                       <Mail className="size-4 text-brand-accent-on-dark shrink-0" />
-                      <span dir="ltr" className="break-all">
+                      <a
+                        href={previewEmailHref}
+                        dir="ltr"
+                        className="break-all hover:text-brand-accent-on-dark underline-offset-4 hover:underline transition-colors"
+                      >
                         {previewSettings.email}
-                      </span>
+                      </a>
                     </div>
                   )}
                   {previewAddress && (
@@ -1548,16 +1552,20 @@ export function CompanySettingsClient({
                       </div>
                     </div>
                   )}
-                  {previewSettings.email && (
+                  {previewEmailHref && previewSettings.email && (
                     <div className="flex items-start gap-3">
                       <Mail className="size-4 text-primary shrink-0 mt-1" />
                       <div>
                         <p className="text-xs font-bold text-foreground">
                           {previewLang === 'ar' ? 'البريد الإلكتروني' : 'Email'}
                         </p>
-                        <p className="text-xs text-muted-foreground break-all" dir="ltr">
+                        <a
+                          href={previewEmailHref}
+                          dir="ltr"
+                          className="block text-xs text-muted-foreground hover:text-primary underline-offset-4 hover:underline transition-colors break-all"
+                        >
                           {previewSettings.email}
-                        </p>
+                        </a>
                       </div>
                     </div>
                   )}

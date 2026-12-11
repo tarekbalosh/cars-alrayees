@@ -38,8 +38,8 @@ export const siteConfig = {
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || '601168206810',
     workshopWhatsappDisplay: '',
     workshopWhatsappNumber: '',
-    email: 'info@alrayeesmy.com',
-    emailHref: 'mailto:info@alrayeesmy.com',
+    email: 'info@alrayeesautocare.com',
+    emailHref: 'mailto:info@alrayeesautocare.com',
     address: {
       shortEn: '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur',
       shortAr: '373, Jln Ampang, Desa Pahlawan, 50450 Kuala Lumpur',

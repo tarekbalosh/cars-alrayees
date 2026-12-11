@@ -201,7 +201,7 @@ function upgradeLegacyEmail(val: string | null | undefined): string | null {
   const lower = trimmed.toLowerCase();
   if (
     lower === 'info@alrayeesmotors.com' ||
-    lower === 'info@alrayeesautocare.com'
+    lower === 'info@alrayeesmy.com'
   ) {
     return siteConfig.contact.email;
   }
@@ -366,7 +366,7 @@ export async function queryCompanySettingsDirect(
         if (
           !existing.email ||
           existing.email === 'info@alrayeesmotors.com' ||
-          existing.email === 'info@alrayeesautocare.com'
+          existing.email === 'info@alrayeesmy.com'
         ) {
           patch.email = seed.email;
         }
@@ -513,7 +513,7 @@ export async function queryCompanySettingsDirect(
 
 const getCachedCompanySettingsInternal = unstable_cache(
   async () => queryCompanySettingsDirect(prisma),
-  ['public-company-settings-v9'],
+  ['public-company-settings-v10'],
   {
     tags: [CACHE_TAGS.companySettings],
     revalidate: CACHE_TTL_SECONDS.companySettings,
