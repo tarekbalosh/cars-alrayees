@@ -6,11 +6,24 @@ import type {
   PaymentStatus,
 } from '@/core/domain';
 import type {
+  CreatePaymentOptions,
   PaymentService,
   WebhookProcessResult,
 } from '@/core/services/PaymentService';
 import prisma from '@/infrastructure/database/prisma';
 import { SITE_URL } from '@/lib/constants';
+
+export class PaymentGatewayNotConfiguredError extends Error {
+  code = 'PAYMENT_GATEWAY_NOT_CONFIGURED' as const;
+  status = 503;
+
+  constructor(
+    message = 'Online payment gateway is currently unavailable. Please contact support or try again later.'
+  ) {
+    super(message);
+    this.name = 'PaymentGatewayNotConfiguredError';
+  }
+}
 
 export interface FiuuConfig {
   merchantId?: string;
@@ -91,6 +104,21 @@ export class FiuuPaymentService implements PaymentService {
     );
   }
 
+  isConfigured(): boolean {
+    return Boolean(
+      this.getMerchantId() && this.getVerifyKey() && this.getSecretKey()
+    );
+  }
+
+  private assertConfigured(): void {
+    if (!this.isConfigured()) {
+      console.error(
+        '[FIUU CONFIG] Missing FIUU_MERCHANT_ID, FIUU_VERIFY_KEY, or FIUU_SECRET_KEY.'
+      );
+      throw new PaymentGatewayNotConfiguredError();
+    }
+  }
+
   private generateVCode(amount: string, orderId: string): string {
     // Official Fiuu Request vcode: MD5(amount + merchantID + orderid + verifyKey)
     const str = `${amount}${this.getMerchantId()}${orderId}${this.getVerifyKey()}`;
@@ -98,8 +126,11 @@ export class FiuuPaymentService implements PaymentService {
   }
 
   async createPayment(
-    booking: BookingWithRelations
+    booking: BookingWithRelations,
+    options: CreatePaymentOptions = {}
   ): Promise<{ paymentUrl: string; parameters: Record<string, string> }> {
+    this.assertConfigured();
+
     const merchantId = this.getMerchantId();
     const amountStr = booking.totalAmount.toFixed(2);
     const orderId = booking.bookingNumber;
@@ -131,6 +162,8 @@ export class FiuuPaymentService implements PaymentService {
         : process.env.NEXT_PUBLIC_APP_URL?.trim() || SITE_URL
     ).replace(/\/+$/, '');
 
+    const returnLocaleSuffix = options.locale === 'ar' ? '?lang=ar' : '';
+
     const parameters: Record<string, string> = {
       merchantID: merchantId,
       orderid: orderId,
@@ -140,12 +173,14 @@ export class FiuuPaymentService implements PaymentService {
       bill_name: booking.customer.fullName || booking.customer.firstName,
       bill_email: booking.customer.email,
       bill_mobile: booking.customer.phone,
-      returnurl: `${appBaseUrl}/api/payments/return`,
+      returnurl: `${appBaseUrl}/api/payments/return${returnLocaleSuffix}`,
       callbackurl: `${appBaseUrl}/api/payments/webhook`,
     };
 
+    const basePaymentUrl = this.getPaymentUrl().replace(/\/+$/, '');
+
     return {
-      paymentUrl: `${this.getPaymentUrl()}${merchantId}/`,
+      paymentUrl: `${basePaymentUrl}/${merchantId}/`,
       parameters,
     };
   }

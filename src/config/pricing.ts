@@ -21,4 +21,20 @@ export const RENTAL_PRICING_CONFIG = {
   maxDays: 90,
   weekDays: 7,
   monthDays: 30,
+  defaultPendingExpiryMinutes: 30,
+  minPendingExpiryMinutes: 5,
+  maxPendingExpiryMinutes: 120,
 } as const;
+
+export function getPendingBookingExpiryMinutes(): number {
+  const raw = process.env.BOOKING_PENDING_EXPIRY_MINUTES;
+  if (!raw) return RENTAL_PRICING_CONFIG.defaultPendingExpiryMinutes;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed)) {
+    return RENTAL_PRICING_CONFIG.defaultPendingExpiryMinutes;
+  }
+  return Math.min(
+    RENTAL_PRICING_CONFIG.maxPendingExpiryMinutes,
+    Math.max(RENTAL_PRICING_CONFIG.minPendingExpiryMinutes, parsed)
+  );
+}

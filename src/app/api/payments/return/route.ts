@@ -19,6 +19,8 @@ export async function GET(request: NextRequest) {
 }
 
 async function handleReturn(request: NextRequest) {
+  const requestedLang = request.nextUrl.searchParams.get('lang')?.trim();
+  const locale = requestedLang === 'ar' ? 'ar' : 'en';
   const payload: Record<string, string> = {};
 
   if (request.method === 'POST') {
@@ -29,7 +31,7 @@ async function handleReturn(request: NextRequest) {
       });
     } catch {
       return NextResponse.redirect(
-        new URL('/en/payment/failed?reason=invalid_payload', request.url)
+        new URL(`/${locale}/payment/failed?reason=invalid_payload`, request.url)
       );
     }
   } else {
@@ -43,7 +45,7 @@ async function handleReturn(request: NextRequest) {
 
   if (!orderid) {
     return NextResponse.redirect(
-      new URL('/en/payment/failed?reason=missing_order', request.url)
+      new URL(`/${locale}/payment/failed?reason=missing_order`, request.url)
     );
   }
 
@@ -61,7 +63,7 @@ async function handleReturn(request: NextRequest) {
 
   return NextResponse.redirect(
     new URL(
-      `/en/payment/${resultPath}?orderid=${encodeURIComponent(orderid)}`,
+      `/${locale}/payment/${resultPath}?orderid=${encodeURIComponent(orderid)}`,
       request.url
     )
   );

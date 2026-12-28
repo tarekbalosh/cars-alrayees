@@ -1,11 +1,22 @@
-import type { Booking, CreateBookingInput, BookingStatus, BookingWithRelations, CreateCustomerInput } from '@/core/domain';
-import type { BookingRepository, CarRepository, CustomerRepository } from '@/core/repositories';
+import type {
+  Booking,
+  CreateBookingInput,
+  BookingStatus,
+  BookingWithRelations,
+  CreateCustomerInput,
+} from '@/core/domain';
+import type {
+  BookingRepository,
+  CarRepository,
+  CustomerRepository,
+} from '@/core/repositories';
 import { PrismaBookingRepository } from '@/infrastructure/database/repositories/PrismaBookingRepository';
 import { PrismaCarRepository } from '@/infrastructure/database/repositories/PrismaCarRepository';
 import { PrismaCustomerRepository } from '@/infrastructure/database/repositories/PrismaCustomerRepository';
 import prisma from '@/infrastructure/database/prisma';
 import { PricingService } from './PricingService';
 import { calculateValidatedDaysFromDates } from '@/lib/rental-pricing';
+import { getPendingBookingExpiryMinutes } from '@/config/pricing';
 import { generateBookingNumber } from '@/lib/utils';
 
 class BookingServiceImpl {
@@ -23,18 +34,28 @@ class BookingServiceImpl {
     this.customerRepo = customerRepo ?? new PrismaCustomerRepository();
   }
 
-  async processBooking(customerInput: CreateCustomerInput, bookingInput: CreateBookingInput): Promise<BookingWithRelations> {
+  async processBooking(
+    customerInput: CreateCustomerInput,
+    bookingInput: CreateBookingInput
+  ): Promise<BookingWithRelations> {
     if (!bookingInput.termsAcceptedAt || !bookingInput.termsVersion) {
       throw new Error('Explicit policy acceptance is required to create a booking');
     }
 
-    // 1. Validate / Get / Create Customer
-    let customer = await this.customerRepo.findByEmail(customerInput.email);
+    const now = new Date();
+    const expiryMinutes = getPendingBookingExpiryMinutes();
+    const expiryMs = expiryMinutes * 60 * 1000;
+    const stalePendingCutoff = new Date(now.getTime() - expiryMs);
+    const expiresAt = bookingInput.expiresAt ?? new Date(now.getTime() + expiryMs);
+
+    // 1. Validate / Get / Create Customer without allowing unauthenticated profile overwrite
+    const normalizedEmail = customerInput.email.trim().toLowerCase();
+    let customer = await this.customerRepo.findByEmail(normalizedEmail);
     if (!customer) {
-      customer = await this.customerRepo.create(customerInput);
-    } else {
-      // Optionally update customer info if needed
-      customer = await this.customerRepo.update(customer.id, customerInput);
+      customer = await this.customerRepo.create({
+        ...customerInput,
+        email: normalizedEmail,
+      });
     }
 
     // 2. Validate Car Availability
@@ -44,31 +65,51 @@ class BookingServiceImpl {
     }
 
     // 3. Prevent Double Booking
-    // Find any existing active bookings that overlap with the requested dates
+    // Active/paid/confirmed bookings always block; PENDING_PAYMENT blocks only while unexpired
     const overlappingBookings = await prisma.booking.findFirst({
       where: {
         carId: car.id,
-        status: {
-          notIn: ['CANCELLED', 'REFUNDED', 'EXPIRED'] // Ignore these statuses
-        },
-        OR: [
+        AND: [
           {
-            // Case 1: Requested start is within an existing booking
-            pickupDate: { lte: bookingInput.pickupDate },
-            returnDate: { gte: bookingInput.pickupDate }
+            OR: [
+              {
+                status: {
+                  in: ['PAYMENT_PROCESSING', 'PAID', 'CONFIRMED', 'ACTIVE'],
+                },
+              },
+              {
+                status: 'PENDING_PAYMENT',
+                OR: [
+                  { expiresAt: { gt: now } },
+                  {
+                    expiresAt: null,
+                    createdAt: { gt: stalePendingCutoff },
+                  },
+                ],
+              },
+            ],
           },
           {
-            // Case 2: Requested end is within an existing booking
-            pickupDate: { lte: bookingInput.returnDate },
-            returnDate: { gte: bookingInput.returnDate }
+            OR: [
+              {
+                // Case 1: Requested start is within an existing booking
+                pickupDate: { lte: bookingInput.pickupDate },
+                returnDate: { gte: bookingInput.pickupDate },
+              },
+              {
+                // Case 2: Requested end is within an existing booking
+                pickupDate: { lte: bookingInput.returnDate },
+                returnDate: { gte: bookingInput.returnDate },
+              },
+              {
+                // Case 3: Requested dates completely encapsulate an existing booking
+                pickupDate: { gte: bookingInput.pickupDate },
+                returnDate: { lte: bookingInput.returnDate },
+              },
+            ],
           },
-          {
-            // Case 3: Requested dates completely encapsulate an existing booking
-            pickupDate: { gte: bookingInput.pickupDate },
-            returnDate: { lte: bookingInput.returnDate }
-          }
-        ]
-      }
+        ],
+      },
     });
 
     if (overlappingBookings) {
@@ -97,10 +138,10 @@ class BookingServiceImpl {
     const discountAmount = 0; // Configurable discount
     const totalAmount = rentalAmount + depositAmount + taxAmount - discountAmount;
 
-    // 5. Generate Booking Number
+    // 5. Generate Cryptographically Unpredictable Booking Number
     const bookingNumber = generateBookingNumber();
 
-    // 6. Create Booking
+    // 6. Create Booking with automatic pending expiration timestamp
     const booking = await this.bookingRepo.create({
       ...bookingInput,
       customerId: customer.id,
@@ -109,7 +150,8 @@ class BookingServiceImpl {
       depositAmount,
       taxAmount,
       discountAmount,
-      totalAmount
+      totalAmount,
+      expiresAt,
     });
 
     return (await this.bookingRepo.findById(booking.id))!;
@@ -131,9 +173,52 @@ class BookingServiceImpl {
     return this.bookingRepo.updateStatus(id, status);
   }
 
-  async expirePendingBookings(): Promise<void> {
-    // Timeout mechanism for PENDING_PAYMENT
-    // Logic will be implemented based on cron job or checking during fetch
+  /**
+   * Marks stale unpaid PENDING_PAYMENT bookings as EXPIRED and cancels their
+   * pending payment records so abandoned checkouts never lock vehicle availability.
+   */
+  async expirePendingBookings(now: Date = new Date()): Promise<number> {
+    const expiryMs = getPendingBookingExpiryMinutes() * 60 * 1000;
+    const stalePendingCutoff = new Date(now.getTime() - expiryMs);
+
+    const expiredRows = await prisma.booking.findMany({
+      where: {
+        status: 'PENDING_PAYMENT',
+        OR: [
+          { expiresAt: { lte: now } },
+          { expiresAt: null, createdAt: { lte: stalePendingCutoff } },
+        ],
+      },
+      select: { id: true },
+    });
+
+    if (expiredRows.length === 0) {
+      return 0;
+    }
+
+    const expiredIds = expiredRows.map((row) => row.id);
+
+    await prisma.$transaction([
+      prisma.booking.updateMany({
+        where: {
+          id: { in: expiredIds },
+          status: 'PENDING_PAYMENT',
+        },
+        data: { status: 'EXPIRED' },
+      }),
+      prisma.payment.updateMany({
+        where: {
+          bookingId: { in: expiredIds },
+          status: 'PENDING',
+        },
+        data: {
+          status: 'CANCELLED',
+          failureReason: 'Booking payment window expired',
+        },
+      }),
+    ]);
+
+    return expiredIds.length;
   }
 }
 

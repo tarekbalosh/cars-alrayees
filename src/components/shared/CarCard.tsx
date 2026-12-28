@@ -29,17 +29,20 @@ interface CarCardProps {
 }
 
 export function CarCard({ car, dict, lang }: CarCardProps) {
+  const safeLang: Locale = lang === 'ar' ? 'ar' : 'en';
   const cardImage = selectCarCardImage(car.id, car.images);
-  const badgeLabel = getCarImageBadgeLabel(cardImage, lang);
+  const badgeLabel = getCarImageBadgeLabel(cardImage, safeLang);
   const carTitle = `${car.brand} ${car.model} ${car.year}`;
   const imageAlt = cardImage
-    ? getCarImageAlt(cardImage, carTitle, lang)
+    ? getCarImageAlt(cardImage, carTitle, safeLang)
     : carTitle;
-  const transmissionLabel = TRANSMISSION_LABELS[lang][car.transmission];
-  const fuelTypeLabel = FUEL_TYPE_LABELS[lang][car.fuelType];
+  const transmissionLabel =
+    TRANSMISSION_LABELS[safeLang][car.transmission] ?? car.transmission;
+  const fuelTypeLabel =
+    FUEL_TYPE_LABELS[safeLang][car.fuelType] ?? car.fuelType;
   const categoryName =
-    lang === 'ar' ? car.category?.nameAr : car.category?.nameEn;
-  const isRtl = lang === 'ar';
+    safeLang === 'ar' ? car.category?.nameAr : car.category?.nameEn;
+  const isRtl = safeLang === 'ar';
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (

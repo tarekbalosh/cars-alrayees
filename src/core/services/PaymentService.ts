@@ -8,13 +8,23 @@ export interface WebhookProcessResult {
   duplicate?: boolean;
 }
 
+export interface CreatePaymentOptions {
+  locale?: 'en' | 'ar';
+}
+
 export interface PaymentService {
+  /**
+   * Returns true if the payment gateway credentials are configured on the server.
+   */
+  isConfigured(): boolean;
+
   /**
    * Initializes a payment session and returns the payment URL or credentials
    * needed for the client to proceed with payment.
    */
   createPayment(
-    booking: BookingWithRelations
+    booking: BookingWithRelations,
+    options?: CreatePaymentOptions
   ): Promise<{ paymentUrl: string; parameters: Record<string, string> }>;
 
   /**

@@ -88,6 +88,7 @@ export function BookingForm({
         body: JSON.stringify({
           ...formData,
           carId,
+          locale: lang,
           accepted_terms: acceptedTerms,
         }),
       });

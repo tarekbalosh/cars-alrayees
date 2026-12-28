@@ -9,7 +9,8 @@ import {
   CalendarCheck,
   CheckCircle2,
 } from 'lucide-react';
-import { getDictionary } from '@/i18n';
+import { notFound } from 'next/navigation';
+import { getDictionary, isValidLocale } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { siteConfig } from '@/config/site';
 import { getCompanySettings } from '@/lib/company-settings';
@@ -32,6 +33,9 @@ export default async function Home({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
   const locale = lang as Locale;
   const [dict, featuredCars, company] = await Promise.all([
     getDictionary(locale),

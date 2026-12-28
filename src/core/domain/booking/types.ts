@@ -81,6 +81,7 @@ export interface CreateBookingInput {
   currency?: string;
   termsAcceptedAt: Date;
   termsVersion: string;
+  expiresAt?: Date;
 }
 
 export interface PriceBreakdown {

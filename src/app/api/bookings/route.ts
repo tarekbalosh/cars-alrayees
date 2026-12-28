@@ -1,18 +1,57 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { BookingService } from '@/core/services';
-import { fiuuPaymentService } from '@/infrastructure/payments/fiuu';
+import {
+  fiuuPaymentService,
+  PaymentGatewayNotConfiguredError,
+} from '@/infrastructure/payments/fiuu';
 import { CreateBookingInput, CreateCustomerInput } from '@/core/domain';
 import { validateBookingTermsConsent } from '@/lib/validations/bookingConsent';
+import { createBookingRequestSchema } from '@/lib/validations';
 import { getCompanySettings } from '@/lib/company-settings';
 import { POLICY_VERSION } from '@/config/legal';
+import { createRateLimiter, getRequestClientKey } from '@/lib/admin-security';
 import {
   calculateValidatedDaysFromDates,
   RentalDurationValidationError,
 } from '@/lib/rental-pricing';
 
+const bookingCreateRateLimiter = createRateLimiter({
+  maxRequests: 20,
+  windowMs: 15 * 60 * 1000, // 20 booking attempts per 15 minutes per IP
+});
+
 export async function POST(request: NextRequest) {
+  let createdBookingId: string | null = null;
+
   try {
-    const body = await request.json();
+    const rate = bookingCreateRateLimiter.check(
+      getRequestClientKey(request, 'booking')
+    );
+    if (!rate.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'RATE_LIMITED',
+          message: 'Too many booking attempts. Please wait a moment and try again.',
+        },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(rate.retryAfterSeconds) },
+        }
+      );
+    }
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'INVALID_BODY',
+          message: 'Invalid JSON request body.',
+        },
+        { status: 400 }
+      );
+    }
 
     // Resolve active policy version from company settings (fallback safely to static POLICY_VERSION)
     let activePolicyVersion: string = POLICY_VERSION;
@@ -38,26 +77,41 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // In a real app, use Zod for validation here
+    // Strict Zod schema validation (strips any client-supplied price/total/amount fields)
+    const parsed = createBookingRequestSchema.safeParse(body);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0];
+      return NextResponse.json(
+        {
+          success: false,
+          code: 'VALIDATION_ERROR',
+          message: firstIssue?.message || 'Invalid booking details provided.',
+        },
+        { status: 400 }
+      );
+    }
+
+    const validData = parsed.data;
+
     const customerInput: CreateCustomerInput = {
-      firstName: body.firstName,
-      lastName: body.lastName,
-      email: body.email,
-      phone: body.phone,
-      dateOfBirth: body.dateOfBirth ? new Date(body.dateOfBirth) : undefined,
-      nationality: body.nationality,
-      passportOrIdNumber: body.passportOrIdNumber,
-      drivingLicenseNumber: body.drivingLicenseNumber,
-      drivingLicenseExpiry: body.drivingLicenseExpiry ? new Date(body.drivingLicenseExpiry) : undefined,
-      address: body.address,
-      city: body.city,
-      state: body.state,
-      postcode: body.postcode,
-      country: body.country,
+      firstName: validData.firstName,
+      lastName: validData.lastName,
+      email: validData.email,
+      phone: validData.phone,
+      dateOfBirth: validData.dateOfBirth,
+      nationality: validData.nationality,
+      passportOrIdNumber: validData.passportOrIdNumber,
+      drivingLicenseNumber: validData.drivingLicenseNumber,
+      drivingLicenseExpiry: validData.drivingLicenseExpiry,
+      address: validData.address,
+      city: validData.city,
+      state: validData.state,
+      postcode: validData.postcode,
+      country: validData.country,
     };
 
-    const pickupDate = new Date(body.pickupDate);
-    const returnDate = new Date(body.returnDate);
+    const pickupDate = new Date(validData.pickupDate);
+    const returnDate = new Date(validData.returnDate);
 
     // Server-side duration guard: reject inverted, missing, or out-of-range rental durations
     // and explicitly ignore any client-supplied price/total/amount fields.
@@ -65,23 +119,26 @@ export async function POST(request: NextRequest) {
 
     const bookingInput: CreateBookingInput = {
       customerId: '', // will be filled by service
-      carId: body.carId,
+      carId: validData.carId,
       pickupDate,
-      pickupTime: body.pickupTime,
+      pickupTime: validData.pickupTime,
       returnDate,
-      returnTime: body.returnTime,
-      pickupLocation: body.pickupLocation,
-      returnLocation: body.returnLocation,
-      customerNotes: body.customerNotes,
+      returnTime: validData.returnTime,
+      pickupLocation: validData.pickupLocation,
+      returnLocation: validData.returnLocation,
+      customerNotes: validData.customerNotes,
       termsAcceptedAt: consent.termsAcceptedAt,
       termsVersion: consent.termsVersion,
     };
 
     // Process Booking (Validates availability, calculates price, generates booking number)
     const booking = await BookingService.processBooking(customerInput, bookingInput);
+    createdBookingId = booking.id;
 
-    // Initialize Fiuu Payment
-    const paymentSession = await fiuuPaymentService.createPayment(booking);
+    // Initialize Fiuu Payment (throws 503 if Fiuu credentials are missing)
+    const paymentSession = await fiuuPaymentService.createPayment(booking, {
+      locale: validData.locale,
+    });
 
     return NextResponse.json({
       success: true,
@@ -91,19 +148,35 @@ export async function POST(request: NextRequest) {
         totalAmount: booking.totalAmount,
         termsAcceptedAt: booking.termsAcceptedAt,
         termsVersion: booking.termsVersion,
+        expiresAt: booking.expiresAt,
       },
-      payment: paymentSession
+      payment: paymentSession,
     });
-
   } catch (error: unknown) {
+    // If payment gateway initialization failed after booking creation, release the car immediately
+    if (createdBookingId) {
+      await BookingService.updateBookingStatus(createdBookingId, 'EXPIRED').catch(
+        () => undefined
+      );
+    }
+
     if (error instanceof RentalDurationValidationError) {
       return NextResponse.json(
         { success: false, code: error.code, message: error.message },
         { status: 400 }
       );
     }
+
+    if (error instanceof PaymentGatewayNotConfiguredError) {
+      return NextResponse.json(
+        { success: false, code: error.code, message: error.message },
+        { status: error.status }
+      );
+    }
+
     console.error('Booking Creation Error:', error);
-    const message = error instanceof Error ? error.message : 'Failed to create booking';
+    const message =
+      error instanceof Error ? error.message : 'Failed to create booking';
     return NextResponse.json({ success: false, message }, { status: 400 });
   }
 }

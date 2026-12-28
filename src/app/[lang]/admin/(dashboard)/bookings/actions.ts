@@ -3,6 +3,7 @@
 import { prisma } from '@/infrastructure/database/prisma';
 import { revalidatePath } from 'next/cache';
 import { requireAdminSession } from '@/lib/auth';
+import { BookingService } from '@/core/services';
 import { BookingStatus } from '@prisma/client';
 
 function revalidateBookingRoutes() {
@@ -19,6 +20,9 @@ export async function getBookings(options?: {
   pageSize?: number;
 }) {
   await requireAdminSession();
+
+  // Lazily expire stale unpaid bookings so the admin table reflects accurate availability
+  await BookingService.expirePendingBookings().catch(() => undefined);
 
   const page = Math.max(1, Math.floor(options?.page ?? 1));
   const pageSize = Math.min(

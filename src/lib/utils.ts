@@ -19,8 +19,17 @@ export function formatPrice(
 }
 
 export function generateBookingNumber(): string {
-  const prefix = "BKG";
-  const timestamp = Date.now().toString().slice(-6); // last 6 digits of timestamp
-  const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
-  return `${prefix}${timestamp}${random}`;
+  const now = new Date();
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(now.getUTCDate()).padStart(2, '0');
+
+  const bytes = new Uint8Array(4);
+  globalThis.crypto.getRandomValues(bytes);
+  const randomHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+
+  // 21 chars total (well within Fiuu's 32-char orderid limit) with 32 bits of CSPRNG entropy
+  return `BKG-${y}${m}${d}-${randomHex}`;
 }

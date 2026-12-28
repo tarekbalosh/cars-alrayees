@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Users, Briefcase, Fuel, Settings, Check } from 'lucide-react';
-import { getDictionary } from '@/i18n';
+import { getDictionary, isValidLocale } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { getCachedCarBySlug } from '@/lib/cached-catalog';
 import { CarGallery } from '@/components/features/cars/CarGallery';
@@ -60,6 +60,9 @@ export async function generateMetadata({ params }: CarDetailsPageProps) {
 
 export default async function CarDetailsPage({ params }: CarDetailsPageProps) {
   const { lang, slug } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
   const locale = lang as Locale;
   const [dict, car, company] = await Promise.all([
     getDictionary(locale),
