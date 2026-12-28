@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { CarFront } from 'lucide-react';
-import { getDictionary } from '@/i18n';
+import { getDictionary, isValidLocale } from '@/i18n';
 import type { Locale } from '@/i18n';
 import { getCachedCategories, getCachedPublicCars } from '@/lib/cached-catalog';
 import { CarCard } from '@/components/shared/CarCard';
@@ -27,7 +28,8 @@ interface CarsPageProps {
 
 export async function generateMetadata({ params }: CarsPageProps) {
   const { lang } = await params;
-  const dict = await getDictionary(lang as Locale);
+  const locale: Locale = lang === 'ar' ? 'ar' : 'en';
+  const dict = await getDictionary(locale);
   return {
     title: dict.nav.cars,
     description: dict.cars.subtitle,
@@ -36,6 +38,9 @@ export async function generateMetadata({ params }: CarsPageProps) {
 
 export default async function CarsPage({ params, searchParams }: CarsPageProps) {
   const { lang } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
   const locale = lang as Locale;
   const resolvedSearchParams = await searchParams;
   const dict = await getDictionary(locale);
@@ -47,6 +52,10 @@ export default async function CarsPage({ params, searchParams }: CarsPageProps) 
   const transmission =
     typeof resolvedSearchParams.transmission === 'string'
       ? (resolvedSearchParams.transmission as DomainCarFilters['transmission'])
+      : undefined;
+  const fuelType =
+    typeof resolvedSearchParams.fuelType === 'string'
+      ? (resolvedSearchParams.fuelType as DomainCarFilters['fuelType'])
       : undefined;
   const search =
     typeof resolvedSearchParams.search === 'string'
@@ -61,6 +70,7 @@ export default async function CarsPage({ params, searchParams }: CarsPageProps) 
   const filters: DomainCarFilters = {
     categorySlug,
     transmission,
+    fuelType,
     search,
   };
 

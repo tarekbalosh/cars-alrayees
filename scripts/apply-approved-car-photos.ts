@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.local' });
+dotenv.config();
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
@@ -374,7 +376,24 @@ async function main() {
         const staged = stagedByKey.get(`${entry.slug}::${photo.id}`);
 
         let blurDataUrl: string;
-        if (staged) {
+        const localStagedGallery = path.join(stagedDir, entry.slug, `${stem}.webp`);
+        const localStagedThumb = path.join(stagedDir, entry.slug, `${stem}-thumb.webp`);
+        const hasLocalStaged = await fs
+          .access(localStagedGallery)
+          .then(() => fs.access(localStagedThumb).then(() => true))
+          .catch(() => false);
+
+        if (staged && hasLocalStaged) {
+          await fs.copyFile(
+            localStagedGallery,
+            path.join(targetDir, `${stem}.webp`)
+          );
+          await fs.copyFile(
+            localStagedThumb,
+            path.join(targetDir, `${stem}-thumb.webp`)
+          );
+          blurDataUrl = staged.blurDataUrl;
+        } else if (staged) {
           await fs.copyFile(
             staged.stagedGalleryPath,
             path.join(targetDir, `${stem}.webp`)
